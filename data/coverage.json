@@ -1,0 +1,80 @@
+{
+  "searched": {
+    "google_scholar": {
+      "status": "blocked",
+      "fallback": "OpenAlex + arXiv API + Semantic Scholar",
+      "queries": [
+        "efficient attention",
+        "neural operator",
+        "flow matching",
+        "GPU kernel roofline",
+        "quantization LLM"
+      ],
+      "date": "2026-12-05"
+    },
+    "openalex": {
+      "status": "ok",
+      "queries": [
+        "Cybenko approximation",
+        "Roofline",
+        "Triton",
+        "LeCun 1998"
+      ],
+      "date": "2026-12-05"
+    },
+    "arxiv": {
+      "status": "ok",
+      "queries": [
+        "64 个 arXiv ID 批量核验"
+      ],
+      "date": "2026-12-05"
+    },
+    "chatgpt": {
+      "status": "blocked",
+      "archive": "research/chatgpt/",
+      "sessions": 0,
+      "fallback": "本轮未执行 ChatGPT 评审；以本地两代理评审替代，external_review 待补"
+    },
+    "youtube": {
+      "status": "blocked",
+      "videos": 0,
+      "note": "本轮未访问视频；不假装看过",
+      "fallback": "未访问 YouTube；视频课程缺口已在 gaps 中披露"
+    }
+  },
+  "covered_directions": [
+    "m1-foundations",
+    "m2-probability",
+    "m3-dynamics",
+    "m4-geometry-ot",
+    "a1-numerical",
+    "a0-architecture-design",
+    "a2-architecture",
+    "a3-generative",
+    "e1-efficiency",
+    "e2-systems",
+    "e3-gpu",
+    "h1-hardware",
+    "h2-codesign"
+  ],
+  "gaps": [
+    {
+      "item": "硬件电路/芯片设计",
+      "reason": "超出本站范围，仅覆盖 GPU 架构与性能模型"
+    },
+    {
+      "item": "部分 2026 年预印本",
+      "reason": "尚未同行评审，只收录少量有明确技术贡献的工作"
+    },
+    {
+      "item": "视频课程与 talk",
+      "reason": "本轮未访问 YouTube，coverage 如实标注"
+    },
+    {
+      "item": "非英语文献",
+      "reason": "检索以英文论文为主，中文工作覆盖不足"
+    }
+  ],
+  "limitations": "检索以 arXiv/OpenAlex 为主，Google Scholar 被反爬；部分论文只读摘要（abstract_only），未全文核验；venue 以 arXiv/会议公开信息为准，预印本不写成「发表于」。本站不宣称覆盖领域全部论文。",
+  "verified_at": "2026-12-05"
+}
