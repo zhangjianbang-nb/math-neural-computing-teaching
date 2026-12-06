@@ -1,0 +1,1082 @@
+{
+  "1906.01563": {
+    "title": "Hamiltonian Neural Networks",
+    "year": "2019",
+    "authors": [
+      "Sam Greydanus",
+      "Misko Dzamba",
+      "Jason Yosinski"
+    ],
+    "summary": "Even though neural networks enjoy widespread use, they still struggle to learn the basic laws of physics. How might we endow them with better inductive biases? In this paper, we draw inspiration from Hamiltonian mechanics to train models that learn and respect exact conservation laws in an unsupervised manner. We evaluate our models on problems where conservation of energy is important, including "
+  },
+  "2006.16236": {
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "year": "2020",
+    "authors": [
+      "Angelos Katharopoulos",
+      "Apoorv Vyas",
+      "Nikolaos Pappas",
+      "François Fleuret"
+    ],
+    "summary": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences. To address this limitation, we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\l"
+  },
+  "2212.09748": {
+    "title": "Scalable Diffusion Models with Transformers",
+    "year": "2022",
+    "authors": [
+      "William Peebles",
+      "Saining Xie"
+    ],
+    "summary": "We explore a new class of diffusion models based on the transformer architecture. We train latent diffusion models of images, replacing the commonly-used U-Net backbone with a transformer that operates on latent patches. We analyze the scalability of our Diffusion Transformers (DiTs) through the lens of forward pass complexity as measured by Gflops. We find that DiTs with higher Gflops -- through "
+  },
+  "2004.05150": {
+    "title": "Longformer: The Long-Document Transformer",
+    "year": "2020",
+    "authors": [
+      "Iz Beltagy",
+      "Matthew E. Peters",
+      "Arman Cohan"
+    ],
+    "summary": "Transformer-based models are unable to process long sequences due to their self-attention operation, which scales quadratically with the sequence length. To address this limitation, we introduce the Longformer with an attention mechanism that scales linearly with sequence length, making it easy to process documents of thousands of tokens or longer. Longformer's attention mechanism is a drop-in rep"
+  },
+  "1803.00567": {
+    "title": "Computational Optimal Transport",
+    "year": "2018",
+    "authors": [
+      "Gabriel Peyré",
+      "Marco Cuturi"
+    ],
+    "summary": "Optimal transport (OT) theory can be informally described using the words of the French mathematician Gaspard Monge (1746-1818): A worker with a shovel in hand has to move a large pile of sand lying on a construction site. The goal of the worker is to erect with all that sand a target pile with a prescribed shape (for example, that of a giant sand castle). Naturally, the worker wishes to minimize "
+  },
+  "1706.03762": {
+    "title": "Attention Is All You Need",
+    "year": "2017",
+    "authors": [
+      "Ashish Vaswani",
+      "Noam Shazeer",
+      "Niki Parmar",
+      "Jakob Uszkoreit",
+      "Llion Jones",
+      "Aidan N. Gomez",
+      "Lukasz Kaiser",
+      "Illia Polosukhin"
+    ],
+    "summary": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experi"
+  },
+  "1806.07366": {
+    "title": "Neural Ordinary Differential Equations",
+    "year": "2018",
+    "authors": [
+      "Ricky T. Q. Chen",
+      "Yulia Rubanova",
+      "Jesse Bettencourt",
+      "David Duvenaud"
+    ],
+    "summary": "We introduce a new family of deep neural network models. Instead of specifying a discrete sequence of hidden layers, we parameterize the derivative of the hidden state using a neural network. The output of the network is computed using a black-box differential equation solver. These continuous-depth models have constant memory cost, adapt their evaluation strategy to each input, and can explicitly"
+  },
+  "2001.04451": {
+    "title": "Reformer: The Efficient Transformer",
+    "year": "2020",
+    "authors": [
+      "Nikita Kitaev",
+      "Łukasz Kaiser",
+      "Anselm Levskaya"
+    ],
+    "summary": "Large Transformer models routinely achieve state-of-the-art results on a number of tasks but training these models can be prohibitively costly, especially on long sequences. We introduce two techniques to improve the efficiency of Transformers. For one, we replace dot-product attention by one that uses locality-sensitive hashing, changing its complexity from O($L^2$) to O($L\\log L$), where $L$ is "
+  },
+  "2104.13478": {
+    "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+    "year": "2021",
+    "authors": [
+      "Michael M. Bronstein",
+      "Joan Bruna",
+      "Taco Cohen",
+      "Petar Veličković"
+    ],
+    "summary": "The last decade has witnessed an experimental revolution in data science and machine learning, epitomised by deep learning methods. Indeed, many high-dimensional learning tasks previously thought to be beyond reach -- such as computer vision, playing Go, or protein folding -- are in fact feasible with appropriate computational scale. Remarkably, the essence of deep learning is built from two simpl"
+  },
+  "2101.03164": {
+    "title": "E(3)-Equivariant Graph Neural Networks for Data-Efficient and Accurate Interatomic Potentials",
+    "year": "2021",
+    "authors": [
+      "Simon Batzner",
+      "Albert Musaelian",
+      "Lixin Sun",
+      "Mario Geiger",
+      "Jonathan P. Mailoa",
+      "Mordechai Kornbluth",
+      "Nicola Molinari",
+      "Tess E. Smidt",
+      "Boris Kozinsky"
+    ],
+    "summary": "This work presents Neural Equivariant Interatomic Potentials (NequIP), an E(3)-equivariant neural network approach for learning interatomic potentials from ab-initio calculations for molecular dynamics simulations. While most contemporary symmetry-aware models use invariant convolutions and only act on scalars, NequIP employs E(3)-equivariant convolutions for interactions of geometric tensors, res"
+  },
+  "2106.01357": {
+    "title": "Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling",
+    "year": "2021",
+    "authors": [
+      "Valentin De Bortoli",
+      "James Thornton",
+      "Jeremy Heng",
+      "Arnaud Doucet"
+    ],
+    "summary": "Progressively applying Gaussian noise transforms complex data distributions to approximately Gaussian. Reversing this dynamic defines a generative model. When the forward noising process is given by a Stochastic Differential Equation (SDE), Song et al. (2021) demonstrate how the time inhomogeneous drift of the associated reverse-time SDE may be estimated using score-matching. A limitation of this "
+  },
+  "2210.02747": {
+    "title": "Flow Matching for Generative Modeling",
+    "year": "2022",
+    "authors": [
+      "Yaron Lipman",
+      "Ricky T. Q. Chen",
+      "Heli Ben-Hamu",
+      "Maximilian Nickel",
+      "Matt Le"
+    ],
+    "summary": "We introduce a new paradigm for generative modeling built on Continuous Normalizing Flows (CNFs), allowing us to train CNFs at unprecedented scale. Specifically, we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on regressing vector fields of fixed conditional probability paths. Flow Matching is compatible with a general family of Gaussian probability "
+  },
+  "2209.03003": {
+    "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+    "year": "2022",
+    "authors": [
+      "Xingchao Liu",
+      "Chengyue Gong",
+      "Qiang Liu"
+    ],
+    "summary": "We present rectified flow, a surprisingly simple approach to learning (neural) ordinary differential equation (ODE) models to transport between two empirically observed distributions π_0 and π_1, hence providing a unified solution to generative modeling and domain transfer, among various other tasks involving distribution transport. The idea of rectified flow is to learn the ODE to follow the stra"
+  },
+  "2108.08481": {
+    "title": "Neural Operator: Learning Maps Between Function Spaces",
+    "year": "2021",
+    "authors": [
+      "Nikola Kovachki",
+      "Zongyi Li",
+      "Burigede Liu",
+      "Kamyar Azizzadenesheli",
+      "Kaushik Bhattacharya",
+      "Andrew Stuart",
+      "Anima Anandkumar"
+    ],
+    "summary": "The classical development of neural networks has primarily focused on learning mappings between finite dimensional Euclidean spaces or finite sets. We propose a generalization of neural networks to learn operators, termed neural operators, that map between infinite dimensional function spaces. We formulate the neural operator as a composition of linear integral operators and nonlinear activation f"
+  },
+  "2405.21060": {
+    "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+    "year": "2024",
+    "authors": [
+      "Tri Dao",
+      "Albert Gu"
+    ],
+    "summary": "While Transformers have been the main architecture behind deep learning's success in language modeling, state-space models (SSMs) such as Mamba have recently been shown to match or outperform Transformers at small to medium scale. We show that these families of models are actually quite closely related, and develop a rich framework of theoretical connections between SSMs and variants of attention,"
+  },
+  "1312.6114": {
+    "title": "Auto-Encoding Variational Bayes",
+    "year": "2013",
+    "authors": [
+      "Diederik P Kingma",
+      "Max Welling"
+    ],
+    "summary": "How can we perform efficient inference and learning in directed probabilistic models, in the presence of continuous latent variables with intractable posterior distributions, and large datasets? We introduce a stochastic variational inference and learning algorithm that scales to large datasets and, under some mild differentiability conditions, even works in the intractable case. Our contributions"
+  },
+  "1602.07576": {
+    "title": "Group Equivariant Convolutional Networks",
+    "year": "2016",
+    "authors": [
+      "Taco S. Cohen",
+      "Max Welling"
+    ],
+    "summary": "We introduce Group equivariant Convolutional Neural Networks (G-CNNs), a natural generalization of convolutional neural networks that reduces sample complexity by exploiting symmetries. G-CNNs use G-convolutions, a new type of layer that enjoys a substantially higher degree of weight sharing than regular convolution layers. G-convolutions increase the expressive capacity of the network without inc"
+  },
+  "1904.10509": {
+    "title": "Generating Long Sequences with Sparse Transformers",
+    "year": "2019",
+    "authors": [
+      "Rewon Child",
+      "Scott Gray",
+      "Alec Radford",
+      "Ilya Sutskever"
+    ],
+    "summary": "Transformers are powerful sequence models, but require time and memory that grows quadratically with the sequence length. In this paper we introduce sparse factorizations of the attention matrix which reduce this to $O(n \\sqrt{n})$. We also introduce a) a variation on architecture and initialization to train deeper networks, b) the recomputation of attention matrices to save memory, and c) fast at"
+  },
+  "2006.11239": {
+    "title": "Denoising Diffusion Probabilistic Models",
+    "year": "2020",
+    "authors": [
+      "Jonathan Ho",
+      "Ajay Jain",
+      "Pieter Abbeel"
+    ],
+    "summary": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our mo"
+  },
+  "1806.07572": {
+    "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+    "year": "2018",
+    "authors": [
+      "Arthur Jacot",
+      "Franck Gabriel",
+      "Clément Hongler"
+    ],
+    "summary": "At initialization, artificial neural networks (ANNs) are equivalent to Gaussian processes in the infinite-width limit, thus connecting them to kernel methods. We prove that the evolution of an ANN during training can also be described by a kernel: during gradient descent on the parameters of an ANN, the network function $f_θ$ (which maps input vectors to output vectors) follows the kernel gradient"
+  },
+  "2101.03961": {
+    "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+    "year": "2021",
+    "authors": [
+      "William Fedus",
+      "Barret Zoph",
+      "Noam Shazeer"
+    ],
+    "summary": "In deep learning, models typically reuse the same parameters for all inputs. Mixture of Experts (MoE) defies this and instead selects different parameters for each incoming example. The result is a sparsely-activated model -- with outrageous numbers of parameters -- but a constant computational cost. However, despite several notable successes of MoE, widespread adoption has been hindered by comple"
+  },
+  "2011.13456": {
+    "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+    "year": "2020",
+    "authors": [
+      "Yang Song",
+      "Jascha Sohl-Dickstein",
+      "Diederik P. Kingma",
+      "Abhishek Kumar",
+      "Stefano Ermon",
+      "Ben Poole"
+    ],
+    "summary": "Creating noise from data is easy; creating data from noise is generative modeling. We present a stochastic differential equation (SDE) that smoothly transforms a complex data distribution to a known prior distribution by slowly injecting noise, and a corresponding reverse-time SDE that transforms the prior distribution back into the data distribution by slowly removing the noise. Crucially, the re"
+  },
+  "2112.10752": {
+    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "year": "2021",
+    "authors": [
+      "Robin Rombach",
+      "Andreas Blattmann",
+      "Dominik Lorenz",
+      "Patrick Esser",
+      "Björn Ommer"
+    ],
+    "summary": "By decomposing the image formation process into a sequential application of denoising autoencoders, diffusion models (DMs) achieve state-of-the-art synthesis results on image data and beyond. Additionally, their formulation allows for a guiding mechanism to control the image generation process without retraining. However, since these models typically operate directly in pixel space, optimization o"
+  },
+  "2207.12598": {
+    "title": "Classifier-Free Diffusion Guidance",
+    "year": "2022",
+    "authors": [
+      "Jonathan Ho",
+      "Tim Salimans"
+    ],
+    "summary": "Classifier guidance is a recently introduced method to trade off mode coverage and sample fidelity in conditional diffusion models post training, in the same spirit as low temperature sampling or truncation in other types of generative models. Classifier guidance combines the score estimate of a diffusion model with the gradient of an image classifier and thereby requires training an image classif"
+  },
+  "1503.03585": {
+    "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+    "year": "2015",
+    "authors": [
+      "Jascha Sohl-Dickstein",
+      "Eric A. Weiss",
+      "Niru Maheswaranathan",
+      "Surya Ganguli"
+    ],
+    "summary": "A central problem in machine learning involves modeling complex data-sets using highly flexible families of probability distributions in which learning, sampling, inference, and evaluation are still analytically or computationally tractable. Here, we develop an approach that simultaneously achieves both flexibility and tractability. The essential idea, inspired by non-equilibrium statistical physi"
+  },
+  "2312.00752": {
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "year": "2023",
+    "authors": [
+      "Albert Gu",
+      "Tri Dao"
+    ],
+    "summary": "Foundation models, now powering most of the exciting applications in deep learning, are almost universally based on the Transformer architecture and its core attention module. Many subquadratic-time architectures such as linear attention, gated convolution and recurrent models, and structured state space models (SSMs) have been developed to address Transformers' computational inefficiency on long "
+  },
+  "1711.10561": {
+    "title": "Physics Informed Deep Learning (Part I): Data-driven Solutions of Nonlinear Partial Differential Equations",
+    "year": "2017",
+    "authors": [
+      "Maziar Raissi",
+      "Paris Perdikaris",
+      "George Em Karniadakis"
+    ],
+    "summary": "We introduce physics informed neural networks -- neural networks that are trained to solve supervised learning tasks while respecting any given law of physics described by general nonlinear partial differential equations. In this two part treatise, we present our developments in the context of solving two main classes of problems: data-driven solution and data-driven discovery of partial different"
+  },
+  "1406.2661": {
+    "title": "Generative Adversarial Networks",
+    "year": "2014",
+    "authors": [
+      "Ian J. Goodfellow",
+      "Jean Pouget-Abadie",
+      "Mehdi Mirza",
+      "Bing Xu",
+      "David Warde-Farley",
+      "Sherjil Ozair",
+      "Aaron Courville",
+      "Yoshua Bengio"
+    ],
+    "summary": "We propose a new framework for estimating generative models via an adversarial process, in which we simultaneously train two models: a generative model G that captures the data distribution, and a discriminative model D that estimates the probability that a sample came from the training data rather than G. The training procedure for G is to maximize the probability of D making a mistake. This fram"
+  },
+  "1806.08734": {
+    "title": "On the Spectral Bias of Neural Networks",
+    "year": "2018",
+    "authors": [
+      "Nasim Rahaman",
+      "Aristide Baratin",
+      "Devansh Arpit",
+      "Felix Draxler",
+      "Min Lin",
+      "Fred A. Hamprecht",
+      "Yoshua Bengio",
+      "Aaron Courville"
+    ],
+    "summary": "Neural networks are known to be a class of highly expressive functions able to fit even random input-output mappings with $100\\%$ accuracy. In this work, we present properties of neural networks that complement this aspect of expressivity. By using tools from Fourier analysis, we show that deep ReLU networks are biased towards low frequency functions, meaning that they cannot have local fluctuatio"
+  },
+  "2006.04768": {
+    "title": "Linformer: Self-Attention with Linear Complexity",
+    "year": "2020",
+    "authors": [
+      "Sinong Wang",
+      "Belinda Z. Li",
+      "Madian Khabsa",
+      "Han Fang",
+      "Hao Ma"
+    ],
+    "summary": "Large transformer models have shown extraordinary success in achieving state-of-the-art results in many natural language processing applications. However, training and deploying these models can be prohibitively costly for long sequences, as the standard self-attention mechanism of the Transformer uses $O(n^2)$ time and space with respect to sequence length. In this paper, we demonstrate that the "
+  },
+  "2009.14794": {
+    "title": "Rethinking Attention with Performers",
+    "year": "2020",
+    "authors": [
+      "Krzysztof Choromanski",
+      "Valerii Likhosherstov",
+      "David Dohan",
+      "Xingyou Song",
+      "Andreea Gane",
+      "Tamas Sarlos",
+      "Peter Hawkins",
+      "Jared Davis",
+      "Afroz Mohiuddin",
+      "Lukasz Kaiser",
+      "David Belanger",
+      "Lucy Colwell",
+      "Adrian Weller"
+    ],
+    "summary": "We introduce Performers, Transformer architectures which can estimate regular (softmax) full-rank-attention Transformers with provable accuracy, but using only linear (as opposed to quadratic) space and time complexity, without relying on any priors such as sparsity or low-rankness. To approximate softmax attention-kernels, Performers use a novel Fast Attention Via positive Orthogonal Random featu"
+  },
+  "1712.09707": {
+    "title": "Deep learning for universal linear embeddings of nonlinear dynamics",
+    "year": "2017",
+    "authors": [
+      "Bethany Lusch",
+      "J. Nathan Kutz",
+      "Steven L. Brunton"
+    ],
+    "summary": "Identifying coordinate transformations that make strongly nonlinear dynamics approximately linear is a central challenge in modern dynamical systems. These transformations have the potential to enable prediction, estimation, and control of nonlinear systems using standard linear theory. The Koopman operator has emerged as a leading data-driven embedding, as eigenfunctions of this operator provide "
+  },
+  "2209.15571": {
+    "title": "Building Normalizing Flows with Stochastic Interpolants",
+    "year": "2022",
+    "authors": [
+      "Michael S. Albergo",
+      "Eric Vanden-Eijnden"
+    ],
+    "summary": "A generative model based on a continuous-time normalizing flow between any pair of base and target probability densities is proposed. The velocity field of this flow is inferred from the probability current of a time-dependent density that interpolates between the base and the target in finite time. Unlike conventional normalizing flow inference methods based the maximum likelihood principle, whic"
+  },
+  "2302.05872": {
+    "title": "I$^2$SB: Image-to-Image Schrödinger Bridge",
+    "year": "2023",
+    "authors": [
+      "Guan-Horng Liu",
+      "Arash Vahdat",
+      "De-An Huang",
+      "Evangelos A. Theodorou",
+      "Weili Nie",
+      "Anima Anandkumar"
+    ],
+    "summary": "We propose Image-to-Image Schrödinger Bridge (I$^2$SB), a new class of conditional diffusion models that directly learn the nonlinear diffusion processes between two given distributions. These diffusion bridges are particularly useful for image restoration, as the degraded images are structurally informative priors for reconstructing the clean images. I$^2$SB belongs to a tractable class of Schröd"
+  },
+  "1910.03193": {
+    "title": "DeepONet: Learning nonlinear operators for identifying differential equations based on the universal approximation theorem of operators",
+    "year": "2019",
+    "authors": [
+      "Lu Lu",
+      "Pengzhan Jin",
+      "George Em Karniadakis"
+    ],
+    "summary": "While it is widely known that neural networks are universal approximators of continuous functions, a less known and perhaps more powerful result is that a neural network with a single hidden layer can approximate accurately any nonlinear continuous operator. This universal approximation theorem is suggestive of the potential application of neural networks in learning nonlinear operators from data."
+  },
+  "2010.08895": {
+    "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+    "year": "2020",
+    "authors": [
+      "Zongyi Li",
+      "Nikola Kovachki",
+      "Kamyar Azizzadenesheli",
+      "Burigede Liu",
+      "Kaushik Bhattacharya",
+      "Andrew Stuart",
+      "Anima Anandkumar"
+    ],
+    "summary": "The classical development of neural networks has primarily focused on learning mappings between finite-dimensional Euclidean spaces. Recently, this has been generalized to neural operators that learn mappings between function spaces. For partial differential equations (PDEs), neural operators directly learn the mapping from any functional parametric dependence to the solution. Thus, they learn an "
+  },
+  "2102.09844": {
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "year": "2021",
+    "authors": [
+      "Victor Garcia Satorras",
+      "Emiel Hoogeboom",
+      "Max Welling"
+    ],
+    "summary": "This paper introduces a new model to learn graph neural networks equivariant to rotations, translations, reflections and permutations called E(n)-Equivariant Graph Neural Networks (EGNNs). In contrast with existing methods, our work does not require computationally expensive higher-order representations in intermediate layers while it still achieves competitive or better performance. In addition, "
+  },
+  "1610.01145": {
+    "title": "Error bounds for approximations with deep ReLU networks",
+    "year": "2016",
+    "authors": [
+      "Dmitry Yarotsky"
+    ],
+    "summary": "We study expressive power of shallow and deep neural networks with piece-wise linear activation functions. We establish new rigorous upper and lower bounds for the network complexity in the setting of approximations in Sobolev spaces. In particular, we prove that deep ReLU networks more efficiently approximate smooth functions than shallow networks. In the case of approximations of 1D Lipschitz fu"
+  },
+  "1701.06538": {
+    "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+    "year": "2017",
+    "authors": [
+      "Noam Shazeer",
+      "Azalia Mirhoseini",
+      "Krzysztof Maziarz",
+      "Andy Davis",
+      "Quoc Le",
+      "Geoffrey Hinton",
+      "Jeff Dean"
+    ],
+    "summary": "The capacity of a neural network to absorb information is limited by its number of parameters. Conditional computation, where parts of the network are active on a per-example basis, has been proposed in theory as a way of dramatically increasing model capacity without a proportional increase in computation. In practice, however, there are significant algorithmic and performance challenges. In this"
+  },
+  "2404.19756": {
+    "title": "KAN: Kolmogorov-Arnold Networks",
+    "year": "2024",
+    "authors": [
+      "Ziming Liu",
+      "Yixuan Wang",
+      "Sachin Vaidya",
+      "Fabian Ruehle",
+      "James Halverson",
+      "Marin Soljačić",
+      "Thomas Y. Hou",
+      "Max Tegmark"
+    ],
+    "summary": "Inspired by the Kolmogorov-Arnold representation theorem, we propose Kolmogorov-Arnold Networks (KANs) as promising alternatives to Multi-Layer Perceptrons (MLPs). While MLPs have fixed activation functions on nodes (\"neurons\"), KANs have learnable activation functions on edges (\"weights\"). KANs have no linear weights at all -- every weight parameter is replaced by a univariate function parametriz"
+  },
+  "2210.17323": {
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "year": "2022",
+    "authors": [
+      "Elias Frantar",
+      "Saleh Ashkboos",
+      "Torsten Hoefler",
+      "Dan Alistarh"
+    ],
+    "summary": "Generative Pre-trained Transformer models, known as GPT or OPT, set themselves apart through breakthrough performance across complex language modelling tasks, but also by their extremely high computational and storage costs. Specifically, due to their massive size, even inference for large, highly-accurate GPT models may require multiple performant GPUs, which limits the usability of such models. "
+  },
+  "2002.11054": {
+    "title": "MLIR: A Compiler Infrastructure for the End of Moore's Law",
+    "year": "2020",
+    "authors": [
+      "Chris Lattner",
+      "Mehdi Amini",
+      "Uday Bondhugula",
+      "Albert Cohen",
+      "Andy Davis",
+      "Jacques Pienaar",
+      "River Riddle",
+      "Tatiana Shpeisman",
+      "Nicolas Vasilache",
+      "Oleksandr Zinenko"
+    ],
+    "summary": "This work presents MLIR, a novel approach to building reusable and extensible compiler infrastructure. MLIR aims to address software fragmentation, improve compilation for heterogeneous hardware, significantly reduce the cost of building domain specific compilers, and aid in connecting existing compilers together. MLIR facilitates the design and implementation of code generators, translators and o"
+  },
+  "2010.02502": {
+    "title": "Denoising Diffusion Implicit Models",
+    "year": "2020",
+    "authors": [
+      "Jiaming Song",
+      "Chenlin Meng",
+      "Stefano Ermon"
+    ],
+    "summary": "Denoising diffusion probabilistic models (DDPMs) have achieved high quality image generation without adversarial training, yet they require simulating a Markov chain for many steps to produce a sample. To accelerate sampling, we present denoising diffusion implicit models (DDIMs), a more efficient class of iterative implicit probabilistic models with the same training procedure as DDPMs. In DDPMs,"
+  },
+  "1512.03385": {
+    "title": "Deep Residual Learning for Image Recognition",
+    "year": "2015",
+    "authors": [
+      "Kaiming He",
+      "Xiangyu Zhang",
+      "Shaoqing Ren",
+      "Jian Sun"
+    ],
+    "summary": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these resid"
+  },
+  "2502.11089": {
+    "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+    "year": "2025",
+    "authors": [
+      "Jingyang Yuan",
+      "Huazuo Gao",
+      "Damai Dai",
+      "Junyu Luo",
+      "Liang Zhao",
+      "Zhengyan Zhang",
+      "Zhenda Xie",
+      "Y. X. Wei",
+      "Lean Wang",
+      "Zhiping Xiao",
+      "Yuqing Wang",
+      "Chong Ruan",
+      "Ming Zhang",
+      "Wenfeng Liang",
+      "Wangding Zeng"
+    ],
+    "summary": "Long-context modeling is crucial for next-generation language models, yet the high computational cost of standard attention mechanisms poses significant computational challenges. Sparse attention offers a promising direction for improving efficiency while maintaining model capabilities. We present NSA, a Natively trainable Sparse Attention mechanism that integrates algorithmic innovations with har"
+  },
+  "1909.08053": {
+    "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+    "year": "2019",
+    "authors": [
+      "Mohammad Shoeybi",
+      "Mostofa Patwary",
+      "Raul Puri",
+      "Patrick LeGresley",
+      "Jared Casper",
+      "Bryan Catanzaro"
+    ],
+    "summary": "Recent work in language modeling demonstrates that training large transformer models advances the state of the art in Natural Language Processing applications. However, very large models can be quite difficult to train due to memory constraints. In this work, we present our techniques for training very large transformer models and implement a simple, efficient intra-layer model parallel approach t"
+  },
+  "2305.14314": {
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "year": "2023",
+    "authors": [
+      "Tim Dettmers",
+      "Artidoro Pagnoni",
+      "Ari Holtzman",
+      "Luke Zettlemoyer"
+    ],
+    "summary": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly rel"
+  },
+  "2312.07104": {
+    "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+    "year": "2023",
+    "authors": [
+      "Lianmin Zheng",
+      "Liangsheng Yin",
+      "Zhiqiang Xie",
+      "Chuyue Sun",
+      "Jeff Huang",
+      "Cody Hao Yu",
+      "Shiyi Cao",
+      "Christos Kozyrakis",
+      "Ion Stoica",
+      "Joseph E. Gonzalez",
+      "Clark Barrett",
+      "Ying Sheng"
+    ],
+    "summary": "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, control flow, and structured inputs/outputs. However, efficient systems are lacking for programming and executing these applications. We introduce SGLang, a system for efficient execution of complex language model programs. SGLang consists of a frontend langua"
+  },
+  "1802.04799": {
+    "title": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning",
+    "year": "2018",
+    "authors": [
+      "Tianqi Chen",
+      "Thierry Moreau",
+      "Ziheng Jiang",
+      "Lianmin Zheng",
+      "Eddie Yan",
+      "Meghan Cowan",
+      "Haichen Shen",
+      "Leyuan Wang",
+      "Yuwei Hu",
+      "Luis Ceze",
+      "Carlos Guestrin",
+      "Arvind Krishnamurthy"
+    ],
+    "summary": "There is an increasing need to bring machine learning to a wide diversity of hardware devices. Current frameworks rely on vendor-specific operator libraries and optimize for a narrow range of server-class GPUs. Deploying workloads to new platforms -- such as mobile phones, embedded devices, and accelerators (e.g., FPGAs, ASICs) -- requires significant manual effort. We propose TVM, a compiler that"
+  },
+  "2202.00512": {
+    "title": "Progressive Distillation for Fast Sampling of Diffusion Models",
+    "year": "2022",
+    "authors": [
+      "Tim Salimans",
+      "Jonathan Ho"
+    ],
+    "summary": "Diffusion models have recently shown great promise for generative modeling, outperforming GANs on perceptual quality and autoregressive models at density estimation. A remaining downside is their slow sampling time: generating high quality samples takes many hundreds or thousands of model evaluations. Here we make two contributions to help eliminate this downside: First, we present new parameteriz"
+  },
+  "2206.00927": {
+    "title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+    "year": "2022",
+    "authors": [
+      "Cheng Lu",
+      "Yuhao Zhou",
+      "Fan Bao",
+      "Jianfei Chen",
+      "Chongxuan Li",
+      "Jun Zhu"
+    ],
+    "summary": "Diffusion probabilistic models (DPMs) are emerging powerful generative models. Despite their high-quality generation performance, DPMs still suffer from their slow sampling as they generally need hundreds or thousands of sequential function evaluations (steps) of large neural networks to draw a sample. Sampling from DPMs can be viewed alternatively as solving the corresponding diffusion ordinary d"
+  },
+  "2208.07339": {
+    "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+    "year": "2022",
+    "authors": [
+      "Tim Dettmers",
+      "Mike Lewis",
+      "Younes Belkada",
+      "Luke Zettlemoyer"
+    ],
+    "summary": "Large language models have been widely adopted but require significant GPU memory for inference. We develop a procedure for Int8 matrix multiplication for feed-forward and attention projection layers in transformers, which cut the memory needed for inference by half while retaining full precision performance. With our method, a 175B parameter 16/32-bit checkpoint can be loaded, converted to Int8, "
+  },
+  "2309.06180": {
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "year": "2023",
+    "authors": [
+      "Woosuk Kwon",
+      "Zhuohan Li",
+      "Siyuan Zhuang",
+      "Ying Sheng",
+      "Lianmin Zheng",
+      "Cody Hao Yu",
+      "Joseph E. Gonzalez",
+      "Hao Zhang",
+      "Ion Stoica"
+    ],
+    "summary": "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically. When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size. To address"
+  },
+  "1502.03167": {
+    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+    "year": "2015",
+    "authors": [
+      "Sergey Ioffe",
+      "Christian Szegedy"
+    ],
+    "summary": "Training Deep Neural Networks is complicated by the fact that the distribution of each layer's inputs changes during training, as the parameters of the previous layers change. This slows down the training by requiring lower learning rates and careful parameter initialization, and makes it notoriously hard to train models with saturating nonlinearities. We refer to this phenomenon as internal covar"
+  },
+  "1502.01852": {
+    "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification",
+    "year": "2015",
+    "authors": [
+      "Kaiming He",
+      "Xiangyu Zhang",
+      "Shaoqing Ren",
+      "Jian Sun"
+    ],
+    "summary": "Rectified activation units (rectifiers) are essential for state-of-the-art neural networks. In this work, we study rectifier neural networks for image classification from two aspects. First, we propose a Parametric Rectified Linear Unit (PReLU) that generalizes the traditional rectified unit. PReLU improves model fitting with nearly zero extra computational cost and little overfitting risk. Second"
+  },
+  "1801.04381": {
+    "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
+    "year": "2018",
+    "authors": [
+      "Mark Sandler",
+      "Andrew Howard",
+      "Menglong Zhu",
+      "Andrey Zhmoginov",
+      "Liang-Chieh Chen"
+    ],
+    "summary": "In this paper we describe a new mobile architecture, MobileNetV2, that improves the state of the art performance of mobile models on multiple tasks and benchmarks as well as across a spectrum of different model sizes. We also describe efficient ways of applying these mobile models to object detection in a novel framework we call SSDLite. Additionally, we demonstrate how to build mobile semantic se"
+  },
+  "1712.05877": {
+    "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+    "year": "2017",
+    "authors": [
+      "Benoit Jacob",
+      "Skirmantas Kligys",
+      "Bo Chen",
+      "Menglong Zhu",
+      "Matthew Tang",
+      "Andrew Howard",
+      "Hartwig Adam",
+      "Dmitry Kalenichenko"
+    ],
+    "summary": "The rising popularity of intelligent mobile devices and the daunting computational cost of deep learning-based models call for efficient and accurate on-device inference schemes. We propose a quantization scheme that allows inference to be carried out using integer-only arithmetic, which can be implemented more efficiently than floating point inference on commonly available integer-only hardware. "
+  },
+  "2307.08691": {
+    "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+    "year": "2023",
+    "authors": [
+      "Tri Dao"
+    ],
+    "summary": "Scaling Transformers to longer sequence lengths has been a major problem in the last several years, promising to improve performance in language modeling and high-resolution image understanding, as well as to unlock new applications in code, audio, and video generation. The attention layer is the main bottleneck in scaling to longer sequences, as its runtime and memory increase quadratically in th"
+  },
+  "1506.02626": {
+    "title": "Learning both Weights and Connections for Efficient Neural Networks",
+    "year": "2015",
+    "authors": [
+      "Song Han",
+      "Jeff Pool",
+      "John Tran",
+      "William J. Dally"
+    ],
+    "summary": "Neural networks are both computationally intensive and memory intensive, making them difficult to deploy on embedded systems. Also, conventional networks fix the architecture before training starts; as a result, training cannot improve the architecture. To address these limitations, we describe a method to reduce the storage and computation required by neural networks by an order of magnitude with"
+  },
+  "1607.06450": {
+    "title": "Layer Normalization",
+    "year": "2016",
+    "authors": [
+      "Jimmy Lei Ba",
+      "Jamie Ryan Kiros",
+      "Geoffrey E. Hinton"
+    ],
+    "summary": "Training state-of-the-art, deep neural networks is computationally expensive. One way to reduce the training time is to normalize the activities of the neurons. A recently introduced technique called batch normalization uses the distribution of the summed input to a neuron over a mini-batch of training cases to compute a mean and variance which are then used to normalize the summed input to that n"
+  },
+  "2412.19437": {
+    "title": "DeepSeek-V3 Technical Report",
+    "year": "2024",
+    "authors": [
+      " DeepSeek-AI",
+      "Aixin Liu",
+      "Bei Feng",
+      "Bing Xue",
+      "Bingxuan Wang",
+      "Bochao Wu",
+      "Chengda Lu",
+      "Chenggang Zhao",
+      "Chengqi Deng",
+      "Chenyu Zhang",
+      "Chong Ruan",
+      "Damai Dai",
+      "Daya Guo",
+      "Dejian Yang",
+      "Deli Chen",
+      "Dongjie Ji",
+      "Erhang Li",
+      "Fangyun Lin",
+      "Fucong Dai",
+      "Fuli Luo",
+      "Guangbo Hao",
+      "Guanting Chen",
+      "Guowei Li",
+      "H. Zhang",
+      "Han Bao",
+      "Hanwei Xu",
+      "Haocheng Wang",
+      "Haowei Zhang",
+      "Honghui Ding",
+      "Huajian Xin",
+      "Huazuo Gao",
+      "Hui Li",
+      "Hui Qu",
+      "J. L. Cai",
+      "Jian Liang",
+      "Jianzhong Guo",
+      "Jiaqi Ni",
+      "Jiashi Li",
+      "Jiawei Wang",
+      "Jin Chen",
+      "Jingchang Chen",
+      "Jingyang Yuan",
+      "Junjie Qiu",
+      "Junlong Li",
+      "Junxiao Song",
+      "Kai Dong",
+      "Kai Hu",
+      "Kaige Gao",
+      "Kang Guan",
+      "Kexin Huang",
+      "Kuai Yu",
+      "Lean Wang",
+      "Lecong Zhang",
+      "Lei Xu",
+      "Leyi Xia",
+      "Liang Zhao",
+      "Litong Wang",
+      "Liyue Zhang",
+      "Meng Li",
+      "Miaojun Wang",
+      "Mingchuan Zhang",
+      "Minghua Zhang",
+      "Minghui Tang",
+      "Mingming Li",
+      "Ning Tian",
+      "Panpan Huang",
+      "Peiyi Wang",
+      "Peng Zhang",
+      "Qiancheng Wang",
+      "Qihao Zhu",
+      "Qinyu Chen",
+      "Qiushi Du",
+      "R. J. Chen",
+      "R. L. Jin",
+      "Ruiqi Ge",
+      "Ruisong Zhang",
+      "Ruizhe Pan",
+      "Runji Wang",
+      "Runxin Xu",
+      "Ruoyu Zhang",
+      "Ruyi Chen",
+      "S. S. Li",
+      "Shanghao Lu",
+      "Shangyan Zhou",
+      "Shanhuang Chen",
+      "Shaoqing Wu",
+      "Shengfeng Ye",
+      "Shengfeng Ye",
+      "Shirong Ma",
+      "Shiyu Wang",
+      "Shuang Zhou",
+      "Shuiping Yu",
+      "Shunfeng Zhou",
+      "Shuting Pan",
+      "T. Wang",
+      "Tao Yun",
+      "Tian Pei",
+      "Tianyu Sun",
+      "W. L. Xiao",
+      "Wangding Zeng",
+      "Wanjia Zhao",
+      "Wei An",
+      "Wen Liu",
+      "Wenfeng Liang",
+      "Wenjun Gao",
+      "Wenqin Yu",
+      "Wentao Zhang",
+      "X. Q. Li",
+      "Xiangyue Jin",
+      "Xianzu Wang",
+      "Xiao Bi",
+      "Xiaodong Liu",
+      "Xiaohan Wang",
+      "Xiaojin Shen",
+      "Xiaokang Chen",
+      "Xiaokang Zhang",
+      "Xiaosha Chen",
+      "Xiaotao Nie",
+      "Xiaowen Sun",
+      "Xiaoxiang Wang",
+      "Xin Cheng",
+      "Xin Liu",
+      "Xin Xie",
+      "Xingchao Liu",
+      "Xingkai Yu",
+      "Xinnan Song",
+      "Xinxia Shan",
+      "Xinyi Zhou",
+      "Xinyu Yang",
+      "Xinyuan Li",
+      "Xuecheng Su",
+      "Xuheng Lin",
+      "Y. K. Li",
+      "Y. Q. Wang",
+      "Y. X. Wei",
+      "Y. X. Zhu",
+      "Yang Zhang",
+      "Yanhong Xu",
+      "Yanhong Xu",
+      "Yanping Huang",
+      "Yao Li",
+      "Yao Zhao",
+      "Yaofeng Sun",
+      "Yaohui Li",
+      "Yaohui Wang",
+      "Yi Yu",
+      "Yi Zheng",
+      "Yichao Zhang",
+      "Yifan Shi",
+      "Yiliang Xiong",
+      "Ying He",
+      "Ying Tang",
+      "Yishi Piao",
+      "Yisong Wang",
+      "Yixuan Tan",
+      "Yiyang Ma",
+      "Yiyuan Liu",
+      "Yongqiang Guo",
+      "Yu Wu",
+      "Yuan Ou",
+      "Yuchen Zhu",
+      "Yuduan Wang",
+      "Yue Gong",
+      "Yuheng Zou",
+      "Yujia He",
+      "Yukun Zha",
+      "Yunfan Xiong",
+      "Yunxian Ma",
+      "Yuting Yan",
+      "Yuxiang Luo",
+      "Yuxiang You",
+      "Yuxuan Liu",
+      "Yuyang Zhou",
+      "Z. F. Wu",
+      "Z. Z. Ren",
+      "Zehui Ren",
+      "Zhangli Sha",
+      "Zhe Fu",
+      "Zhean Xu",
+      "Zhen Huang",
+      "Zhen Zhang",
+      "Zhenda Xie",
+      "Zhengyan Zhang",
+      "Zhewen Hao",
+      "Zhibin Gou",
+      "Zhicheng Ma",
+      "Zhigang Yan",
+      "Zhihong Shao",
+      "Zhipeng Xu",
+      "Zhiyu Wu",
+      "Zhongyu Zhang",
+      "Zhuoshu Li",
+      "Zihui Gu",
+      "Zijia Zhu",
+      "Zijun Liu",
+      "Zilin Li",
+      "Ziwei Xie",
+      "Ziyang Song",
+      "Ziyi Gao",
+      "Zizheng Pan"
+    ],
+    "summary": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2. Furthermore, DeepSeek-V3 pioneers an auxiliary-loss-free strategy for loa"
+  },
+  "1207.0580": {
+    "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+    "year": "2012",
+    "authors": [
+      "Geoffrey E. Hinton",
+      "Nitish Srivastava",
+      "Alex Krizhevsky",
+      "Ilya Sutskever",
+      "Ruslan R. Salakhutdinov"
+    ],
+    "summary": "When a large feedforward neural network is trained on a small training set, it typically performs poorly on held-out test data. This \"overfitting\" is greatly reduced by randomly omitting half of the feature detectors on each training case. This prevents complex co-adaptations in which a feature detector is only helpful in the context of several other specific feature detectors. Instead, each neuro"
+  },
+  "2402.17764": {
+    "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+    "year": "2024",
+    "authors": [
+      "Shuming Ma",
+      "Hongyu Wang",
+      "Lingxiao Ma",
+      "Lei Wang",
+      "Wenhui Wang",
+      "Shaohan Huang",
+      "Li Dong",
+      "Ruiping Wang",
+      "Jilong Xue",
+      "Furu Wei"
+    ],
+    "summary": "Recent research, such as BitNet, is paving the way for a new era of 1-bit Large Language Models (LLMs). In this work, we introduce a 1-bit LLM variant, namely BitNet b1.58, in which every single parameter (or weight) of the LLM is ternary {-1, 0, 1}. It matches the full-precision (i.e., FP16 or BF16) Transformer LLM with the same model size and training tokens in terms of both perplexity and end-t"
+  },
+  "2303.01469": {
+    "title": "Consistency Models",
+    "year": "2023",
+    "authors": [
+      "Yang Song",
+      "Prafulla Dhariwal",
+      "Mark Chen",
+      "Ilya Sutskever"
+    ],
+    "summary": "Diffusion models have significantly advanced the fields of image, audio, and video generation, but they depend on an iterative sampling process that causes slow generation. To overcome this limitation, we propose consistency models, a new family of models that generate high quality samples by directly mapping noise to data. They support fast one-step generation by design, while still allowing mult"
+  },
+  "2201.03545": {
+    "title": "A ConvNet for the 2020s",
+    "year": "2022",
+    "authors": [
+      "Zhuang Liu",
+      "Hanzi Mao",
+      "Chao-Yuan Wu",
+      "Christoph Feichtenhofer",
+      "Trevor Darrell",
+      "Saining Xie"
+    ],
+    "summary": "The \"Roaring 20s\" of visual recognition began with the introduction of Vision Transformers (ViTs), which quickly superseded ConvNets as the state-of-the-art image classification model. A vanilla ViT, on the other hand, faces difficulties when applied to general computer vision tasks such as object detection and semantic segmentation. It is the hierarchical Transformers (e.g., Swin Transformers) th"
+  },
+  "1701.07875": {
+    "title": "Wasserstein GAN",
+    "year": "2017",
+    "authors": [
+      "Martin Arjovsky",
+      "Soumith Chintala",
+      "Léon Bottou"
+    ],
+    "summary": "We introduce a new algorithm named WGAN, an alternative to traditional GAN training. In this new model, we show that we can improve the stability of learning, get rid of problems like mode collapse, and provide meaningful learning curves useful for debugging and hyperparameter searches. Furthermore, we show that the corresponding optimization problem is sound, and provide extensive theoretical wor"
+  },
+  "2501.01005": {
+    "title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+    "year": "2025",
+    "authors": [
+      "Zihao Ye",
+      "Lequn Chen",
+      "Ruihang Lai",
+      "Wuwei Lin",
+      "Yineng Zhang",
+      "Stephanie Wang",
+      "Tianqi Chen",
+      "Baris Kasikci",
+      "Vinod Grover",
+      "Arvind Krishnamurthy",
+      "Luis Ceze"
+    ],
+    "summary": "Transformers, driven by attention mechanisms, form the foundation of large language models (LLMs). As these models scale up, efficient GPU attention kernels become essential for high-throughput and low-latency inference. Diverse LLM applications demand flexible and high-performance attention solutions. We present FlashInfer: a customizable and efficient attention engine for LLM serving. FlashInfer"
+  },
+  "2407.08608": {
+    "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+    "year": "2024",
+    "authors": [
+      "Jay Shah",
+      "Ganesh Bikshandi",
+      "Ying Zhang",
+      "Vijay Thakkar",
+      "Pradeep Ramani",
+      "Tri Dao"
+    ],
+    "summary": "Attention, as a core layer of the ubiquitous Transformer architecture, is the bottleneck for large language models and long-context applications. FlashAttention elaborated an approach to speed up attention on GPUs through minimizing memory reads/writes. However, it has yet to take advantage of new capabilities present in recent hardware, with FlashAttention-2 achieving only 35% utilization on the "
+  },
+  "2205.14135": {
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "year": "2022",
+    "authors": [
+      "Tri Dao",
+      "Daniel Y. Fu",
+      "Stefano Ermon",
+      "Atri Rudra",
+      "Christopher Ré"
+    ],
+    "summary": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware -"
+  },
+  "2010.11929": {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "year": "2020",
+    "authors": [
+      "Alexey Dosovitskiy",
+      "Lucas Beyer",
+      "Alexander Kolesnikov",
+      "Dirk Weissenborn",
+      "Xiaohua Zhai",
+      "Thomas Unterthiner",
+      "Mostafa Dehghani",
+      "Matthias Minderer",
+      "Georg Heigold",
+      "Sylvain Gelly",
+      "Jakob Uszkoreit",
+      "Neil Houlsby"
+    ],
+    "summary": "While the Transformer architecture has become the de-facto standard for natural language processing tasks, its applications to computer vision remain limited. In vision, attention is either applied in conjunction with convolutional networks, or used to replace certain components of convolutional networks while keeping their overall structure in place. We show that this reliance on CNNs is not nece"
+  },
+  "2412.06464": {
+    "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+    "year": "2024",
+    "authors": [
+      "Songlin Yang",
+      "Jan Kautz",
+      "Ali Hatamizadeh"
+    ],
+    "summary": "Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited. To address these limitations, recent work has explored two distinct mechanisms: gating for adaptive memory control and the delta update rule for precise memory modifications. We observe that these mechanisms are complementary: gat"
+  },
+  "2403.03206": {
+    "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
+    "year": "2024",
+    "authors": [
+      "Patrick Esser",
+      "Sumith Kulal",
+      "Andreas Blattmann",
+      "Rahim Entezari",
+      "Jonas Müller",
+      "Harry Saini",
+      "Yam Levi",
+      "Dominik Lorenz",
+      "Axel Sauer",
+      "Frederic Boesel",
+      "Dustin Podell",
+      "Tim Dockhorn",
+      "Zion English",
+      "Kyle Lacey",
+      "Alex Goodwin",
+      "Yannik Marek",
+      "Robin Rombach"
+    ],
+    "summary": "Diffusion models create data from noise by inverting the forward paths of data towards noise and have emerged as a powerful generative modeling technique for high-dimensional, perceptual data such as images and videos. Rectified flow is a recent generative model formulation that connects data and noise in a straight line. Despite its better theoretical properties and conceptual simplicity, it is n"
+  }
+}

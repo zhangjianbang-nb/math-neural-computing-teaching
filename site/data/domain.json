@@ -1,0 +1,59 @@
+{
+  "name": "数学基础驱动的高效神经计算",
+  "name_en": "Mathematical Foundations of Efficient Neural Computing",
+  "profile": "L3",
+  "tagline": "从数学结构到网络架构，再到 Kernel 与硬件：一条可验证的效率链条",
+  "intro": "本站研究一个交叉问题：数学问题的结构（线性、稀疏、对称、局部、守恒、低秩）如何决定神经网络的可表达性与计算复杂度，又如何在编译器与 GPU 上变成真实的延迟、带宽与能耗。它不是生成式模型的综述，也不是 CUDA 教程，而是把「数学 → 架构 → 算法 → 系统 → 硬件」五层放在同一张坐标上，用论文、公式、实测数字与失败条件互相校验。",
+  "scope": [
+    "包含：逼近论与谱分析、SDE/ODE/PDE、几何与最优传输、算子学习、注意力/SSM/MoE、生成式动力学、量化/稀疏/蒸馏、编译器、GPU kernel、Roofline 与协同设计",
+    "不包含：纯应用型 prompt 工程、与计算效率无关的纯 benchmark 排名、硬件电路设计细节"
+  ],
+  "learning_path": [
+    {
+      "stage": "① 建立直觉",
+      "items": [
+        "读旗舰故事《一滴梯度的旅程》",
+        "看方向地图的四层结构"
+      ]
+    },
+    {
+      "stage": "② 理论打底",
+      "items": [
+        "按先修顺序学 27 张理论卡",
+        "每张卡手算一个数字例子"
+      ]
+    },
+    {
+      "stage": "③ 论文精读",
+      "items": [
+        "按讲次读 40 篇核心论文",
+        "每篇画出方法流水线与证据链"
+      ]
+    },
+    {
+      "stage": "④ 全书串联",
+      "items": [
+        "读十三章，把数学、架构、系统、硬件串成一条线"
+      ]
+    },
+    {
+      "stage": "⑤ 自测",
+      "items": [
+        "五层题库 110 题",
+        "错题回链到理论卡/论文页"
+      ]
+    }
+  ],
+  "external_review": "",
+  "updated": "2026-12-05",
+  "stats": {
+    "directions": 13,
+    "classic_algorithms": 34,
+    "core_papers": 40,
+    "recent_papers": 24,
+    "total_papers": 64,
+    "theory": 27,
+    "stories": 5,
+    "assessments": 110
+  }
+}

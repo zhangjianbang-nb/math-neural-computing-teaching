@@ -1,0 +1,501 @@
+[
+  {
+    "id": "m1-foundations",
+    "layer": "M",
+    "name": "数学分析与线性代数基础",
+    "name_en": "Mathematical Analysis & Linear Algebra",
+    "question": "连续函数、算子与矩阵的结构如何决定一个学习问题可被怎样逼近、以什么速率逼近？",
+    "why": "没有逼近论与谱分析，网络设计只能靠试错；有了它们，才能判断一个架构在什么函数类上有理论优势。",
+    "core_tech": [
+      "通用逼近定理",
+      "深度 ReLU 逼近速率",
+      "神经正切核（NTK）",
+      "谱偏置"
+    ],
+    "teams": [
+      "MIT",
+      "NYU",
+      "ETH Zürich"
+    ],
+    "key_papers": [
+      "cybenko-1989",
+      "hornik-1991",
+      "ntk-2018",
+      "spectral-bias-2019",
+      "yarotsky-2017",
+      "kan-2024"
+    ],
+    "recent": "2021 年后，NTK 的局限被反复讨论，研究重心转向「特征学习」与「深度带来的指数级逼近优势」；KAN 把可学习函数搬到边上，重新点燃了逼近论与架构的交叉。",
+    "challenges": [
+      "NTK 只在无限宽极限成立，有限宽特征学习仍缺统一理论",
+      "逼近速率与优化可达性之间存在鸿沟",
+      "高维函数类的复杂度难以精确刻画"
+    ],
+    "related": [
+      "m2-probability",
+      "a1-numerical",
+      "a2-architecture"
+    ]
+  },
+  {
+    "id": "m2-probability",
+    "layer": "M",
+    "name": "概率、随机过程与随机微分方程",
+    "name_en": "Probability, Stochastic Processes & SDEs",
+    "question": "如何用前向加噪/反向去噪的随机过程，把一个简单分布搬运到复杂数据分布？",
+    "why": "扩散模型、score matching、薛定谔桥都以 SDE 为骨架；不理解路径测度，就只能调参不能设计。",
+    "core_tech": [
+      "前向/反向 SDE",
+      "Fokker-Planck 方程",
+      "score matching",
+      "薛定谔桥与 IPF"
+    ],
+    "teams": [
+      "Stanford",
+      "Oxford",
+      "ENS Paris"
+    ],
+    "key_papers": [
+      "sohl-dickstein-2015",
+      "ddpm-2020",
+      "score-sde-2021",
+      "diffusion-sb-2021",
+      "i2sb-2023"
+    ],
+    "recent": "2023 年后，研究从「更好的采样器」转向「更少步数 + 更优路径」：薛定谔桥、流匹配、一致性模型都在重写路径本身。",
+    "challenges": [
+      "少步采样的质量-速度帕累托前沿仍未解决",
+      "高维路径测度的数值稳定性",
+      "离散数据上的扩散定义"
+    ],
+    "related": [
+      "m3-dynamics",
+      "a3-generative",
+      "m4-geometry-ot"
+    ]
+  },
+  {
+    "id": "m3-dynamics",
+    "layer": "M",
+    "name": "微分方程与动力系统",
+    "name_en": "Differential Equations & Dynamical Systems",
+    "question": "怎样把 ODE/PDE 的局部演化、守恒量与稳定性写进网络结构，而不是让网络从数据里硬学？",
+    "why": "物理仿真、长时序预测、连续深度模型都依赖动力学结构；结构对了，样本效率和长期稳定性会同时改善。",
+    "core_tech": [
+      "Neural ODE 与伴随法",
+      "PINN 残差损失",
+      "Hamilton 方程与辛积分",
+      "Koopman 算子",
+      "选择性状态空间"
+    ],
+    "teams": [
+      "Toronto",
+      "Brown",
+      "Caltech"
+    ],
+    "key_papers": [
+      "neural-ode-2018",
+      "pinn-2019",
+      "hamiltonian-2019",
+      "koopman-2018",
+      "mamba-2023"
+    ],
+    "recent": "SSM（Mamba）把动力系统的选择性写进线性时间序列模型，2024 年的 Mamba-2 进一步揭示它与注意力的对偶。",
+    "challenges": [
+      "长期 rollout 的误差累积",
+      "刚性方程的稳定积分",
+      "守恒律与观测噪声的冲突"
+    ],
+    "related": [
+      "m1-foundations",
+      "a1-numerical",
+      "a3-generative"
+    ]
+  },
+  {
+    "id": "m4-geometry-ot",
+    "layer": "M",
+    "name": "几何、优化与最优传输",
+    "name_en": "Geometry, Optimization & Optimal Transport",
+    "question": "对称性、流形结构与分布之间的距离，如何变成网络里的等变约束与更稳定的训练目标？",
+    "why": "几何先验能显著减少样本与参数冗余；最优传输给了比较分布、设计生成路径的统一语言。",
+    "core_tech": [
+      "群等变卷积",
+      "E(n) 等变消息传递",
+      "Wasserstein 距离",
+      "Sinkhorn 迭代",
+      "薛定谔桥"
+    ],
+    "teams": [
+      "Oxford",
+      "Amsterdam",
+      "MIT"
+    ],
+    "key_papers": [
+      "group-equivariant-2016",
+      "geometric-dl-2021",
+      "egnn-2021",
+      "wgan-2017",
+      "computational-ot-2019"
+    ],
+    "recent": "等变网络从离散群走向连续群与流形；最优传输则与生成模型深度合流（WGAN、SB、流匹配）。",
+    "challenges": [
+      "高阶等变张量的计算成本",
+      "流形上的卷积定义不唯一",
+      "OT 的样本复杂度"
+    ],
+    "related": [
+      "m2-probability",
+      "a2-architecture",
+      "a3-generative"
+    ]
+  },
+  {
+    "id": "a1-numerical",
+    "layer": "A",
+    "name": "数值计算与算子学习",
+    "name_en": "Numerical Computation & Operator Learning",
+    "question": "能否直接学习「函数到函数」的映射，而不是在固定网格上学习「向量到向量」？",
+    "why": "PDE 求解器每换一次网格就要重训；算子学习把分辨率从模型里剥离，是科学计算与深度学习的关键接口。",
+    "core_tech": [
+      "DeepONet 分支-主干",
+      "FNO 谱卷积",
+      "核积分算子",
+      "KAN 样条边"
+    ],
+    "teams": [
+      "Caltech",
+      "Purdue",
+      "MIT"
+    ],
+    "key_papers": [
+      "deeponet-2021",
+      "fno-2021",
+      "neural-operator-2021",
+      "kan-2024"
+    ],
+    "recent": "2023 年后，算子学习开始与 Transformer、等变结构、多尺度分解结合；KAN 则从逼近论侧给出另一种函数表示。",
+    "challenges": [
+      "离散不变性的严格证明",
+      "高维 PDE 的维度灾难",
+      "外推与稳定性保证"
+    ],
+    "related": [
+      "m1-foundations",
+      "m3-dynamics",
+      "a2-architecture"
+    ]
+  },
+  {
+    "id": "a0-architecture-design",
+    "layer": "A",
+    "name": "神经网络架构设计",
+    "name_en": "Neural Architecture Design: Blocks, Priors & Scale",
+    "question": "把哪些「积木」按什么顺序拼起来，才能让梯度可训、表示可扩、计算可控？",
+    "why": "架构设计不是堆模块：残差、归一化、初始化、卷积/注意力/深度可分离卷积各自解决一个训练或表达问题；不理解积木的职责，就只能复制别人的网络。",
+    "core_tech": [
+      "残差连接",
+      "批/层归一化",
+      "权重初始化",
+      "Dropout",
+      "深度可分离卷积",
+      "Patch Embedding",
+      "ConvNeXt 现代化卷积"
+    ],
+    "teams": [
+      "Microsoft Research",
+      "Google Brain",
+      "Meta AI",
+      "Tsinghua"
+    ],
+    "key_papers": [
+      "resnet-2015",
+      "batchnorm-2015",
+      "layernorm-2016",
+      "dropout-2014",
+      "init-2015",
+      "mobilenetv2-2018",
+      "vit-2020",
+      "convnext-2022"
+    ],
+    "recent": "2020 年后，架构设计从「手工积木」转向「可扩展的通用主干」：ViT 把图像变成 token，ConvNeXt 把卷积现代化，二者在同一张「先验-规模」坐标上竞争。",
+    "challenges": [
+      "归纳偏置与数据规模的匹配",
+      "深层网络的退化与归一化位置",
+      "卷积/注意力的混合比例",
+      "架构搜索的可迁移性"
+    ],
+    "related": [
+      "a2-architecture",
+      "m1-foundations",
+      "e1-efficiency"
+    ]
+  },
+  {
+    "id": "a2-architecture",
+    "layer": "A",
+    "name": "神经网络表达与架构",
+    "name_en": "Neural Architecture & Expressivity",
+    "question": "怎样的信息交互模式（全局/局部/稀疏/条件/多尺度）能在可控计算量下表达目标函数？",
+    "why": "架构决定了计算图，也决定了后续 Kernel 与硬件的优化空间；不理解表达性与复杂度，就只能追 SOTA。",
+    "core_tech": [
+      "自注意力",
+      "线性/稀疏注意力",
+      "状态空间模型",
+      "混合专家路由",
+      "等变消息传递"
+    ],
+    "teams": [
+      "Google",
+      "Meta",
+      "DeepSeek"
+    ],
+    "key_papers": [
+      "attention-2017",
+      "linear-attention-2020",
+      "sparse-transformer-2019",
+      "longformer-2020",
+      "mamba2-2024",
+      "moe-2017",
+      "switch-2021"
+    ],
+    "recent": "2024–2025 的主线是「注意力之后」：SSM、线性注意力、原生稀疏注意力在同一张「表达性-复杂度」坐标上竞争。",
+    "challenges": [
+      "长上下文下的有效感受野",
+      "稀疏结构的可训练性",
+      "条件计算的负载均衡"
+    ],
+    "related": [
+      "m1-foundations",
+      "a1-numerical",
+      "e3-gpu"
+    ]
+  },
+  {
+    "id": "a3-generative",
+    "layer": "A",
+    "name": "生成式建模与动力学算法",
+    "name_en": "Generative Modeling & Dynamics Algorithms",
+    "question": "如何用一个可训练的动力系统，把噪声变成数据，并让采样步数尽可能少？",
+    "why": "生成模型是数学（SDE/OT）、架构（U-Net/DiT）与工程（kernel/并行）最密集的交汇点。",
+    "core_tech": [
+      "变分自编码",
+      "对抗训练",
+      "流匹配",
+      "整流流",
+      "一致性蒸馏"
+    ],
+    "teams": [
+      "OpenAI",
+      "Stability AI",
+      "MIT"
+    ],
+    "key_papers": [
+      "vae-2014",
+      "gan-2014",
+      "flow-matching-2023",
+      "rectified-flow-2023",
+      "stochastic-interpolants-2023",
+      "dit-2023",
+      "consistency-models-2023"
+    ],
+    "recent": "2023–2025：流匹配 + DiT 成为图像/视频生成主干；一致性模型与蒸馏把采样压到 1–4 步。",
+    "challenges": [
+      "一步生成的质量损失",
+      "高分辨率下的显存与注意力成本",
+      "离散/多模态数据的统一路径"
+    ],
+    "related": [
+      "m2-probability",
+      "m4-geometry-ot",
+      "e1-efficiency"
+    ]
+  },
+  {
+    "id": "e1-efficiency",
+    "layer": "E",
+    "name": "模型效率算法",
+    "name_en": "Model Efficiency Algorithms",
+    "question": "在不显著损失质量的前提下，如何减少参数、位宽、采样步数与计算量？",
+    "why": "效率不是部署后的补丁，而是训练目标的一部分；量化/稀疏/蒸馏会反过来改变架构选择。",
+    "core_tech": [
+      "幅值剪枝",
+      "混合精度量化",
+      "GPTQ 后训练量化",
+      "QLoRA 低秩微调",
+      "三值权重"
+    ],
+    "teams": [
+      "NVIDIA",
+      "IST Austria",
+      "Microsoft"
+    ],
+    "key_papers": [
+      "pruning-2015",
+      "llm-int8-2022",
+      "gptq-2023",
+      "qlora-2023",
+      "bitnet-2024"
+    ],
+    "recent": "2023 年后，4-bit 推理成为常态；1.58-bit 三值权重把「训练-推理同构」推到极致。",
+    "challenges": [
+      "离群值导致的精度塌陷",
+      "低比特下的训练稳定性",
+      "稀疏结构在真实硬件上的加速比"
+    ],
+    "related": [
+      "a2-architecture",
+      "e2-systems",
+      "h2-codesign"
+    ]
+  },
+  {
+    "id": "e2-systems",
+    "layer": "E",
+    "name": "计算图、编译器与系统",
+    "name_en": "Computational Graphs, Compilers & Systems",
+    "question": "怎样把数学计算图自动 lowering 成贴合目标硬件的执行程序？",
+    "why": "同一个数学算法，不同编译与调度可能差 3–10 倍；编译器是算法与硬件之间的翻译层。",
+    "core_tech": [
+      "计算图优化",
+      "TVM 调度搜索",
+      "MLIR 多层 IR",
+      "Triton 块级 DSL",
+      "RadixAttention"
+    ],
+    "teams": [
+      "Apache",
+      "LLVM",
+      "OpenAI"
+    ],
+    "key_papers": [
+      "tvm-2018",
+      "mlir-2020",
+      "triton-2019",
+      "sglang-2024"
+    ],
+    "recent": "2023 年后，编译器从「算子级」走向「服务级」：SGLang 把前缀复用与结构化程序编译进运行时。",
+    "challenges": [
+      "动态形状与数据依赖",
+      "多层 IR 的语义一致性",
+      "自动调优的搜索成本"
+    ],
+    "related": [
+      "a2-architecture",
+      "e3-gpu",
+      "h1-hardware"
+    ]
+  },
+  {
+    "id": "e3-gpu",
+    "layer": "E",
+    "name": "GPU 并行与 Kernel 工程",
+    "name_en": "GPU Parallelism & Kernel Engineering",
+    "question": "如何用分块、在线算法、异步流水与并行划分，把算子压到硬件带宽/算力上限附近？",
+    "why": "很多模型不是算不动，而是被 HBM 读写与 kernel launch 拖死；Kernel 是效率的最后一公里。",
+    "core_tech": [
+      "FlashAttention 分块与在线 softmax",
+      "PagedAttention 分页 KV",
+      "张量并行",
+      "异步 TMA/WGMMA",
+      "可定制推理引擎"
+    ],
+    "teams": [
+      "NVIDIA",
+      "UW",
+      "Berkeley"
+    ],
+    "key_papers": [
+      "flash-attention-2022",
+      "flash-attention-2-2023",
+      "flash-attention-3-2024",
+      "paged-attention-2023",
+      "megatron-2019",
+      "flashinfer-2025",
+      "nsa-2025"
+    ],
+    "recent": "2024–2025：Hopper 异步指令、FP8、原生稀疏注意力把 kernel 设计与模型结构重新绑在一起。",
+    "challenges": [
+      "跨架构可移植性",
+      "动态负载下的尾延迟",
+      "低精度数值稳定性"
+    ],
+    "related": [
+      "a2-architecture",
+      "e2-systems",
+      "h1-hardware"
+    ]
+  },
+  {
+    "id": "h1-hardware",
+    "layer": "H",
+    "name": "计算硬件架构与性能模型",
+    "name_en": "Hardware Architecture & Performance Models",
+    "question": "GPU 的 SM、Tensor Core、SRAM/HBM 层级如何决定一个算子能跑多快？",
+    "why": "不懂 Roofline 与内存层级，优化就是盲人摸象；硬件约束应该反过来影响网络设计。",
+    "core_tech": [
+      "Roofline 模型",
+      "算术强度",
+      "Tensor Core 与 MMA",
+      "HBM/SRAM 层级",
+      "占用率与波次量化"
+    ],
+    "teams": [
+      "NVIDIA",
+      "UC Berkeley",
+      "ETH"
+    ],
+    "key_papers": [
+      "roofline-2009",
+      "flash-attention-3-2024"
+    ],
+    "recent": "Hopper/Blackwell 把异步拷贝与矩阵乘指令做成硬件流水线，性能模型从「带宽墙」走向「流水线墙」。",
+    "challenges": [
+      "统一内存与独立显存的模型差异",
+      "功耗墙下的频率调度",
+      "多芯互联的带宽瓶颈"
+    ],
+    "related": [
+      "e3-gpu",
+      "h2-codesign",
+      "e2-systems"
+    ]
+  },
+  {
+    "id": "h2-codesign",
+    "layer": "H",
+    "name": "算法-硬件协同设计",
+    "name_en": "Algorithm-Hardware Co-design",
+    "question": "能否同时设计数学近似、网络结构、Kernel 与硬件映射，使端到端成本最小？",
+    "why": "单层优化会互相抵消：更稀疏的模型可能更难并行，更低比特可能更吃带宽；协同设计才能拿到真实收益。",
+    "core_tech": [
+      "硬件感知 MoE",
+      "FP8 混合精度训练",
+      "DualPipe 流水",
+      "三值权重硬件",
+      "原生稀疏注意力"
+    ],
+    "teams": [
+      "DeepSeek",
+      "Microsoft",
+      "Google"
+    ],
+    "key_papers": [
+      "deepseek-v3-2024",
+      "bitnet-2024",
+      "nsa-2025",
+      "megatron-2019"
+    ],
+    "recent": "DeepSeek-V3 展示了「算法-系统-硬件」联合设计的工业级样本：MoE + FP8 + DualPipe 同时上线。",
+    "challenges": [
+      "搜索空间爆炸",
+      "仿真与真机的差距",
+      "跨代硬件的可迁移性"
+    ],
+    "related": [
+      "e1-efficiency",
+      "e3-gpu",
+      "h1-hardware"
+    ]
+  }
+]

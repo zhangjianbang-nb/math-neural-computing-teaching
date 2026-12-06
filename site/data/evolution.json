@@ -1,0 +1,493 @@
+{
+  "timeline": [
+    {
+      "year": 1989,
+      "title": "通用逼近定理",
+      "paper": "cybenko-1989",
+      "note": "单隐层网络可逼近任意连续函数"
+    },
+    {
+      "year": 1991,
+      "title": "多层网络逼近能力",
+      "paper": "hornik-1991",
+      "note": "从连续函数推广到可测函数"
+    },
+    {
+      "year": 1998,
+      "title": "卷积网络 LeNet-5",
+      "paper": null,
+      "note": "局部性与权重共享成为架构先验"
+    },
+    {
+      "year": 2009,
+      "title": "Roofline 模型",
+      "paper": "roofline-2009",
+      "note": "用算术强度判断计算/内存瓶颈"
+    },
+    {
+      "year": 2012,
+      "title": "Dropout",
+      "paper": "dropout-2014",
+      "note": "随机置零阻止特征共适应"
+    },
+    {
+      "year": 2015,
+      "title": "Kaiming 初始化与 BatchNorm",
+      "paper": "init-2015",
+      "note": "方差传播与批统计稳定深层训练"
+    },
+    {
+      "year": 2015,
+      "title": "ResNet",
+      "paper": "resnet-2015",
+      "note": "残差短路让极深网络可训"
+    },
+    {
+      "year": 2016,
+      "title": "LayerNorm",
+      "paper": "layernorm-2016",
+      "note": "不依赖批大小的归一化"
+    },
+    {
+      "year": 2018,
+      "title": "MobileNetV2",
+      "paper": "mobilenetv2-2018",
+      "note": "倒残差与线性瓶颈压到移动端"
+    },
+    {
+      "year": 2020,
+      "title": "ViT",
+      "paper": "vit-2020",
+      "note": "patch token 与大规模图像 Transformer"
+    },
+    {
+      "year": 2022,
+      "title": "ConvNeXt",
+      "paper": "convnext-2022",
+      "note": "卷积现代化，与 ViT 同规模竞争"
+    },
+    {
+      "year": 2014,
+      "title": "VAE 与 GAN",
+      "paper": "vae-2014",
+      "note": "变分推断与对抗博弈两条生成路线"
+    },
+    {
+      "year": 2015,
+      "title": "扩散模型起点",
+      "paper": "sohl-dickstein-2015",
+      "note": "非平衡热力学视角的前向/反向链"
+    },
+    {
+      "year": 2016,
+      "title": "群等变卷积",
+      "paper": "group-equivariant-2016",
+      "note": "把平移等变推广到离散群"
+    },
+    {
+      "year": 2017,
+      "title": "Transformer",
+      "paper": "attention-2017",
+      "note": "全局注意力替代循环"
+    },
+    {
+      "year": 2017,
+      "title": "稀疏门控 MoE",
+      "paper": "moe-2017",
+      "note": "条件计算的起点：参数规模与单 token 计算量解耦"
+    },
+    {
+      "year": 2017,
+      "title": "Wasserstein GAN",
+      "paper": "wgan-2017",
+      "note": "用 OT 距离替代 JS 散度"
+    },
+    {
+      "year": 2018,
+      "title": "Neural ODE",
+      "paper": "neural-ode-2018",
+      "note": "连续深度与伴随法"
+    },
+    {
+      "year": 2018,
+      "title": "NTK",
+      "paper": "ntk-2018",
+      "note": "训练动力学映射到核回归"
+    },
+    {
+      "year": 2018,
+      "title": "TVM",
+      "paper": "tvm-2018",
+      "note": "算子调度搜索：把高层计算图编译到不同硬件后端"
+    },
+    {
+      "year": 2018,
+      "title": "Koopman 嵌入",
+      "paper": "koopman-2018",
+      "note": "非线性动力学的线性表示"
+    },
+    {
+      "year": 2019,
+      "title": "FNO 与 DeepONet",
+      "paper": "fno-2021",
+      "note": "函数到函数的算子学习"
+    },
+    {
+      "year": 2019,
+      "title": "FlashAttention 前夜：稀疏注意力",
+      "paper": "sparse-transformer-2019",
+      "note": "O(N√N) 稀疏模式"
+    },
+    {
+      "year": 2019,
+      "title": "PINN 与 Hamiltonian NN",
+      "paper": "pinn-2019",
+      "note": "物理约束进入损失与结构"
+    },
+    {
+      "year": 2019,
+      "title": "Megatron-LM",
+      "paper": "megatron-2019",
+      "note": "张量并行的工程基线"
+    },
+    {
+      "year": 2020,
+      "title": "DDPM 与线性注意力",
+      "paper": "ddpm-2020",
+      "note": "扩散质量突破；线性注意力降复杂度"
+    },
+    {
+      "year": 2020,
+      "title": "MLIR",
+      "paper": "mlir-2020",
+      "note": "多层 IR 编译器基础设施"
+    },
+    {
+      "year": 2021,
+      "title": "Score SDE 与薛定谔桥",
+      "paper": "score-sde-2021",
+      "note": "连续时间统一框架"
+    },
+    {
+      "year": 2021,
+      "title": "EGNN / NequIP",
+      "paper": "egnn-2021",
+      "note": "E(n) 等变消息传递"
+    },
+    {
+      "year": 2021,
+      "title": "Switch Transformer",
+      "paper": "switch-2021",
+      "note": "top-1 稀疏路由"
+    },
+    {
+      "year": 2022,
+      "title": "FlashAttention",
+      "paper": "flash-attention-2022",
+      "note": "IO 感知的精确注意力"
+    },
+    {
+      "year": 2022,
+      "title": "LLM.int8 与 GPTQ",
+      "paper": "llm-int8-2022",
+      "note": "大模型低比特量化"
+    },
+    {
+      "year": 2023,
+      "title": "Flow Matching / Rectified Flow",
+      "paper": "flow-matching-2023",
+      "note": "无需模拟 SDE 的流训练"
+    },
+    {
+      "year": 2023,
+      "title": "Mamba",
+      "paper": "mamba-2023",
+      "note": "选择性 SSM 的线性时间序列模型"
+    },
+    {
+      "year": 2023,
+      "title": "PagedAttention",
+      "paper": "paged-attention-2023",
+      "note": "KV cache 分页"
+    },
+    {
+      "year": 2023,
+      "title": "DiT 与一致性模型",
+      "paper": "dit-2023",
+      "note": "Transformer 扩散主干与一步采样"
+    },
+    {
+      "year": 2024,
+      "title": "FlashAttention-3",
+      "paper": "flash-attention-3-2024",
+      "note": "Hopper 异步流水"
+    },
+    {
+      "year": 2024,
+      "title": "DeepSeek-V3",
+      "paper": "deepseek-v3-2024",
+      "note": "MoE + FP8 + DualPipe 协同设计"
+    },
+    {
+      "year": 2024,
+      "title": "KAN 与 BitNet",
+      "paper": "kan-2024",
+      "note": "边函数与三值权重"
+    },
+    {
+      "year": 2025,
+      "title": "原生稀疏注意力与 FlashInfer",
+      "paper": "nsa-2025",
+      "note": "稀疏注意力与可定制推理引擎"
+    },
+    {
+      "year": 2026,
+      "title": "展望：数学-架构-硬件联合搜索",
+      "paper": null,
+      "note": "展望：非已发表；把路径、结构、位宽、kernel 放进同一个搜索空间"
+    }
+  ],
+  "edges": [
+    {
+      "from": "alg-universal-approx",
+      "to": "alg-deep-relu-approx",
+      "type": "extend",
+      "note": "把存在性推广到显式深度-误差界"
+    },
+    {
+      "from": "alg-universal-approx",
+      "to": "alg-ntk-kernel",
+      "type": "parallel",
+      "note": "从表达力转向训练动力学"
+    },
+    {
+      "from": "alg-deep-relu-approx",
+      "to": "alg-kan-spline",
+      "type": "improve",
+      "note": "把分段线性换成可学习样条"
+    },
+    {
+      "from": "alg-ntk-kernel",
+      "to": "alg-deep-relu-approx",
+      "type": "parallel",
+      "note": "核视角与构造视角并行"
+    },
+    {
+      "from": "alg-forward-diffusion",
+      "to": "alg-reverse-denoising",
+      "type": "inherit",
+      "note": "前向链定义后，学习反向链"
+    },
+    {
+      "from": "alg-reverse-denoising",
+      "to": "alg-ddim-sampling",
+      "type": "improve",
+      "note": "把随机反向改成确定性跳步"
+    },
+    {
+      "from": "alg-score-matching",
+      "to": "alg-reverse-denoising",
+      "type": "parallel",
+      "note": "score 视角与噪声预测等价"
+    },
+    {
+      "from": "alg-schrodinger-bridge",
+      "to": "alg-sinkhorn",
+      "type": "extend",
+      "note": "把静态 OT 扩展到路径空间"
+    },
+    {
+      "from": "alg-ddim-sampling",
+      "to": "alg-consistency-distill",
+      "type": "replace",
+      "note": "用一致性函数替代多步积分"
+    },
+    {
+      "from": "alg-neural-ode-adjoint",
+      "to": "alg-pinn-residual",
+      "type": "extend",
+      "note": "把 ODE 求解扩展为 PDE 残差约束"
+    },
+    {
+      "from": "alg-neural-ode-adjoint",
+      "to": "alg-symplectic-integrator",
+      "type": "improve",
+      "note": "用辛积分保持能量结构"
+    },
+    {
+      "from": "alg-neural-ode-adjoint",
+      "to": "alg-koopman-embedding",
+      "type": "parallel",
+      "note": "连续时间与线性嵌入两条路线"
+    },
+    {
+      "from": "alg-selective-scan",
+      "to": "alg-ssm-scan",
+      "type": "improve",
+      "note": "把扫描写成半可分矩阵乘"
+    },
+    {
+      "from": "alg-group-conv",
+      "to": "alg-egnn-message",
+      "type": "extend",
+      "note": "从离散群扩展到连续 E(n)"
+    },
+    {
+      "from": "alg-wgan-critic",
+      "to": "alg-sinkhorn",
+      "type": "parallel",
+      "note": "对偶形式与熵正则两条 OT 计算路线"
+    },
+    {
+      "from": "alg-spectral-conv",
+      "to": "alg-deeponet",
+      "type": "parallel",
+      "note": "谱方法与分支-主干两条算子路线"
+    },
+    {
+      "from": "alg-deeponet",
+      "to": "alg-kan-spline",
+      "type": "parallel",
+      "note": "函数分解与样条边两条表示路线"
+    },
+    {
+      "from": "alg-scaled-dot-attention",
+      "to": "alg-linear-attention-kernel",
+      "type": "replace",
+      "note": "用核技巧替代 softmax 全局归一化"
+    },
+    {
+      "from": "alg-scaled-dot-attention",
+      "to": "alg-sparse-window",
+      "type": "improve",
+      "note": "用局部窗口降低 N²"
+    },
+    {
+      "from": "alg-linear-attention-kernel",
+      "to": "alg-selective-scan",
+      "type": "inherit",
+      "note": "线性递推思想进入 SSM"
+    },
+    {
+      "from": "alg-sparse-window",
+      "to": "alg-radix-attention",
+      "type": "extend",
+      "note": "从模型内稀疏扩展到服务级前缀复用"
+    },
+    {
+      "from": "alg-topk-moe",
+      "to": "alg-fp8-mixed",
+      "type": "parallel",
+      "note": "稀疏计算与低精度两条效率路线"
+    },
+    {
+      "from": "alg-vae-reparam",
+      "to": "alg-gan-minimax",
+      "type": "parallel",
+      "note": "变分与对抗两条生成路线"
+    },
+    {
+      "from": "alg-gan-minimax",
+      "to": "alg-wgan-critic",
+      "type": "replace",
+      "note": "用 Wasserstein 距离替代 JS 散度"
+    },
+    {
+      "from": "alg-flow-matching-regression",
+      "to": "alg-rectified-straighten",
+      "type": "improve",
+      "note": "用重流化拉直轨迹"
+    },
+    {
+      "from": "alg-rectified-straighten",
+      "to": "alg-consistency-distill",
+      "type": "parallel",
+      "note": "拉直与蒸馏两条少步路线"
+    },
+    {
+      "from": "alg-magnitude-pruning",
+      "to": "alg-gptq-layerwise",
+      "type": "replace",
+      "note": "从稀疏连接转向低比特权重"
+    },
+    {
+      "from": "alg-gptq-layerwise",
+      "to": "alg-lora-adapter",
+      "type": "parallel",
+      "note": "量化推理与低秩微调并行"
+    },
+    {
+      "from": "alg-tvm-schedule",
+      "to": "alg-triton-gemm",
+      "type": "improve",
+      "note": "从模板搜索转向块级 DSL"
+    },
+    {
+      "from": "alg-triton-gemm",
+      "to": "alg-flash-tiling",
+      "type": "inherit",
+      "note": "块级编程用于注意力"
+    },
+    {
+      "from": "alg-flash-tiling",
+      "to": "alg-paged-kv",
+      "type": "extend",
+      "note": "分块思想扩展到 KV cache 管理"
+    },
+    {
+      "from": "alg-paged-kv",
+      "to": "alg-radix-attention",
+      "type": "improve",
+      "note": "分页之上加前缀树共享"
+    },
+    {
+      "from": "alg-tensor-parallel",
+      "to": "alg-dualpipe",
+      "type": "improve",
+      "note": "从张量并行到流水重叠"
+    },
+    {
+      "from": "alg-roofline-analysis",
+      "to": "alg-flash-tiling",
+      "type": "inherit",
+      "note": "用 IO 模型指导 kernel 设计"
+    },
+    {
+      "from": "alg-fp8-mixed",
+      "to": "alg-dualpipe",
+      "type": "parallel",
+      "note": "低精度与流水并行共同降低端到端成本"
+    },
+    {
+      "from": "alg-he-init",
+      "to": "alg-residual",
+      "type": "extend",
+      "note": "初始化稳定前传，残差稳定反传"
+    },
+    {
+      "from": "alg-batchnorm",
+      "to": "alg-layernorm",
+      "type": "improve",
+      "note": "从批统计转向通道统计"
+    },
+    {
+      "from": "alg-residual",
+      "to": "alg-depthwise",
+      "type": "extend",
+      "note": "残差骨架用于移动端卷积"
+    },
+    {
+      "from": "alg-depthwise",
+      "to": "alg-convnext-block",
+      "type": "improve",
+      "note": "深度可分离卷积进入现代化卷积块"
+    },
+    {
+      "from": "alg-patch-embed",
+      "to": "alg-convnext-block",
+      "type": "parallel",
+      "note": "patch token 与现代化卷积两条主干路线"
+    }
+  ],
+  "external_review": ""
+}

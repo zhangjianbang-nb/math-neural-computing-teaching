@@ -1,0 +1,2268 @@
+[
+  {
+    "id": "cybenko-1989",
+    "arxiv": null,
+    "doi": "10.1007/BF02551274",
+    "title_zh": "单隐层 Sigmoid 叠加的逼近能力",
+    "year": 1989,
+    "venue": "Mathematics of Control, Signals and Systems",
+    "type": "foundational",
+    "direction": "m1-foundations",
+    "authors": [
+      "George Cybenko"
+    ],
+    "pipeline": [
+      "取紧集上的连续函数",
+      "构造 Sigmoid 线性组合",
+      "用测度弱收敛证明稠密性"
+    ],
+    "prereq": [],
+    "successors": [
+      "hornik-1991",
+      "yarotsky-2017"
+    ],
+    "note": "通用逼近定理的原始证明之一",
+    "title": "Approximation by Superpositions of a Sigmoidal Function",
+    "links": {
+      "paper": "https://doi.org/10.1007/BF02551274"
+    },
+    "verified": true,
+    "verification": "OpenAlex 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "hornik-1991",
+    "arxiv": null,
+    "doi": "10.1016/0893-6080(91)90009-T",
+    "title_zh": "多层前馈网络的逼近能力",
+    "year": 1991,
+    "venue": "Neural Networks",
+    "type": "foundational",
+    "direction": "m1-foundations",
+    "authors": [
+      "Kurt Hornik",
+      "Maxwell Stinchcombe",
+      "Halbert White"
+    ],
+    "pipeline": [
+      "定义任意 Borel 可测函数",
+      "证明单隐层网络在 L^p 稠密",
+      "讨论非多项式激活的充分性"
+    ],
+    "prereq": [
+      "cybenko-1989"
+    ],
+    "successors": [
+      "yarotsky-2017",
+      "ntk-2018"
+    ],
+    "note": "把通用逼近从连续函数推广到可测函数",
+    "title": "Approximation Capabilities of Multilayer Feedforward Networks",
+    "links": {
+      "paper": "https://doi.org/10.1016/0893-6080(91)90009-T"
+    },
+    "verified": true,
+    "verification": "OpenAlex 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "ntk-2018",
+    "arxiv": "1806.07572",
+    "doi": null,
+    "title_zh": "神经正切核：收敛与泛化",
+    "year": 2018,
+    "venue": "NeurIPS 2018",
+    "type": "foundational",
+    "direction": "m1-foundations",
+    "pipeline": [
+      "写出无限宽网络的梯度流",
+      "取核函数极限",
+      "把训练化为核回归"
+    ],
+    "prereq": [
+      "hornik-1991"
+    ],
+    "successors": [
+      "spectral-bias-2019"
+    ],
+    "note": "把神经网络训练动力学映射到函数空间的核方法",
+    "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+    "authors": [
+      "Arthur Jacot",
+      "Franck Gabriel",
+      "Clément Hongler"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1806.07572"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "spectral-bias-2019",
+    "arxiv": "1806.08734",
+    "doi": null,
+    "title_zh": "神经网络的谱偏置",
+    "year": 2019,
+    "venue": "NeurIPS 2019",
+    "type": "classic",
+    "direction": "m1-foundations",
+    "pipeline": [
+      "对目标函数做傅里叶分解",
+      "观察各频率的学习速度",
+      "用 NTK 特征值解释低频优先"
+    ],
+    "prereq": [
+      "ntk-2018"
+    ],
+    "successors": [
+      "fno-2021",
+      "kan-2024"
+    ],
+    "note": "解释为什么网络先学会低频、后学会高频",
+    "title": "On the Spectral Bias of Neural Networks",
+    "authors": [
+      "Nasim Rahaman",
+      "Aristide Baratin",
+      "Devansh Arpit",
+      "Felix Draxler",
+      "Min Lin",
+      "Fred A. Hamprecht",
+      "Yoshua Bengio",
+      "Aaron Courville"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1806.08734"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "yarotsky-2017",
+    "arxiv": "1610.01145",
+    "doi": null,
+    "title_zh": "深度 ReLU 网络的逼近误差界",
+    "year": 2017,
+    "venue": "Applied and Computational Harmonic Analysis",
+    "type": "foundational",
+    "direction": "m1-foundations",
+    "pipeline": [
+      "用分段线性单元逼近多项式",
+      "递归复合构造深度网络",
+      "得到 O(2^{-d/L}) 型误差界"
+    ],
+    "prereq": [
+      "hornik-1991"
+    ],
+    "successors": [
+      "kan-2024"
+    ],
+    "note": "给出深度相对浅层的指数级逼近优势",
+    "title": "Error bounds for approximations with deep ReLU networks",
+    "authors": [
+      "Dmitry Yarotsky"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1610.01145"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "sohl-dickstein-2015",
+    "arxiv": "1503.03585",
+    "doi": null,
+    "title_zh": "用非平衡热力学做深度无监督学习",
+    "year": 2015,
+    "venue": "ICML 2015",
+    "type": "foundational",
+    "direction": "m2-probability",
+    "pipeline": [
+      "定义前向扩散链",
+      "学习反向去噪链",
+      "用变分界训练"
+    ],
+    "prereq": [],
+    "successors": [
+      "ddpm-2020",
+      "score-sde-2021"
+    ],
+    "note": "扩散模型的起点",
+    "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+    "authors": [
+      "Jascha Sohl-Dickstein",
+      "Eric A. Weiss",
+      "Niru Maheswaranathan",
+      "Surya Ganguli"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1503.03585"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "ddpm-2020",
+    "arxiv": "2006.11239",
+    "doi": null,
+    "title_zh": "去噪扩散概率模型",
+    "year": 2020,
+    "venue": "NeurIPS 2020",
+    "type": "classic",
+    "direction": "m2-probability",
+    "pipeline": [
+      "加噪到近似各向同性",
+      "预测噪声 epsilon",
+      "按方差表反向采样"
+    ],
+    "prereq": [
+      "sohl-dickstein-2015"
+    ],
+    "successors": [
+      "score-sde-2021",
+      "dit-2023"
+    ],
+    "note": "把扩散训练简化为噪声预测，质量首次超过 GAN",
+    "title": "Denoising Diffusion Probabilistic Models",
+    "authors": [
+      "Jonathan Ho",
+      "Ajay Jain",
+      "Pieter Abbeel"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2006.11239"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "score-sde-2021",
+    "arxiv": "2011.13456",
+    "doi": null,
+    "title_zh": "用随机微分方程做基于分数的生成建模",
+    "year": 2021,
+    "venue": "NeurIPS 2021",
+    "type": "classic",
+    "direction": "m2-probability",
+    "pipeline": [
+      "构造前向 SDE",
+      "学习 score 函数",
+      "用概率流 ODE 或反向 SDE 采样"
+    ],
+    "prereq": [
+      "ddpm-2020"
+    ],
+    "successors": [
+      "flow-matching-2023",
+      "consistency-models-2023"
+    ],
+    "note": "统一 DDPM 与 score matching 的连续时间框架",
+    "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+    "authors": [
+      "Yang Song",
+      "Jascha Sohl-Dickstein",
+      "Diederik P. Kingma",
+      "Abhishek Kumar",
+      "Stefano Ermon",
+      "Ben Poole"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2011.13456"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "diffusion-sb-2021",
+    "arxiv": "2106.01357",
+    "doi": null,
+    "title_zh": "扩散薛定谔桥及其在基于分数的生成建模中的应用",
+    "year": 2021,
+    "venue": "NeurIPS 2021",
+    "type": "classic",
+    "direction": "m2-probability",
+    "pipeline": [
+      "定义两端分布的路径测度",
+      "迭代学习前向/反向桥",
+      "用 IPF 逼近最优路径"
+    ],
+    "prereq": [
+      "score-sde-2021"
+    ],
+    "successors": [
+      "i2sb-2023"
+    ],
+    "note": "把生成建模放进路径空间最优传输",
+    "title": "Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling",
+    "authors": [
+      "Valentin De Bortoli",
+      "James Thornton",
+      "Jeremy Heng",
+      "Arnaud Doucet"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2106.01357"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "i2sb-2023",
+    "arxiv": "2302.05872",
+    "doi": null,
+    "title_zh": "I²SB：图像到图像的薛定谔桥",
+    "year": 2023,
+    "venue": "ICML 2023",
+    "type": "recent",
+    "direction": "m2-probability",
+    "pipeline": [
+      "构造数据到数据的布朗桥",
+      "学习桥的 score",
+      "少步采样完成图像翻译"
+    ],
+    "prereq": [
+      "diffusion-sb-2021"
+    ],
+    "successors": [],
+    "note": "薛定谔桥在图像到图像任务上的可扩展实现",
+    "title": "I$^2$SB: Image-to-Image Schrödinger Bridge",
+    "authors": [
+      "Guan-Horng Liu",
+      "Arash Vahdat",
+      "De-An Huang",
+      "Evangelos A. Theodorou",
+      "Weili Nie",
+      "Anima Anandkumar"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2302.05872"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "neural-ode-2018",
+    "arxiv": "1806.07366",
+    "doi": null,
+    "title_zh": "神经常微分方程",
+    "year": 2018,
+    "venue": "NeurIPS 2018（最佳论文）",
+    "type": "foundational",
+    "direction": "m3-dynamics",
+    "pipeline": [
+      "把残差层写成 ODE 离散化",
+      "用 ODE solver 前向",
+      "用伴随法反向"
+    ],
+    "prereq": [],
+    "successors": [
+      "pinn-2019",
+      "hamiltonian-2019",
+      "flow-matching-2023"
+    ],
+    "note": "把网络深度变成连续时间",
+    "title": "Neural Ordinary Differential Equations",
+    "authors": [
+      "Ricky T. Q. Chen",
+      "Yulia Rubanova",
+      "Jesse Bettencourt",
+      "David Duvenaud"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1806.07366"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "pinn-2019",
+    "arxiv": "1711.10561",
+    "doi": null,
+    "title_zh": "物理信息神经网络（第一部分）",
+    "year": 2019,
+    "venue": "Journal of Computational Physics",
+    "type": "classic",
+    "direction": "m3-dynamics",
+    "pipeline": [
+      "把 PDE 残差写进损失",
+      "配点采样",
+      "联合数据项与物理项训练"
+    ],
+    "prereq": [
+      "neural-ode-2018"
+    ],
+    "successors": [
+      "fno-2021"
+    ],
+    "note": "用自动微分把 PDE 约束变成可训练损失",
+    "title": "Physics Informed Deep Learning (Part I): Data-driven Solutions of Nonlinear Partial Differential Equations",
+    "authors": [
+      "Maziar Raissi",
+      "Paris Perdikaris",
+      "George Em Karniadakis"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1711.10561"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "hamiltonian-2019",
+    "arxiv": "1906.01563",
+    "doi": null,
+    "title_zh": "哈密顿神经网络",
+    "year": 2019,
+    "venue": "NeurIPS 2019",
+    "type": "classic",
+    "direction": "m3-dynamics",
+    "pipeline": [
+      "网络输出哈密顿量 H(q,p)",
+      "用自动微分得 Hamilton 方程",
+      "用辛积分器推进"
+    ],
+    "prereq": [
+      "neural-ode-2018"
+    ],
+    "successors": [
+      "egnn-2021"
+    ],
+    "note": "把守恒律结构化进网络",
+    "title": "Hamiltonian Neural Networks",
+    "authors": [
+      "Sam Greydanus",
+      "Misko Dzamba",
+      "Jason Yosinski"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1906.01563"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "koopman-2018",
+    "arxiv": "1712.09707",
+    "doi": null,
+    "title_zh": "用深度学习寻找非线性动力学的全局线性嵌入",
+    "year": 2018,
+    "venue": "Nature Communications",
+    "type": "classic",
+    "direction": "m3-dynamics",
+    "pipeline": [
+      "编码器把状态映射到 Koopman 坐标",
+      "线性推进",
+      "解码器回到原空间"
+    ],
+    "prereq": [
+      "neural-ode-2018"
+    ],
+    "successors": [],
+    "note": "用谱理论把非线性动力学线性化",
+    "title": "Deep learning for universal linear embeddings of nonlinear dynamics",
+    "authors": [
+      "Bethany Lusch",
+      "J. Nathan Kutz",
+      "Steven L. Brunton"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1712.09707"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "mamba-2023",
+    "arxiv": "2312.00752",
+    "doi": null,
+    "title_zh": "Mamba：选择性状态空间的线性时间序列建模",
+    "year": 2023,
+    "venue": "COLM 2024（arXiv 2023）",
+    "type": "latest",
+    "direction": "m3-dynamics",
+    "pipeline": [
+      "输入相关地选择状态转移",
+      "并行扫描",
+      "硬件感知的 kernel 融合"
+    ],
+    "prereq": [
+      "linear-attention-2020"
+    ],
+    "successors": [
+      "mamba2-2024"
+    ],
+    "note": "把 SSM 的选择性做成硬件友好的线性时间模型",
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "authors": [
+      "Albert Gu",
+      "Tri Dao"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2312.00752"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "wgan-2017",
+    "arxiv": "1701.07875",
+    "doi": null,
+    "title_zh": "Wasserstein GAN",
+    "year": 2017,
+    "venue": "ICML 2017",
+    "type": "classic",
+    "direction": "m4-geometry-ot",
+    "pipeline": [
+      "用 Kantorovich-Rubinstein 对偶写 critic",
+      "权重裁剪/Lipschitz 约束",
+      "最小化 Wasserstein 距离"
+    ],
+    "prereq": [
+      "computational-ot-2019"
+    ],
+    "successors": [
+      "gan-2014"
+    ],
+    "note": "把 GAN 训练不稳定归因于 JS 散度，换成 Wasserstein 距离",
+    "title": "Wasserstein GAN",
+    "authors": [
+      "Martin Arjovsky",
+      "Soumith Chintala",
+      "Léon Bottou"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1701.07875"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "computational-ot-2019",
+    "arxiv": "1803.00567",
+    "doi": null,
+    "title_zh": "计算最优传输",
+    "year": 2019,
+    "venue": "Foundations and Trends in Machine Learning",
+    "type": "foundational",
+    "direction": "m4-geometry-ot",
+    "pipeline": [
+      "离散 OT 写成线性规划",
+      "熵正则化",
+      "Sinkhorn 迭代"
+    ],
+    "prereq": [],
+    "successors": [
+      "wgan-2017",
+      "diffusion-sb-2021"
+    ],
+    "note": "最优传输的计算入口",
+    "title": "Computational Optimal Transport",
+    "authors": [
+      "Gabriel Peyré",
+      "Marco Cuturi"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1803.00567"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "geometric-dl-2021",
+    "arxiv": "2104.13478",
+    "doi": null,
+    "title_zh": "几何深度学习：网格、群、图、测地线与规范",
+    "year": 2021,
+    "venue": "arXiv 2021（技术综述）",
+    "type": "recent",
+    "direction": "m4-geometry-ot",
+    "pipeline": [
+      "识别域与对称群",
+      "选择等变/不变结构",
+      "设计消息传递或卷积"
+    ],
+    "prereq": [
+      "group-equivariant-2016"
+    ],
+    "successors": [
+      "egnn-2021"
+    ],
+    "note": "把几何深度学习的五个蓝图统一起来",
+    "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+    "authors": [
+      "Michael M. Bronstein",
+      "Joan Bruna",
+      "Taco Cohen",
+      "Petar Veličković"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2104.13478"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "group-equivariant-2016",
+    "arxiv": "1602.07576",
+    "doi": null,
+    "title_zh": "群等变卷积网络",
+    "year": 2016,
+    "venue": "ICML 2016",
+    "type": "foundational",
+    "direction": "m4-geometry-ot",
+    "pipeline": [
+      "把卷积核在群作用下扩展",
+      "在群上做卷积",
+      "得到对旋转/翻转等变的特征"
+    ],
+    "prereq": [],
+    "successors": [
+      "egnn-2021",
+      "geometric-dl-2021"
+    ],
+    "note": "把平移等变推广到任意离散群",
+    "title": "Group Equivariant Convolutional Networks",
+    "authors": [
+      "Taco S. Cohen",
+      "Max Welling"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1602.07576"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "egnn-2021",
+    "arxiv": "2102.09844",
+    "doi": null,
+    "title_zh": "E(n) 等变图神经网络",
+    "year": 2021,
+    "venue": "ICML 2021",
+    "type": "recent",
+    "direction": "m4-geometry-ot",
+    "pipeline": [
+      "节点标量与坐标分开更新",
+      "用相对距离构造消息",
+      "坐标更新保持等变"
+    ],
+    "prereq": [
+      "group-equivariant-2016"
+    ],
+    "successors": [
+      "geometric-dl-2021"
+    ],
+    "note": "不做球谐张量也能得到 E(n) 等变",
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "authors": [
+      "Victor Garcia Satorras",
+      "Emiel Hoogeboom",
+      "Max Welling"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2102.09844"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "deeponet-2021",
+    "arxiv": "1910.03193",
+    "doi": null,
+    "title_zh": "DeepONet：学习非线性算子",
+    "year": 2021,
+    "venue": "Nature Machine Intelligence",
+    "type": "classic",
+    "direction": "a1-numerical",
+    "pipeline": [
+      "branch net 编码输入函数",
+      "trunk net 编码查询坐标",
+      "内积输出算子值"
+    ],
+    "prereq": [
+      "yarotsky-2017"
+    ],
+    "successors": [
+      "fno-2021",
+      "neural-operator-2021"
+    ],
+    "note": "用分支-主干结构学习函数到函数的映射",
+    "title": "DeepONet: Learning nonlinear operators for identifying differential equations based on the universal approximation theorem of operators",
+    "authors": [
+      "Lu Lu",
+      "Pengzhan Jin",
+      "George Em Karniadakis"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1910.03193"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "fno-2021",
+    "arxiv": "2010.08895",
+    "doi": null,
+    "title_zh": "参数化偏微分方程的傅里叶神经算子",
+    "year": 2021,
+    "venue": "ICLR 2021",
+    "type": "classic",
+    "direction": "a1-numerical",
+    "pipeline": [
+      "FFT 到频域",
+      "只保留低阶模态做线性变换",
+      "逆 FFT 回空间域"
+    ],
+    "prereq": [
+      "spectral-bias-2019"
+    ],
+    "successors": [
+      "neural-operator-2021"
+    ],
+    "note": "用谱卷积实现分辨率无关的算子学习",
+    "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+    "authors": [
+      "Zongyi Li",
+      "Nikola Kovachki",
+      "Kamyar Azizzadenesheli",
+      "Burigede Liu",
+      "Kaushik Bhattacharya",
+      "Andrew Stuart",
+      "Anima Anandkumar"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2010.08895"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "neural-operator-2021",
+    "arxiv": "2108.08481",
+    "doi": null,
+    "title_zh": "神经算子：学习函数空间之间的映射",
+    "year": 2021,
+    "venue": "arXiv 2021（综述/专著）",
+    "type": "recent",
+    "direction": "a1-numerical",
+    "pipeline": [
+      "定义函数空间上的算子",
+      "构造核积分层",
+      "证明离散不变性"
+    ],
+    "prereq": [
+      "fno-2021",
+      "deeponet-2021"
+    ],
+    "successors": [
+      "kan-2024"
+    ],
+    "note": "把 FNO/DeepONet 放进统一的算子学习理论",
+    "title": "Neural Operator: Learning Maps Between Function Spaces",
+    "authors": [
+      "Nikola Kovachki",
+      "Zongyi Li",
+      "Burigede Liu",
+      "Kamyar Azizzadenesheli",
+      "Kaushik Bhattacharya",
+      "Andrew Stuart",
+      "Anima Anandkumar"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2108.08481"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "kan-2024",
+    "arxiv": "2404.19756",
+    "doi": null,
+    "title_zh": "KAN：Kolmogorov-Arnold 网络",
+    "year": 2024,
+    "venue": "arXiv 2024 / ICLR 2025",
+    "type": "latest",
+    "direction": "a1-numerical",
+    "pipeline": [
+      "每条边放一个可学习的样条函数",
+      "节点只做求和",
+      "用 B 样条基展开"
+    ],
+    "prereq": [
+      "yarotsky-2017"
+    ],
+    "successors": [],
+    "note": "把可学习激活从节点搬到边",
+    "title": "KAN: Kolmogorov-Arnold Networks",
+    "authors": [
+      "Ziming Liu",
+      "Yixuan Wang",
+      "Sachin Vaidya",
+      "Fabian Ruehle",
+      "James Halverson",
+      "Marin Soljačić",
+      "Thomas Y. Hou",
+      "Max Tegmark"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2404.19756"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "dropout-2014",
+    "arxiv": "1207.0580",
+    "doi": null,
+    "title_zh": "Dropout：通过阻止特征检测器共适应改进网络",
+    "year": 2014,
+    "venue": "JMLR 2014",
+    "type": "classic",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "训练时按概率置零单元",
+      "对剩余激活做缩放",
+      "推理时用期望缩放",
+      "作为指数级集成的近似"
+    ],
+    "prereq": [],
+    "successors": [
+      "batchnorm-2015"
+    ],
+    "note": "最早的隐式正则积木之一：用随机性阻止共适应",
+    "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+    "authors": [
+      "Geoffrey E. Hinton",
+      "Nitish Srivastava",
+      "Alex Krizhevsky",
+      "Ilya Sutskever",
+      "Ruslan R. Salakhutdinov"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1207.0580"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "init-2015",
+    "arxiv": "1502.01852",
+    "doi": null,
+    "title_zh": "深入 ReLU：Kaiming 初始化与 ImageNet 超越人类",
+    "year": 2015,
+    "venue": "ICCV 2015",
+    "type": "classic",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "推导 ReLU 的方差传播",
+      "按 fan-in 设定初始方差",
+      "保持各层激活方差稳定",
+      "训练极深网络"
+    ],
+    "prereq": [],
+    "successors": [
+      "resnet-2015"
+    ],
+    "note": "Kaiming 初始化让 ReLU 网络在深层也能稳定前传",
+    "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification",
+    "authors": [
+      "Kaiming He",
+      "Xiangyu Zhang",
+      "Shaoqing Ren",
+      "Jian Sun"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1502.01852"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "batchnorm-2015",
+    "arxiv": "1502.03167",
+    "doi": null,
+    "title_zh": "批归一化：减少内部协变量偏移以加速训练",
+    "year": 2015,
+    "venue": "ICML 2015",
+    "type": "classic",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "对每个通道算批均值与方差",
+      "归一化并学习缩放平移",
+      "训练时维护滑动统计",
+      "推理时用固定统计"
+    ],
+    "prereq": [
+      "init-2015"
+    ],
+    "successors": [
+      "layernorm-2016",
+      "resnet-2015"
+    ],
+    "note": "批归一化把激活分布稳定下来，允许更大学习率",
+    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+    "authors": [
+      "Sergey Ioffe",
+      "Christian Szegedy"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1502.03167"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "resnet-2015",
+    "arxiv": "1512.03385",
+    "doi": null,
+    "title_zh": "深度残差学习用于图像识别",
+    "year": 2015,
+    "venue": "CVPR 2016",
+    "type": "classic",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "把网络拆成残差块",
+      "学习残差 F(x)=H(x)-x",
+      "用恒等映射短路连接",
+      "堆叠极深网络验证退化消失"
+    ],
+    "prereq": [
+      "init-2015",
+      "batchnorm-2015"
+    ],
+    "successors": [
+      "mobilenetv2-2018",
+      "vit-2020",
+      "convnext-2022"
+    ],
+    "note": "残差连接让极深网络可训，是深层架构的基本积木",
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": [
+      "Kaiming He",
+      "Xiangyu Zhang",
+      "Shaoqing Ren",
+      "Jian Sun"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1512.03385"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "layernorm-2016",
+    "arxiv": "1607.06450",
+    "doi": null,
+    "title_zh": "层归一化",
+    "year": 2016,
+    "venue": "arXiv 2016",
+    "type": "classic",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "对每个样本的通道维算均值方差",
+      "归一化",
+      "学习缩放平移",
+      "用于 RNN 与 Transformer"
+    ],
+    "prereq": [
+      "batchnorm-2015"
+    ],
+    "successors": [
+      "attention-2017"
+    ],
+    "note": "层归一化不依赖批大小，适合序列与 Transformer",
+    "title": "Layer Normalization",
+    "authors": [
+      "Jimmy Lei Ba",
+      "Jamie Ryan Kiros",
+      "Geoffrey E. Hinton"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1607.06450"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "mobilenetv2-2018",
+    "arxiv": "1801.04381",
+    "doi": null,
+    "title_zh": "MobileNetV2：倒残差与线性瓶颈",
+    "year": 2018,
+    "venue": "CVPR 2018",
+    "type": "classic",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "1x1 卷积扩张通道",
+      "深度可分离卷积",
+      "1x1 卷积压缩通道",
+      "残差连接"
+    ],
+    "prereq": [
+      "resnet-2015"
+    ],
+    "successors": [
+      "convnext-2022"
+    ],
+    "note": "倒残差与线性瓶颈把卷积架构压到移动端算力",
+    "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
+    "authors": [
+      "Mark Sandler",
+      "Andrew Howard",
+      "Menglong Zhu",
+      "Andrey Zhmoginov",
+      "Liang-Chieh Chen"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1801.04381"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "vit-2020",
+    "arxiv": "2010.11929",
+    "doi": null,
+    "title_zh": "一张图等于 16×16 个词：大规模图像 Transformer",
+    "year": 2020,
+    "venue": "ICLR 2021",
+    "type": "classic",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "把图像切成 patch",
+      "线性投影成 token",
+      "加位置编码",
+      "用 Transformer 编码器分类"
+    ],
+    "prereq": [
+      "attention-2017"
+    ],
+    "successors": [
+      "convnext-2022",
+      "dit-2023"
+    ],
+    "note": "ViT 证明纯注意力在大数据上可以替代卷积先验",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "authors": [
+      "Alexey Dosovitskiy",
+      "Lucas Beyer",
+      "Alexander Kolesnikov",
+      "Dirk Weissenborn",
+      "Xiaohua Zhai",
+      "Thomas Unterthiner",
+      "Mostafa Dehghani",
+      "Matthias Minderer"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2010.11929"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "convnext-2022",
+    "arxiv": "2201.03545",
+    "doi": null,
+    "title_zh": "2020 年代的卷积网络：ConvNeXt",
+    "year": 2022,
+    "venue": "CVPR 2022",
+    "type": "recent",
+    "direction": "a0-architecture-design",
+    "pipeline": [
+      "以 ResNet 为骨架",
+      "换深度可分离卷积",
+      "倒瓶颈与 LayerNorm",
+      "加入 7x7 大核与 GELU"
+    ],
+    "prereq": [
+      "resnet-2015",
+      "vit-2020"
+    ],
+    "successors": [],
+    "note": "ConvNeXt 把卷积现代化，证明卷积在同等规模下仍有竞争力",
+    "title": "A ConvNet for the 2020s",
+    "authors": [
+      "Zhuang Liu",
+      "Hanzi Mao",
+      "Chao-Yuan Wu",
+      "Christoph Feichtenhofer",
+      "Trevor Darrell",
+      "Saining Xie"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2201.03545"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "attention-2017",
+    "arxiv": "1706.03762",
+    "doi": null,
+    "title_zh": "注意力就是你所需要的一切",
+    "year": 2017,
+    "venue": "NeurIPS 2017",
+    "type": "foundational",
+    "direction": "a2-architecture",
+    "pipeline": [
+      "Q/K/V 线性投影",
+      "缩放点积打分",
+      "softmax 归一化",
+      "加权求和"
+    ],
+    "prereq": [],
+    "successors": [
+      "linear-attention-2020",
+      "sparse-transformer-2019",
+      "flash-attention-2022"
+    ],
+    "note": "用全局注意力替代循环，开启 Transformer 时代",
+    "title": "Attention Is All You Need",
+    "authors": [
+      "Ashish Vaswani",
+      "Noam Shazeer",
+      "Niki Parmar",
+      "Jakob Uszkoreit",
+      "Llion Jones",
+      "Aidan N. Gomez",
+      "Lukasz Kaiser",
+      "Illia Polosukhin"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1706.03762"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "linear-attention-2020",
+    "arxiv": "2006.16236",
+    "doi": null,
+    "title_zh": "Transformer 是 RNN：线性注意力的快速自回归实现",
+    "year": 2020,
+    "venue": "ICML 2020",
+    "type": "classic",
+    "direction": "a2-architecture",
+    "pipeline": [
+      "把 softmax 换成核特征映射",
+      "利用结合律先算 K^T V",
+      "递归形式做自回归"
+    ],
+    "prereq": [
+      "attention-2017"
+    ],
+    "successors": [
+      "mamba-2023"
+    ],
+    "note": "把 O(N²) 降到 O(N) 的核方法路线",
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "authors": [
+      "Angelos Katharopoulos",
+      "Apoorv Vyas",
+      "Nikolaos Pappas",
+      "François Fleuret"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2006.16236"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "sparse-transformer-2019",
+    "arxiv": "1904.10509",
+    "doi": null,
+    "title_zh": "用稀疏 Transformer 生成长序列",
+    "year": 2019,
+    "venue": "arXiv 2019（技术报告）",
+    "type": "classic",
+    "direction": "a2-architecture",
+    "pipeline": [
+      "定义局部窗口注意力",
+      "叠加跨步稀疏连接",
+      "分解为可并行块"
+    ],
+    "prereq": [
+      "attention-2017"
+    ],
+    "successors": [
+      "longformer-2020"
+    ],
+    "note": "用固定稀疏模式把注意力复杂度降到 O(N√N)",
+    "title": "Generating Long Sequences with Sparse Transformers",
+    "authors": [
+      "Rewon Child",
+      "Scott Gray",
+      "Alec Radford",
+      "Ilya Sutskever"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1904.10509"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "longformer-2020",
+    "arxiv": "2004.05150",
+    "doi": null,
+    "title_zh": "Longformer：长文档 Transformer",
+    "year": 2020,
+    "venue": "EMNLP 2020",
+    "type": "classic",
+    "direction": "a2-architecture",
+    "pipeline": [
+      "局部滑动窗口",
+      "全局 token 连接",
+      "膨胀窗口扩大感受野"
+    ],
+    "prereq": [
+      "sparse-transformer-2019"
+    ],
+    "successors": [
+      "nsa-2025"
+    ],
+    "note": "把稀疏注意力做成可训练的长文档 backbone",
+    "title": "Longformer: The Long-Document Transformer",
+    "authors": [
+      "Iz Beltagy",
+      "Matthew E. Peters",
+      "Arman Cohan"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2004.05150"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "mamba2-2024",
+    "arxiv": "2405.21060",
+    "doi": null,
+    "title_zh": "Transformer 是 SSM：结构化状态空间的对偶与高效算法",
+    "year": 2024,
+    "venue": "ICML 2024",
+    "type": "latest",
+    "direction": "a2-architecture",
+    "pipeline": [
+      "把选择性 SSM 写成半可分矩阵",
+      "用块分解做矩阵乘法",
+      "并行扫描"
+    ],
+    "prereq": [
+      "mamba-2023"
+    ],
+    "successors": [
+      "nsa-2025"
+    ],
+    "note": "揭示注意力与 SSM 的对偶，给出更快的训练算法",
+    "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+    "authors": [
+      "Tri Dao",
+      "Albert Gu"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2405.21060"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "moe-2017",
+    "arxiv": "1701.06538",
+    "doi": null,
+    "title_zh": "大得离谱的神经网络：稀疏门控混合专家层",
+    "year": 2017,
+    "venue": "ICLR 2017",
+    "type": "foundational",
+    "direction": "a2-architecture",
+    "pipeline": [
+      "门控网络打分",
+      "top-k 选择专家",
+      "专家并行计算",
+      "加权合并"
+    ],
+    "prereq": [],
+    "successors": [
+      "switch-2021",
+      "deepseek-v3-2024"
+    ],
+    "note": "条件计算的起点",
+    "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+    "authors": [
+      "Noam Shazeer",
+      "Azalia Mirhoseini",
+      "Krzysztof Maziarz",
+      "Andy Davis",
+      "Quoc Le",
+      "Geoffrey Hinton",
+      "Jeff Dean"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1701.06538"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "switch-2021",
+    "arxiv": "2101.03961",
+    "doi": null,
+    "title_zh": "Switch Transformer：用简单高效的稀疏性扩展到万亿参数",
+    "year": 2021,
+    "venue": "JMLR 2022（arXiv 2021）",
+    "type": "recent",
+    "direction": "a2-architecture",
+    "pipeline": [
+      "每个 token 只选 1 个专家",
+      "容量因子控制负载",
+      "辅助损失均衡"
+    ],
+    "prereq": [
+      "moe-2017"
+    ],
+    "successors": [
+      "deepseek-v3-2024"
+    ],
+    "note": "把 MoE 简化到 top-1，训练更稳",
+    "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+    "authors": [
+      "William Fedus",
+      "Barret Zoph",
+      "Noam Shazeer"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2101.03961"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "vae-2014",
+    "arxiv": "1312.6114",
+    "doi": null,
+    "title_zh": "自编码变分贝叶斯",
+    "year": 2014,
+    "venue": "ICLR 2014",
+    "type": "foundational",
+    "direction": "a3-generative",
+    "pipeline": [
+      "编码器输出均值/方差",
+      "重参数化采样",
+      "解码器重建",
+      "KL 正则"
+    ],
+    "prereq": [],
+    "successors": [
+      "gan-2014",
+      "ddpm-2020"
+    ],
+    "note": "把变分推断与深度学习结合",
+    "title": "Auto-Encoding Variational Bayes",
+    "authors": [
+      "Diederik P Kingma",
+      "Max Welling"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1312.6114"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "gan-2014",
+    "arxiv": "1406.2661",
+    "doi": null,
+    "title_zh": "生成对抗网络",
+    "year": 2014,
+    "venue": "NeurIPS 2014",
+    "type": "foundational",
+    "direction": "a3-generative",
+    "pipeline": [
+      "生成器造假样本",
+      "判别器区分真假",
+      "极小极大交替训练"
+    ],
+    "prereq": [],
+    "successors": [
+      "wgan-2017"
+    ],
+    "note": "用对抗博弈替代似然训练",
+    "title": "Generative Adversarial Networks",
+    "authors": [
+      "Ian J. Goodfellow",
+      "Jean Pouget-Abadie",
+      "Mehdi Mirza",
+      "Bing Xu",
+      "David Warde-Farley",
+      "Sherjil Ozair",
+      "Aaron Courville",
+      "Yoshua Bengio"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1406.2661"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "flow-matching-2023",
+    "arxiv": "2210.02747",
+    "doi": null,
+    "title_zh": "用于生成建模的流匹配",
+    "year": 2023,
+    "venue": "ICLR 2023",
+    "type": "recent",
+    "direction": "a3-generative",
+    "pipeline": [
+      "定义条件概率路径",
+      "回归条件速度场",
+      "用 ODE 积分采样"
+    ],
+    "prereq": [
+      "score-sde-2021",
+      "neural-ode-2018"
+    ],
+    "successors": [
+      "rectified-flow-2023",
+      "consistency-models-2023"
+    ],
+    "note": "无需模拟 SDE 的连续流训练目标",
+    "title": "Flow Matching for Generative Modeling",
+    "authors": [
+      "Yaron Lipman",
+      "Ricky T. Q. Chen",
+      "Heli Ben-Hamu",
+      "Maximilian Nickel",
+      "Matt Le"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2210.02747"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "rectified-flow-2023",
+    "arxiv": "2209.03003",
+    "doi": null,
+    "title_zh": "Flow Straight and Fast：用整流流学习生成与迁移",
+    "year": 2023,
+    "venue": "ICLR 2023",
+    "type": "recent",
+    "direction": "a3-generative",
+    "pipeline": [
+      "用直线插值构造路径",
+      "回归速度场",
+      "重流化拉直轨迹"
+    ],
+    "prereq": [
+      "flow-matching-2023"
+    ],
+    "successors": [
+      "consistency-models-2023"
+    ],
+    "note": "把流拉直以减少采样步数",
+    "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+    "authors": [
+      "Xingchao Liu",
+      "Chengyue Gong",
+      "Qiang Liu"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2209.03003"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "stochastic-interpolants-2023",
+    "arxiv": "2209.15571",
+    "doi": null,
+    "title_zh": "用随机插值构造归一化流",
+    "year": 2023,
+    "venue": "ICLR 2023",
+    "type": "recent",
+    "direction": "a3-generative",
+    "pipeline": [
+      "定义随机插值 x_t",
+      "学习速度/得分",
+      "解 ODE 或 SDE"
+    ],
+    "prereq": [
+      "flow-matching-2023"
+    ],
+    "successors": [],
+    "note": "统一扩散与流匹配的随机插值框架",
+    "title": "Building Normalizing Flows with Stochastic Interpolants",
+    "authors": [
+      "Michael S. Albergo",
+      "Eric Vanden-Eijnden"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2209.15571"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "dit-2023",
+    "arxiv": "2212.09748",
+    "doi": null,
+    "title_zh": "用 Transformer 做可扩展的扩散模型",
+    "year": 2023,
+    "venue": "ICCV 2023",
+    "type": "recent",
+    "direction": "a3-generative",
+    "pipeline": [
+      "patchify 图像",
+      "Transformer 主干",
+      "adaLN 注入时间步/类别"
+    ],
+    "prereq": [
+      "ddpm-2020",
+      "attention-2017"
+    ],
+    "successors": [
+      "consistency-models-2023"
+    ],
+    "note": "用 Transformer 替代 U-Net 的扩散主干",
+    "title": "Scalable Diffusion Models with Transformers",
+    "authors": [
+      "William Peebles",
+      "Saining Xie"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2212.09748"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "consistency-models-2023",
+    "arxiv": "2303.01469",
+    "doi": null,
+    "title_zh": "一致性模型",
+    "year": 2023,
+    "venue": "ICML 2023",
+    "type": "recent",
+    "direction": "a3-generative",
+    "pipeline": [
+      "学习把任意时刻映射到起点",
+      "一致性损失",
+      "一步/少步采样"
+    ],
+    "prereq": [
+      "score-sde-2021"
+    ],
+    "successors": [],
+    "note": "把扩散采样压缩到一步",
+    "title": "Consistency Models",
+    "authors": [
+      "Yang Song",
+      "Prafulla Dhariwal",
+      "Mark Chen",
+      "Ilya Sutskever"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2303.01469"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "pruning-2015",
+    "arxiv": "1506.02626",
+    "doi": null,
+    "title_zh": "同时学习权重与连接以构建高效神经网络",
+    "year": 2015,
+    "venue": "NeurIPS 2015",
+    "type": "classic",
+    "direction": "e1-efficiency",
+    "pipeline": [
+      "训练时给权重加 L2 稀疏惩罚",
+      "按阈值剪枝",
+      "重训练恢复精度"
+    ],
+    "prereq": [],
+    "successors": [
+      "gptq-2023",
+      "qlora-2023"
+    ],
+    "note": "把剪枝从后处理变成训练的一部分",
+    "title": "Learning both Weights and Connections for Efficient Neural Networks",
+    "authors": [
+      "Song Han",
+      "Jeff Pool",
+      "John Tran",
+      "William J. Dally"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1506.02626"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "llm-int8-2022",
+    "arxiv": "2208.07339",
+    "doi": null,
+    "title_zh": "LLM.int8()：大规模 Transformer 的 8 位矩阵乘法",
+    "year": 2022,
+    "venue": "NeurIPS 2022",
+    "type": "recent",
+    "direction": "e1-efficiency",
+    "pipeline": [
+      "按列提取离群值",
+      "离群维度用 fp16",
+      "其余用 int8 矩阵乘"
+    ],
+    "prereq": [
+      "pruning-2015"
+    ],
+    "successors": [
+      "gptq-2023"
+    ],
+    "note": "发现大模型激活的离群值，混合精度解决",
+    "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+    "authors": [
+      "Tim Dettmers",
+      "Mike Lewis",
+      "Younes Belkada",
+      "Luke Zettlemoyer"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2208.07339"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "gptq-2023",
+    "arxiv": "2210.17323",
+    "doi": null,
+    "title_zh": "GPTQ：生成式预训练 Transformer 的精确后训练量化",
+    "year": 2023,
+    "venue": "ICLR 2023",
+    "type": "recent",
+    "direction": "e1-efficiency",
+    "pipeline": [
+      "逐层最小化重建误差",
+      "用 Hessian 逆做误差补偿",
+      "按列量化并更新剩余权重"
+    ],
+    "prereq": [
+      "llm-int8-2022"
+    ],
+    "successors": [
+      "qlora-2023",
+      "bitnet-2024"
+    ],
+    "note": "一次性的 3-4 bit 后训练量化",
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "authors": [
+      "Elias Frantar",
+      "Saleh Ashkboos",
+      "Torsten Hoefler",
+      "Dan Alistarh"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2210.17323"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "qlora-2023",
+    "arxiv": "2305.14314",
+    "doi": null,
+    "title_zh": "QLoRA：高效微调量化大模型",
+    "year": 2023,
+    "venue": "NeurIPS 2023",
+    "type": "recent",
+    "direction": "e1-efficiency",
+    "pipeline": [
+      "4-bit NormalFloat 量化",
+      "双重量化",
+      "LoRA 适配器微调"
+    ],
+    "prereq": [
+      "gptq-2023"
+    ],
+    "successors": [],
+    "note": "在 4-bit 基座上做低秩微调",
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "authors": [
+      "Tim Dettmers",
+      "Artidoro Pagnoni",
+      "Ari Holtzman",
+      "Luke Zettlemoyer"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2305.14314"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "bitnet-2024",
+    "arxiv": "2402.17764",
+    "doi": null,
+    "title_zh": "1-bit LLM 时代：所有大语言模型都在 1.58 bit",
+    "year": 2024,
+    "venue": "arXiv 2024",
+    "type": "latest",
+    "direction": "e1-efficiency",
+    "pipeline": [
+      "权重三值化 {-1,0,1}",
+      "激活量化到 8 bit",
+      "用整数加乘替代浮点乘"
+    ],
+    "prereq": [
+      "gptq-2023"
+    ],
+    "successors": [],
+    "note": "把权重压到三值，探索硬件友好的极端量化",
+    "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+    "authors": [
+      "Shuming Ma",
+      "Hongyu Wang",
+      "Lingxiao Ma",
+      "Lei Wang",
+      "Wenhui Wang",
+      "Shaohan Huang",
+      "Li Dong",
+      "Ruiping Wang"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2402.17764"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "tvm-2018",
+    "arxiv": "1802.04799",
+    "doi": null,
+    "title_zh": "TVM：端到端自动优化深度学习编译器",
+    "year": 2018,
+    "venue": "OSDI 2018",
+    "type": "foundational",
+    "direction": "e2-systems",
+    "pipeline": [
+      "计算图优化",
+      "算子级调度搜索",
+      "生成目标代码"
+    ],
+    "prereq": [],
+    "successors": [
+      "mlir-2020",
+      "triton-2019"
+    ],
+    "note": "把算子调度变成可搜索的空间",
+    "title": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning",
+    "authors": [
+      "Tianqi Chen",
+      "Thierry Moreau",
+      "Ziheng Jiang",
+      "Lianmin Zheng",
+      "Eddie Yan",
+      "Meghan Cowan",
+      "Haichen Shen",
+      "Leyuan Wang"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1802.04799"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "mlir-2020",
+    "arxiv": "2002.11054",
+    "doi": null,
+    "title_zh": "MLIR：面向摩尔定律终结的编译器基础设施",
+    "year": 2020,
+    "venue": "arXiv 2020（CGO 2021）",
+    "type": "foundational",
+    "direction": "e2-systems",
+    "pipeline": [
+      "多层 dialect 表示",
+      "渐进式 lowering",
+      "共享基础设施"
+    ],
+    "prereq": [
+      "tvm-2018"
+    ],
+    "successors": [],
+    "note": "用多层 IR 解决编译器碎片化",
+    "title": "MLIR: A Compiler Infrastructure for the End of Moore's Law",
+    "authors": [
+      "Chris Lattner",
+      "Mehdi Amini",
+      "Uday Bondhugula",
+      "Albert Cohen",
+      "Andy Davis",
+      "Jacques Pienaar",
+      "River Riddle",
+      "Tatiana Shpeisman"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2002.11054"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "triton-2019",
+    "arxiv": null,
+    "doi": "10.1145/3315508.3329973",
+    "title_zh": "Triton：面向分块神经网络计算的中间语言与编译器",
+    "year": 2019,
+    "venue": "MAPL 2019",
+    "type": "classic",
+    "direction": "e2-systems",
+    "authors": [
+      "Philippe Tillet",
+      "H. T. Kung",
+      "David Cox"
+    ],
+    "pipeline": [
+      "用块级原语写 kernel",
+      "编译器做布局/调度",
+      "生成 PTX"
+    ],
+    "prereq": [
+      "tvm-2018"
+    ],
+    "successors": [
+      "flash-attention-2-2023"
+    ],
+    "note": "把 CUDA 的分块细节交给编译器",
+    "title": "Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations",
+    "links": {
+      "paper": "https://doi.org/10.1145/3315508.3329973"
+    },
+    "verified": true,
+    "verification": "OpenAlex 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "sglang-2024",
+    "arxiv": "2312.07104",
+    "doi": null,
+    "title_zh": "SGLang：结构化语言模型程序的高效执行",
+    "year": 2024,
+    "venue": "NeurIPS 2024",
+    "type": "recent",
+    "direction": "e2-systems",
+    "pipeline": [
+      "前端捕获结构化程序",
+      "RadixAttention 复用 KV",
+      "压缩调度"
+    ],
+    "prereq": [
+      "paged-attention-2023"
+    ],
+    "successors": [
+      "flashinfer-2025"
+    ],
+    "note": "把前缀复用做成运行时的一等公民",
+    "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+    "authors": [
+      "Lianmin Zheng",
+      "Liangsheng Yin",
+      "Zhiqiang Xie",
+      "Chuyue Sun",
+      "Jeff Huang",
+      "Cody Hao Yu",
+      "Shiyi Cao",
+      "Christos Kozyrakis"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2312.07104"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "flash-attention-2022",
+    "arxiv": "2205.14135",
+    "doi": null,
+    "title_zh": "FlashAttention：带 IO 感知的快速、省显存精确注意力",
+    "year": 2022,
+    "venue": "NeurIPS 2022",
+    "type": "classic",
+    "direction": "e3-gpu",
+    "pipeline": [
+      "按块加载 Q/K/V 到 SRAM",
+      "在线 softmax 累加",
+      "不落盘 N×N 矩阵"
+    ],
+    "prereq": [
+      "attention-2017"
+    ],
+    "successors": [
+      "flash-attention-2-2023",
+      "flash-attention-3-2024"
+    ],
+    "note": "用 IO 复杂度而不是 FLOPs 解释注意力加速",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "authors": [
+      "Tri Dao",
+      "Daniel Y. Fu",
+      "Stefano Ermon",
+      "Atri Rudra",
+      "Christopher Ré"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2205.14135"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "flash-attention-2-2023",
+    "arxiv": "2307.08691",
+    "doi": null,
+    "title_zh": "FlashAttention-2：更好的并行与工作划分",
+    "year": 2023,
+    "venue": "ICLR 2024（arXiv 2023）",
+    "type": "recent",
+    "direction": "e3-gpu",
+    "pipeline": [
+      "减少非矩阵乘 FLOPs",
+      "沿序列维并行",
+      "调整 warp 分工"
+    ],
+    "prereq": [
+      "flash-attention-2022"
+    ],
+    "successors": [
+      "flash-attention-3-2024"
+    ],
+    "note": "把 GPU 利用率从 30-50% 提到 70% 左右",
+    "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+    "authors": [
+      "Tri Dao"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2307.08691"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "flash-attention-3-2024",
+    "arxiv": "2407.08608",
+    "doi": null,
+    "title_zh": "FlashAttention-3：异步与低精度的快速准确注意力",
+    "year": 2024,
+    "venue": "NeurIPS 2024",
+    "type": "latest",
+    "direction": "e3-gpu",
+    "pipeline": [
+      "Hopper TMA 异步加载",
+      "WGMMA 异步矩阵乘",
+      "生产者-消费者 warp 专用化"
+    ],
+    "prereq": [
+      "flash-attention-2-2023"
+    ],
+    "successors": [
+      "flashinfer-2025"
+    ],
+    "note": "针对 Hopper 架构重写，逼近理论峰值",
+    "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+    "authors": [
+      "Jay Shah",
+      "Ganesh Bikshandi",
+      "Ying Zhang",
+      "Vijay Thakkar",
+      "Pradeep Ramani",
+      "Tri Dao"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2407.08608"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "paged-attention-2023",
+    "arxiv": "2309.06180",
+    "doi": null,
+    "title_zh": "PagedAttention：大模型服务的高效内存管理",
+    "year": 2023,
+    "venue": "SOSP 2023",
+    "type": "classic",
+    "direction": "e3-gpu",
+    "pipeline": [
+      "KV cache 分页",
+      "块表映射",
+      "按需分配/回收"
+    ],
+    "prereq": [
+      "attention-2017"
+    ],
+    "successors": [
+      "sglang-2024",
+      "flashinfer-2025"
+    ],
+    "note": "把操作系统分页思想搬进 KV cache",
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "authors": [
+      "Woosuk Kwon",
+      "Zhuohan Li",
+      "Siyuan Zhuang",
+      "Ying Sheng",
+      "Lianmin Zheng",
+      "Cody Hao Yu",
+      "Joseph E. Gonzalez",
+      "Hao Zhang"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2309.06180"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "megatron-2019",
+    "arxiv": "1909.08053",
+    "doi": null,
+    "title_zh": "Megatron-LM：用模型并行训练数十亿参数语言模型",
+    "year": 2019,
+    "venue": "arXiv 2019（技术报告）",
+    "type": "foundational",
+    "direction": "e3-gpu",
+    "pipeline": [
+      "按列切分 QKV/MLP",
+      "按行切分输出投影",
+      "只在必要处做 all-reduce"
+    ],
+    "prereq": [],
+    "successors": [
+      "deepseek-v3-2024"
+    ],
+    "note": "张量并行的工程基线",
+    "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+    "authors": [
+      "Mohammad Shoeybi",
+      "Mostofa Patwary",
+      "Raul Puri",
+      "Patrick LeGresley",
+      "Jared Casper",
+      "Bryan Catanzaro"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1909.08053"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "flashinfer-2025",
+    "arxiv": "2501.01005",
+    "doi": null,
+    "title_zh": "FlashInfer：面向 LLM 推理服务的高效可定制注意力引擎",
+    "year": 2025,
+    "venue": "MLSys 2025",
+    "type": "latest",
+    "direction": "e3-gpu",
+    "pipeline": [
+      "可组合的 KV cache 布局",
+      "JIT 生成 kernel",
+      "按负载选择调度"
+    ],
+    "prereq": [
+      "flash-attention-3-2024",
+      "paged-attention-2023"
+    ],
+    "successors": [],
+    "note": "把注意力 kernel 做成可定制的推理引擎",
+    "title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+    "authors": [
+      "Zihao Ye",
+      "Lequn Chen",
+      "Ruihang Lai",
+      "Wuwei Lin",
+      "Yineng Zhang",
+      "Stephanie Wang",
+      "Tianqi Chen",
+      "Baris Kasikci"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2501.01005"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "nsa-2025",
+    "arxiv": "2502.11089",
+    "doi": null,
+    "title_zh": "原生稀疏注意力：硬件对齐且可原生训练的稀疏注意力",
+    "year": 2025,
+    "venue": "arXiv 2025（DeepSeek）",
+    "type": "latest",
+    "direction": "e3-gpu",
+    "pipeline": [
+      "压缩块 + 选择块 + 滑动窗口三分支",
+      "硬件对齐的块稀疏",
+      "端到端可训练"
+    ],
+    "prereq": [
+      "longformer-2020",
+      "flash-attention-3-2024"
+    ],
+    "successors": [],
+    "note": "让稀疏注意力既省算力又能训练",
+    "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+    "authors": [
+      "Jingyang Yuan",
+      "Huazuo Gao",
+      "Damai Dai",
+      "Junyu Luo",
+      "Liang Zhao",
+      "Zhengyan Zhang",
+      "Zhenda Xie",
+      "Y. X. Wei"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.11089"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "roofline-2009",
+    "arxiv": null,
+    "doi": "10.1145/1498765.1498785",
+    "title_zh": "Roofline：多核架构的洞察性性能模型",
+    "year": 2009,
+    "venue": "Communications of the ACM",
+    "type": "foundational",
+    "direction": "h1-hardware",
+    "authors": [
+      "Samuel Williams",
+      "Andrew Waterman",
+      "David Patterson"
+    ],
+    "pipeline": [
+      "测峰值算力",
+      "测内存带宽",
+      "算算术强度",
+      "取二者最小值"
+    ],
+    "prereq": [],
+    "successors": [
+      "flash-attention-2022"
+    ],
+    "note": "用算术强度判断计算/内存瓶颈",
+    "title": "Roofline: An Insightful Visual Performance Model for Multicore Architectures",
+    "links": {
+      "paper": "https://doi.org/10.1145/1498765.1498785"
+    },
+    "verified": true,
+    "verification": "OpenAlex 2026-12-05",
+    "read_level": "abstract_only"
+  },
+  {
+    "id": "deepseek-v3-2024",
+    "arxiv": "2412.19437",
+    "doi": null,
+    "title_zh": "DeepSeek-V3 技术报告",
+    "year": 2024,
+    "venue": "arXiv 2024（技术报告）",
+    "type": "latest",
+    "direction": "h2-codesign",
+    "pipeline": [
+      "MoE 细粒度专家",
+      "FP8 混合精度训练",
+      "DualPipe 流水并行"
+    ],
+    "prereq": [
+      "moe-2017",
+      "megatron-2019"
+    ],
+    "successors": [],
+    "note": "算法-系统-硬件协同设计的工业级样本",
+    "title": "DeepSeek-V3 Technical Report",
+    "authors": [
+      " DeepSeek-AI",
+      "Aixin Liu",
+      "Bei Feng",
+      "Bing Xue",
+      "Bingxuan Wang",
+      "Bochao Wu",
+      "Chengda Lu",
+      "Chenggang Zhao"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.19437"
+    },
+    "verified": true,
+    "verification": "arXiv API 2026-12-05",
+    "read_level": "abstract_only"
+  }
+]

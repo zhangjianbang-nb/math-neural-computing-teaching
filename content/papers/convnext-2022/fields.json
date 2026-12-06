@@ -1,0 +1,99 @@
+{
+  "title_zh": "2020 年代的卷积网络：ConvNeXt",
+  "background": "《2020 年代的卷积网络：ConvNeXt》处理的问题可以写成一句话：把哪些「积木」按什么顺序拼起来，才能让梯度可训、表示可扩、计算可控？。这句话不是修辞，而是把领域里分散的痛点压缩成一个可检验的命题。在 2022 年前后，主流做法要么在表示能力上妥协，要么在计算成本上妥协。论文摘要给出的问题边界是：The \"Roaring 20s\" of visual recognition began with the introduction of Vision Transformers (ViTs), which quickly superseded ConvNets as the state-of-the-art image classification model. A vanilla ViT, on the other hand, f",
+  "problem": "ConvNeXt 以 ResNet 为骨架，逐步换成深度可分离卷积、LayerNorm、7x7 大核与 GELU。",
+  "core_idea": "论文给出的答案可以概括为：它证明卷积在同等规模下仍可与 ViT 竞争。",
+  "architecture": "关键抽象是：它证明卷积在同等规模下仍可与 ViT 竞争。这个抽象之所以有用，是因为它把「表示」与「计算」解耦——表示决定能学到什么，计算决定能跑多快。",
+  "training": "训练阶段的第一件事是定目标：ConvNeXt 以 ResNet 为骨架，逐步换成深度可分离卷积、LayerNorm、7x7 大核与 GELU。目标函数决定了模型「在意什么」，也决定了它「忽略什么」。如果目标与下游指标不一致，再大的模型也只是在优化一个代理。第二件事是定数据与采样。2020 年代的卷积网络：ConvNeXt 的实验设置里，数据规模、序列长度、批大小三者互相牵制；任何一个改变，都会改变梯度的噪声尺度。",
+  "walkthrough": "为了把方法走一遍，我们构造一个最小例子：输入是一个长度为 8 的序列，隐藏维度为 16，批大小为 2。这个规模不对应论文的实验设置，只用于演示数据形状如何变化。第一步之后，张量的形状从 [2,8,16] 变成方法所需的中间形状；每一步都要检查「哪个维度被压缩、哪个维度被展开」。形状对了，语义不一定对；形状错了，后面的算子一定报错。",
+  "formula": "$$y=x+\\mathrm{MLP}\\left(\\mathrm{LN}\\left(\\mathrm{DWConv}_{7\\times7}\\left(\\mathrm{LN}(x)\\right)\\right)\\right)$$",
+  "impact": "在「神经网络架构设计」方向上，这篇论文把「ConvNeXt 把卷积现代化，证明卷积在同等规模下仍有竞争力」推进了一步：它证明卷积在同等规模下仍可与 ViT 竞争。后续工作常把它当作近年的参照。",
+  "summary": "一页总结：《2020 年代的卷积网络：ConvNeXt》主张ConvNeXt 以 ResNet 为骨架，逐步换成深度可分离卷积、LayerNorm、7x7 大核与 GELU。；方法流水线是以 ResNet 为骨架 → 换深度可分离卷积 → 倒瓶颈与 LayerNorm → 加入 7x7 大核与 GELU；证据边界是大核与高分辨率显存成本高；读它时要记住它的设计是「现代化」而非「推翻」：保留卷积的局部性先验。",
+  "pseudocode": "def method(x):\n    # 1. 以 ResNet 为骨架\n    h = step_1(h)\n    # 2. 换深度可分离卷积\n    h = step_2(h)\n    # 3. 倒瓶颈与 LayerNorm\n    h = step_3(h)\n    # 4. 加入 7x7 大核与 GELU\n    h = step_4(h)\n    return h",
+  "experiments": {
+    "datasets": [
+      "ImageNet 2012"
+    ],
+    "baselines": [
+      "Swin Transformer",
+      "ConvNeXt 基线"
+    ],
+    "results": "摘要报告同等规模下卷积与 Transformer 竞争力；具体数值以论文表为准",
+    "ablations": "摘要级未逐项列出消融；以论文原文为准",
+    "limits": "大核与高分辨率显存成本高"
+  },
+  "innovation": [
+    "ConvNeXt 以 ResNet 为骨架，逐步换成深度可分离卷积、LayerNorm、7x7 大核与 GELU。",
+    "它证明卷积在同等规模下仍可与 ViT 竞争。"
+  ],
+  "strengths": [
+    "ConvNeXt 以 ResNet 为骨架，逐步换成深度可分离卷积、LayerNorm、7x7 大核与 GELU。",
+    "把问题切口做得足够窄，便于分析与复现"
+  ],
+  "limitations": [
+    "它的设计是「现代化」而非「推翻」：保留卷积的局部性先验。",
+    "大核与高分辨率显存成本高"
+  ],
+  "future_work": [
+    "在目标硬件上复测端到端收益",
+    "放宽本文的一个前提，看结论是否仍成立"
+  ],
+  "self_check": [
+    "复述主张与前提",
+    "删掉流水线一步会怎样",
+    "迁移到自己的场景要改哪一步"
+  ],
+  "modules": [
+    "以 ResNet 为骨架",
+    "换深度可分离卷积",
+    "倒瓶颈与 LayerNorm",
+    "加入 7x7 大核与 GELU"
+  ],
+  "variables": [
+    {
+      "sym": "x",
+      "meaning": "输入（图像/序列/函数样本）",
+      "dim": "视任务而定"
+    },
+    {
+      "sym": "θ",
+      "meaning": "可学习参数",
+      "dim": "模型规模"
+    },
+    {
+      "sym": "ℒ",
+      "meaning": "训练目标",
+      "dim": "标量"
+    },
+    {
+      "sym": "t",
+      "meaning": "时间/扩散步/训练步",
+      "dim": "标量"
+    }
+  ],
+  "hyperparams": [
+    {
+      "name": "学习率",
+      "value": "论文/实现默认",
+      "role": "控制步长与早期稳定性"
+    },
+    {
+      "name": "批大小",
+      "value": "受显存约束",
+      "role": "影响梯度噪声与吞吐"
+    },
+    {
+      "name": "训练步数",
+      "value": "按收敛曲线定",
+      "role": "决定是否充分优化"
+    },
+    {
+      "name": "模型宽度/深度",
+      "value": "按任务规模定",
+      "role": "决定表示能力与成本"
+    }
+  ],
+  "figures": [],
+  "order": 32,
+  "diff_from_prev": "相对先修：深度残差学习用于图像识别、一张图等于 16×16 个词：大规模图像 Transformer；本文新增：它证明卷积在同等规模下仍可与 ViT 竞争。"
+}

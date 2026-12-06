@@ -1,0 +1,5 @@
+shots/
+research/chatgpt/
+.DS_Store
+*.bundle
+__pycache__/

@@ -1,0 +1,98 @@
+{
+  "title_zh": "FlashAttention：带 IO 感知的快速、省显存精确注意力",
+  "background": "《FlashAttention：带 IO 感知的快速、省显存精确注意力》处理的问题可以写成一句话：如何用分块、在线算法、异步流水与并行划分，把算子压到硬件带宽/算力上限附近？。这句话不是修辞，而是把领域里分散的痛点压缩成一个可检验的命题。在 2022 年前后，主流做法要么在表示能力上妥协，要么在计算成本上妥协。论文摘要给出的问题边界是：Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by",
+  "problem": "FlashAttention 是 IO 感知的精确注意力：分块计算，减少 HBM 往返。",
+  "core_idea": "论文给出的答案可以概括为：它不改变数学结果，只改变计算顺序与显存占用。",
+  "architecture": "关键抽象是：它不改变数学结果，只改变计算顺序与显存占用。这个抽象之所以有用，是因为它把「表示」与「计算」解耦——表示决定能学到什么，计算决定能跑多快。",
+  "training": "训练阶段的第一件事是定目标：FlashAttention 是 IO 感知的精确注意力：分块计算，减少 HBM 往返。目标函数决定了模型「在意什么」，也决定了它「忽略什么」。如果目标与下游指标不一致，再大的模型也只是在优化一个代理。第二件事是定数据与采样。FlashAttention：带 IO 感知的快速、省显存精确注意力 的实验设置里，数据规模、序列长度、批大小三者互相牵制；任何一个改变，都会改变梯度的噪声尺度。",
+  "walkthrough": "为了把方法走一遍，我们构造一个最小例子：输入是一个长度为 8 的序列，隐藏维度为 16，批大小为 2。这个规模不对应论文的实验设置，只用于演示数据形状如何变化。第一步之后，张量的形状从 [2,8,16] 变成方法所需的中间形状；每一步都要检查「哪个维度被压缩、哪个维度被展开」。形状对了，语义不一定对；形状错了，后面的算子一定报错。",
+  "formula": "$$\\mathrm{Attn}=\\mathrm{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d}}\\right)V,\\qquad \\text{IO}=O\\left(\\frac{N^2d^2}{M}\\right)$$",
+  "impact": "在「GPU 并行与 Kernel 工程」方向上，这篇论文把「用 IO 复杂度而不是 FLOPs 解释注意力加速」推进了一步：它不改变数学结果，只改变计算顺序与显存占用。后续工作常把它当作经典的参照。",
+  "summary": "一页总结：《FlashAttention：带 IO 感知的快速、省显存精确注意力》主张FlashAttention 是 IO 感知的精确注意力：分块计算，减少 HBM 往返。；方法流水线是按块加载 Q/K/V 到 SRAM → 在线 softmax 累加 → 不落盘 N×N 矩阵；证据边界是实现复杂、非矩阵乘开销；读它时要记住在长序列上实现 2 到 4 倍提速与线性显存。",
+  "pseudocode": "def method(x):\n    # 1. 按块加载 Q/K/V 到 SRAM\n    h = step_1(h)\n    # 2. 在线 softmax 累加\n    h = step_2(h)\n    # 3. 不落盘 N×N 矩阵\n    h = step_3(h)\n    return h",
+  "experiments": {
+    "datasets": [
+      "长序列注意力基准"
+    ],
+    "baselines": [
+      "标准注意力",
+      "近似注意力"
+    ],
+    "results": "摘要报告 2 到 4 倍提速与显存下降；具体数值以论文表为准",
+    "ablations": "摘要级未逐项列出消融；以论文原文为准",
+    "limits": "实现复杂、非矩阵乘开销"
+  },
+  "innovation": [
+    "FlashAttention 是 IO 感知的精确注意力：分块计算，减少 HBM 往返。",
+    "它不改变数学结果，只改变计算顺序与显存占用。"
+  ],
+  "strengths": [
+    "FlashAttention 是 IO 感知的精确注意力：分块计算，减少 HBM 往返。",
+    "把问题切口做得足够窄，便于分析与复现"
+  ],
+  "limitations": [
+    "在长序列上实现 2 到 4 倍提速与线性显存。",
+    "实现复杂、非矩阵乘开销"
+  ],
+  "future_work": [
+    "在目标硬件上复测端到端收益",
+    "放宽本文的一个前提，看结论是否仍成立"
+  ],
+  "self_check": [
+    "复述主张与前提",
+    "删掉流水线一步会怎样",
+    "迁移到自己的场景要改哪一步"
+  ],
+  "modules": [
+    "按块加载 Q/K/V 到 SRAM",
+    "在线 softmax 累加",
+    "不落盘 N×N 矩阵"
+  ],
+  "variables": [
+    {
+      "sym": "x",
+      "meaning": "输入（图像/序列/函数样本）",
+      "dim": "视任务而定"
+    },
+    {
+      "sym": "θ",
+      "meaning": "可学习参数",
+      "dim": "模型规模"
+    },
+    {
+      "sym": "ℒ",
+      "meaning": "训练目标",
+      "dim": "标量"
+    },
+    {
+      "sym": "t",
+      "meaning": "时间/扩散步/训练步",
+      "dim": "标量"
+    }
+  ],
+  "hyperparams": [
+    {
+      "name": "学习率",
+      "value": "论文/实现默认",
+      "role": "控制步长与早期稳定性"
+    },
+    {
+      "name": "批大小",
+      "value": "受显存约束",
+      "role": "影响梯度噪声与吞吐"
+    },
+    {
+      "name": "训练步数",
+      "value": "按收敛曲线定",
+      "role": "决定是否充分优化"
+    },
+    {
+      "name": "模型宽度/深度",
+      "value": "按任务规模定",
+      "role": "决定表示能力与成本"
+    }
+  ],
+  "figures": [],
+  "order": 56,
+  "diff_from_prev": "相对先修：注意力就是你所需要的一切；本文新增：它不改变数学结果，只改变计算顺序与显存占用。"
+}

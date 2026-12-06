@@ -1,0 +1,111 @@
+{
+  "title": "高效神经计算：从数学结构到硅片",
+  "subtitle": "十三章，把一条梯度从公式送到电表",
+  "note": "全书按「数学 → 架构 → 系统 → 硬件」四层组织，每章一个方向；每章含公式、对照表与内联示意图。正文中的数字若来自论文，均标注来源；示意图为依据 JSON 字段绘制，非论文原图。",
+  "chapters": [
+    {
+      "id": "ch01",
+      "label": "第一章",
+      "title": "数学的骨架：函数、算子与逼近",
+      "en": "Functions, Operators & Approximation"
+    },
+    {
+      "id": "ch02",
+      "label": "第二章",
+      "title": "随机之路：扩散、分数与薛定谔桥",
+      "en": "Diffusion, Score & Schrödinger Bridges"
+    },
+    {
+      "id": "ch03",
+      "label": "第三章",
+      "title": "时间的形状：ODE、PDE 与动力系统",
+      "en": "ODEs, PDEs & Dynamical Systems"
+    },
+    {
+      "id": "ch04",
+      "label": "第四章",
+      "title": "对称的代价：群、流形与最优传输",
+      "en": "Groups, Manifolds & Optimal Transport"
+    },
+    {
+      "id": "ch05",
+      "label": "第五章",
+      "title": "从函数到函数：算子学习",
+      "en": "Operator Learning"
+    },
+    {
+      "id": "ch06",
+      "label": "第六章",
+      "title": "架构的积木：残差、归一化与初始化",
+      "en": "Blocks, Residuals & Init"
+    },
+    {
+      "id": "ch07",
+      "label": "第七章",
+      "title": "注意力的边界：全局、稀疏、线性与状态空间",
+      "en": "The Limits of Attention"
+    },
+    {
+      "id": "ch08",
+      "label": "第八章",
+      "title": "生成的动力学：从 VAE 到一致性模型",
+      "en": "Generative Dynamics"
+    },
+    {
+      "id": "ch09",
+      "label": "第九章",
+      "title": "压缩的艺术：量化、稀疏与蒸馏",
+      "en": "Quantization, Sparsity & Distillation"
+    },
+    {
+      "id": "ch10",
+      "label": "第十章",
+      "title": "翻译层：计算图、编译器与 DSL",
+      "en": "Graphs, Compilers & DSLs"
+    },
+    {
+      "id": "ch11",
+      "label": "第十一章",
+      "title": "最后一公里：GPU Kernel 与并行",
+      "en": "GPU Kernels & Parallelism"
+    },
+    {
+      "id": "ch12",
+      "label": "第十二章",
+      "title": "屋顶线：硬件性能模型",
+      "en": "The Roofline"
+    },
+    {
+      "id": "ch13",
+      "label": "第十三章",
+      "title": "协同设计：算法、系统与硬件的共同进化",
+      "en": "Algorithm-System-Hardware Co-design"
+    }
+  ],
+  "story_map": {
+    "story-gradient-droplet": [
+      "ch01",
+      "ch02",
+      "ch03",
+      "ch04",
+      "ch06",
+      "ch10",
+      "ch11"
+    ],
+    "story-attention-library": [
+      "ch07",
+      "ch11"
+    ],
+    "story-flow-river": [
+      "ch08"
+    ],
+    "story-gpu-site": [
+      "ch11",
+      "ch12"
+    ],
+    "story-molecule-carousel": [
+      "ch04",
+      "ch06"
+    ]
+  }
+}
