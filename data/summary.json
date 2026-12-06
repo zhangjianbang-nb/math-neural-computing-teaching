@@ -259,5 +259,5 @@
     "读 moe-2017 / switch-2021 / deepseek-v3-2024",
     "做题库 L1-L5，错题回链"
   ],
-  "external_review": "未执行 ChatGPT 外部评审：本轮 chatgpt.com 不可达（coverage.chatgpt.status=blocked）。改用本地评审：工程与交互评审已完成并给出 58/100 与缺陷清单；内容评审代理超时被终止，未形成独立评分。第 2 轮复验与最终分数见 README「验收记录」。"
+  "external_review": "未执行 ChatGPT 外部评审：本轮 chatgpt.com 不可达（coverage.chatgpt.status=blocked）。改用本地评审：工程与交互评审已完成并给出 58/100 与缺陷清单；内容评审代理超时被终止，未形成独立评分。第 2 轮复验由主控自评 84/100（低于双代理 >85 线），遗留项见 README「验收记录」。"
 }

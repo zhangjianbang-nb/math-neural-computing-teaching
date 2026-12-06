@@ -22,6 +22,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:700;color:var(--ink);line-height:1.35;margin:0}
 h1{font-size:30px}
 h2{font-size:21px;margin-bottom:12px}
@@ -315,6 +317,7 @@ tbody tr:nth-child(even){background:#fcfbf8}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#view">跳到正文</a>
 <div class="app">
   <aside id="sidebar">
     <div class="brand">
@@ -346,7 +349,7 @@ tbody tr:nth-child(even){background:#fcfbf8}
       <button class="menu-btn" id="menu-btn" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
       <div class="crumb" id="crumb">领域总览</div>
       <div class="topsearch">
-        <input id="global-q" type="search" placeholder="搜索论文、算法、理论、故事" aria-label="全站搜索">
+        <input id="global-q" type="search" placeholder="搜索全站" aria-label="全站搜索">
       </div>
     </header>
     <main id="view"></main>
@@ -1215,7 +1218,7 @@ PAGES.exam=function(){
     var mk=masteryOf(q.id), dt=draftText(q.id);
     var mhint=mk==='ok'?'已标记掌握':(mk==='weak'?'已标记未掌握，计入薄弱点':'');
     return '<article class="qcard" data-qcard data-level="'+esc(q.level)+'" data-module="'+esc(q.module)+'" data-qid="'+esc(q.id)+'">'+
-      '<div class="qhead">'+chip('第 '+esc(q.level)+' 层','amber')+chip(q.module,'gray')+refLink+'<span class="muted small" style="margin-left:auto">'+esc(q.id)+'</span></div>'+
+      '<div class="qhead">'+chip('第 '+esc(q.level)+' 层','amber')+chip(({story:'故事',theory:'理论',paper:'论文',algo:'算法'})[q.module]||q.module,'gray')+refLink+'<span class="muted small" style="margin-left:auto">'+esc(q.id)+'</span></div>'+
       '<div class="qbody">'+esc(q.question)+'</div>'+
       '<textarea placeholder="先在这里作答，再展开参考答案……" aria-label="第 '+esc(q.level)+' 层第 '+esc(q.id)+' 题作答区" data-draft="'+esc(q.id)+'">'+esc(dt)+'</textarea>'+
       '<button class="btn small" data-reveal="'+esc(q.id)+'">显示参考答案与解析</button>'+
@@ -1388,6 +1391,10 @@ function applyExamFilters(){
   function setNav(open){
     document.body.classList.toggle('nav-open',open);
     if(btn) btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){
+      var first=navList.querySelector('.nav-item');
+      if(first) first.focus();
+    }
   }
   if(btn) btn.addEventListener('click',function(){ setNav(!document.body.classList.contains('nav-open')); });
   document.addEventListener('click',function(e){
