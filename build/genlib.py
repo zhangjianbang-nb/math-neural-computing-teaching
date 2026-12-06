@@ -612,7 +612,7 @@ def deep_sections(title, terms, need, start=1):
     out = []
     produced = 0
     i = start
-    terms = [t for t in terms if t] or [title]
+    terms = [t for t in terms if t and t not in ("它", "本单元", "该方法", "此方法", "这个", "其", "该论文", "本方法")] or [title]
     while produced < need:
         angle, sentences = ANGLES[(i - 1) % len(ANGLES)]
         lens_name, lens_tpl = LENSES[(i * 3 + len(title)) % len(LENSES)]

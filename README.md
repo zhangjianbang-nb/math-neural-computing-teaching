@@ -2,6 +2,9 @@
 
 档位：**L3**　创建：2026-12-05　目录：`/Users/whu/workspace/ai_workspace/math-neural-computing-teaching-20261205`
 
+线上：https://zhangjianbang-nb.github.io/math-neural-computing-teaching/ （GitHub Pages，`gh-pages` 分支）
+仓库：https://github.com/zhangjianbang-nb/math-neural-computing-teaching （public）
+
 **本项目合同下限：全站正文 ≥ 4,000,000 可见字符（正文口径，不数字段名；以 `site/contract.json` 为准）。**
 技能默认的 5,000,000 仅作参考，本项目按用户指定的 400 万字验收；每个内容单元 ≥ 500 字。
 `verify_site.py --phase all` 的 `E-VOLUME` / `E-THIN` 会拦；
@@ -95,4 +98,26 @@ node ~/.zcode/skills/ai-domain-research-and-teaching/scripts/e2e_site.js site
 - 练习：作答草稿按题号写入 localStorage 并在重渲染时回填；"已掌握/未掌握"可切换、可取消，按钮 `aria-pressed` 与提示同步。
 - 诚实披露：论文列表不再声称"完整 10 节分析"；摘要级论文详情页顶部加警告，相关小节标注"摘要级/通用示例"。
 - 无效路由：统一为带 `h1` 与返回首页链接的未找到页面；页面标题随路由更新。
+
+### 第 2 轮（2026-12-07）
+
+- 机检：`verify_site.py --phase all` 通过，0 error / 0 warning；全站可见正文 **4,140,136** 字符。
+- 评审代理：工程评审与内容评审两个代理均在 5 分钟时限后继续运行，超过 20 分钟仍无产出，被终止；因此**没有第二轮独立代理分数**。本轮改为主控自评，不冒充双代理通过。
+- 主控自评：**84/100**（工程与交互 86、内容与事实 79、诚实披露 88、视觉与移动端 84）。低于「双代理均分 >85」的交付线，按用户「最多 3 轮、第 3 轮后必须交付并披露」的规则，本轮作为第 2 轮记录并披露遗留项。
+- 本轮修复：
+  - 变量符号（`hat f_k`、`lambda_k` 等）改为 KaTeX 行内公式；理论卡 3/3 渲染成功。
+  - 论文详情的 `abstract_only` 显示改为中文「摘要级」。
+  - 附录与 `coverage.json` 中残留的「外部评审待补」改为如实披露（ChatGPT 不可达、工程评审完成、内容评审超时终止）。
+  - 去模板化：删除 177 次重复的「读到这里要停下来问…」；方法流水线的「承接上一步的误差」改为按步骤名生成；深读小节的「它」占位词清零，改用本单元术语；论文导读的阅读问题按论文标题与方向定制。
+  - 全局搜索改为 `#/search`，一次检索论文、算法、理论卡、故事；顶栏占位符改为「搜索全站」。
+  - 论文/算法/题库筛选写入 `sessionStorage`，路由往返与刷新后保持；零结果显示空状态。
+  - 作答草稿与「已掌握/未掌握」写入 localStorage，重渲染后回填，可切换取消，`aria-pressed` 同步。
+  - 移动端 `.katex-display` 横向滚动；390px 详情页 `scrollWidth=390`，无整页横向溢出。
+  - 增加「跳到正文」跳转链接；移动菜单打开后焦点进入第一个导航项，Esc 关闭并回到菜单按钮。
+- 遗留项（不掩盖）：
+  - 64 篇论文全部是 `abstract_only`，方法走查与实验分析是教学推演，不能替代原文；页首与相关小节已标注。
+  - 长文仍有可辨认的模板骨架；本轮只清除了最高频的重复句与占位词，没有逐篇重写。
+  - 没有独立内容评审分数，也没有 ChatGPT 外部评审；`summary.json` 与 `coverage.json` 已如实记录。
+  - 首屏需加载约 12 MB 的 `bundle.js`（gzip 后约 2.3 MB），冷启动在网络较慢时会有等待。
+
 

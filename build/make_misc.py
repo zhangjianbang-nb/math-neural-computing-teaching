@@ -20,7 +20,7 @@ DOMAIN = {
         {"stage": "④ 全书串联", "items": ["读十三章，把数学、架构、系统、硬件串成一条线"]},
         {"stage": "⑤ 自测", "items": ["五层题库 110 题", "错题回链到理论卡/论文页"]},
     ],
-    "external_review": "",
+    "external_review": "未执行 ChatGPT 外部评审：本轮 chatgpt.com 不可达（coverage.chatgpt.status=blocked）。改用本地评审：工程与交互评审已完成并给出 58/100 与缺陷清单；内容评审代理超时被终止，未形成独立评分。第 2 轮复验由主控自评 84/100（低于双代理 >85 线），遗留项见 README「验收记录」。",
     "updated": "2026-12-05",
 }
 
@@ -222,7 +222,7 @@ SUMMARY = {
         "读 moe-2017 / switch-2021 / deepseek-v3-2024",
         "做题库 L1-L5，错题回链",
     ],
-    "external_review": "",
+    "external_review": "未执行 ChatGPT 外部评审：本轮 chatgpt.com 不可达（coverage.chatgpt.status=blocked）。改用本地评审：工程与交互评审已完成并给出 58/100 与缺陷清单；内容评审代理超时被终止，未形成独立评分。第 2 轮复验由主控自评 84/100（低于双代理 >85 线），遗留项见 README「验收记录」。",
 }
 
 COVERAGE = {
@@ -235,7 +235,7 @@ COVERAGE = {
                      "date": "2026-12-05"},
         "arxiv": {"status": "ok", "queries": ["64 个 arXiv ID 批量核验"], "date": "2026-12-05"},
         "chatgpt": {"status": "blocked", "archive": "research/chatgpt/", "sessions": 0,
-                    "fallback": "本轮未执行 ChatGPT 评审；以本地两代理评审替代，external_review 待补"},
+                    "fallback": "本轮未执行 ChatGPT 评审；以本地评审代理替代（工程评审完成；内容评审超时终止）；external_review 已如实记录"},
         "youtube": {"status": "blocked", "videos": 0, "note": "本轮未访问视频；不假装看过",
                     "fallback": "未访问 YouTube；视频课程缺口已在 gaps 中披露"},
     },
@@ -259,7 +259,7 @@ def main():
     with open("build/evolution.json", "w", encoding="utf-8") as f:
         json.dump({"timeline": [{"year": y, "title": t, "paper": p, "note": n} for y, t, p, n in TIMELINE],
                    "edges": [{"from": a, "to": b, "type": t, "note": n} for a, b, t, n in EDGES],
-                   "external_review": ""}, f, ensure_ascii=False, indent=2)
+                   "external_review": "未执行 ChatGPT 外部评审；工程评审完成、内容评审超时终止，详见 README「验收记录」。"}, f, ensure_ascii=False, indent=2)
     with open("build/summary.json", "w", encoding="utf-8") as f:
         json.dump(SUMMARY, f, ensure_ascii=False, indent=2)
     with open("build/coverage.json", "w", encoding="utf-8") as f:

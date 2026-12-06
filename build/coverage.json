@@ -33,7 +33,7 @@
       "status": "blocked",
       "archive": "research/chatgpt/",
       "sessions": 0,
-      "fallback": "本轮未执行 ChatGPT 评审；以本地两代理评审替代，external_review 待补"
+      "fallback": "本轮未执行 ChatGPT 评审；以本地评审代理替代（工程评审完成；内容评审超时终止）；external_review 已如实记录"
     },
     "youtube": {
       "status": "blocked",
