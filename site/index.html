@@ -8,9 +8,9 @@
 <style>
 :root{
   --ink:#0f1720; --ink2:#1b2733; --paper:#fbfaf7; --card:#ffffff;
-  --line:#e6e2d8; --line2:#d8d3c6; --muted:#68727d; --muted2:#8b949e;
+  --line:#e6e2d8; --line2:#d8d3c6; --muted:#68727d; --muted2:#6b7480;
   --accent:#1f4e79; --accent-soft:#e9eff5; --accent-deep:#163a5a;
-  --amber:#b45309; --amber-soft:#fdf3e3; --ok:#15803d; --ok-soft:#e8f5ec;
+  --amber:#b45309; --amber-soft:#fdf3e3; --ok:#146c34; --ok-soft:#e8f5ec;
   --bad:#b91c1c; --bad-soft:#fdecec;
   --radius:12px; --shadow:0 1px 2px rgba(15,23,32,.05),0 10px 28px rgba(15,23,32,.07);
   --serif:"Noto Serif SC",Georgia,"Songti SC","SimSun",serif;
@@ -37,7 +37,7 @@ pre{font-family:var(--mono);font-size:13px;line-height:1.6;background:#111a22;co
 #sidebar{width:262px;flex:0 0 262px;background:linear-gradient(180deg,#101a24 0%,#0c141b 100%);color:#c3ced8;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px 16px;z-index:40}
 .brand{padding:0 8px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px}
 .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2f6fa5,#b45309);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:18px;margin-bottom:10px}
-.brand h1{font-size:16px;color:#f4f7fa;letter-spacing:.3px}
+.brand-title{font-size:16px;color:#f4f7fa;letter-spacing:.3px;font-family:var(--serif);font-weight:700;line-height:1.35}
 .brand small{display:block;color:#8b9aa8;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
 .progress-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin:0 4px 14px}
 .progress-box .lbl{display:flex;justify-content:space-between;font-size:11px;color:#93a3b1;margin-bottom:6px}
@@ -49,7 +49,7 @@ nav{flex:1;overflow:auto;padding:0 4px}
 .nav-item.active{background:rgba(255,255,255,.09);color:#fff;border-left-color:#d08a3e}
 .nav-item .num{font-family:var(--mono);font-size:10.5px;color:#7c8b99;width:18px;text-align:right}
 .nav-item.active .num{color:#d08a3e}
-.side-foot{padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#71808d;line-height:1.6}
+.side-foot{padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#95a3b0;line-height:1.6}
 
 /* ---------- main ---------- */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -127,6 +127,7 @@ a.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:va
 .kv dd{margin:0;color:#2b3540}
 .bullets li{margin:5px 0}
 .formula{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0 0 12px;white-space:pre-wrap;font-size:15px}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;margin:0 0 14px}
 .callout.warn{border-left-color:var(--amber);background:var(--amber-soft)}
 .callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
@@ -227,6 +228,8 @@ tbody tr:nth-child(even){background:#fcfbf8}
   .topsearch input{width:140px}
   .hero h1{font-size:29px}
   .kv{grid-template-columns:92px 1fr}
+  .btn,.menu-btn,.topsearch input,.filters input,.filters select{min-height:44px}
+  .btn.small{padding:8px 13px}
 }
 @media(max-width:480px){
   .hero h1{font-size:26px;letter-spacing:0}
@@ -236,6 +239,9 @@ tbody tr:nth-child(even){background:#fcfbf8}
   #sidebar,.topbar,.hero-actions,.filters,.learn-btn,.mastery,.footer{display:none!important}
   #view{max-width:none;padding:0}
   body{background:#fff}
+  .katex-display{overflow:visible}
+  .long-form{max-width:none}
+  textarea{display:none}
 }
 
 /* ---------- 全书（长文阅读） ---------- */
@@ -313,7 +319,7 @@ tbody tr:nth-child(even){background:#fcfbf8}
   <aside id="sidebar">
     <div class="brand">
       <div class="logo">AI</div>
-      <h1>数学基础驱动的高效神经计算</h1>
+      <div class="brand-title">数学基础驱动的高效神经计算</div>
       <small>Research &amp; Teaching</small>
     </div>
     <div class="progress-box">
@@ -337,10 +343,10 @@ tbody tr:nth-child(even){background:#fcfbf8}
   </aside>
   <div class="main">
     <header class="topbar">
-      <button class="menu-btn" id="menu-btn" aria-label="打开导航">☰</button>
+      <button class="menu-btn" id="menu-btn" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
       <div class="crumb" id="crumb">领域总览</div>
       <div class="topsearch">
-        <input id="global-q" type="search" placeholder="搜索论文或算法" aria-label="全局搜索（论文与算法）">
+        <input id="global-q" type="search" placeholder="搜索论文、算法、理论、故事" aria-label="全站搜索">
       </div>
     </header>
     <main id="view"></main>
@@ -390,7 +396,12 @@ function pruneProgress(p){
   Object.keys(p.mastery||{}).forEach(function(k){ if(qs[k]) m[k]=p.mastery[k]; });
   return {learned:l, mastery:m};
 }
-var state = { search:'', paperDir:'', paperType:'', paperYear:'', algoDir:'', algoTier:'', examLevel:'', examModule:'' };
+var state = { search:'', paperDir:'', paperType:'', paperYear:'', algoDir:'', algoTier:'', algoYear:'', examLevel:'', examModule:'' };
+try{
+  var savedState=JSON.parse(sessionStorage.getItem('mnc-state-v1')||'{}');
+  Object.keys(savedState).forEach(function(k){ if(k in state) state[k]=savedState[k]; });
+}catch(e){}
+function saveState(){ try{ sessionStorage.setItem('mnc-state-v1',JSON.stringify(state)); }catch(e){} }
 
 function esc(s){
   return String(s==null?'':s).replace(/[&<>"']/g, function(c){
@@ -423,12 +434,25 @@ function listSection(title,items,cls){
 function emptyState(msg){
   return '<div class="empty">'+esc(msg||'该模块数据尚未录入。请先完成 Phase A/B 并填充 site/data/*.json，再运行 bundle_data.py。')+'</div>';
 }
+function notFound(kind,id){
+  return '<section class="section"><h1>未找到该'+esc(kind)+'</h1><p class="note">编号 <code>'+esc(id)+'</code> 不存在，可能已改名或链接有误。<a href="#/home">返回领域总览</a>，或从左侧导航重新进入列表。</p></section>';
+}
 function typeLabel(t){
   return ({foundational:'奠基性',classic:'经典',recent:'近年',latest:'最新'})[t] || t || '未分类';
 }
 function typeChip(t){
   var cls = t==='foundational' ? 'amber' : t==='classic' ? 'blue' : t==='recent' ? 'green' : 'gray';
   return chip(typeLabel(t),cls);
+}
+function varSym(s){
+  var m=String(s||'');
+  m=m.replace(/\bhat\s+/g,'\\hat ');
+  var greek={sigma:'sigma',lambda:'lambda',eta:'eta',theta:'theta',Theta:'Theta',Pi:'Pi',mu:'mu',epsilon:'epsilon',alpha:'alpha',beta:'beta',gamma:'gamma',delta:'delta',rho:'rho',tau:'tau',phi:'phi',psi:'psi',omega:'omega'};
+  Object.keys(greek).forEach(function(k){ m=m.replace(new RegExp('(^|[^A-Za-z])'+k+'(?![A-Za-z])','g'),'$1\\'+greek[k]); });
+  return m;
+}
+function varCell(sym){
+  return '<span class="varmath">\\('+esc(varSym(sym))+'\\)</span>';
 }
 
 /* ---------- progress ---------- */
@@ -620,7 +644,9 @@ function navHtml(){
 function setActive(page){
   var links=navList.querySelectorAll('.nav-item');
   for(var i=0;i<links.length;i++){
-    links[i].classList.toggle('active', links[i].getAttribute('data-nav')===page);
+    var on=links[i].getAttribute('data-nav')===page;
+    links[i].classList.toggle('active', on);
+    if(on) links[i].setAttribute('aria-current','page'); else links[i].removeAttribute('aria-current');
   }
   var item=NAV.filter(function(n){return n[0]===page;})[0];
   crumb.textContent = item ? item[1] : '领域总览';
@@ -628,7 +654,7 @@ function setActive(page){
 function safeDecode(x){try{return decodeURIComponent(x);}catch(e){return x;}}
 function route(){
   if(!D){
-    view.innerHTML='<div class="empty">数据未加载：请先运行 <code>python3 scripts/bundle_data.py --site site</code> 生成 <code>site/data/bundle.js</code>。</div>';
+    view.innerHTML='<div class="empty">内容加载失败，请刷新页面或返回首页。</div>';
     return;
   }
   var raw=(location.hash||'#/home').replace(/^#\/?/,'')||'home';
@@ -636,6 +662,8 @@ function route(){
   var page=parts[0]||'home';
   var id=parts[1]?safeDecode(parts[1]):'';
   var fn=PAGES[page];
+  var navItem=NAV.filter(function(n){return n[0]===page;})[0];
+  document.title=(page==='search'?'全站搜索':(navItem?navItem[1]:'领域总览'))+' · 数学基础驱动的高效神经计算';
   document.body.classList.remove('nav-open');
   if(!fn){
     view.innerHTML='<section class="section"><h1>未找到该页面</h1><p class="note">地址 <code>#/'+esc(page)+'</code> 不存在。<a href="#/home">返回领域总览</a></p></section>';
@@ -646,6 +674,7 @@ function route(){
   }
   view.innerHTML=fn(id);
   setActive(page);
+  if(page==='search') crumb.textContent='全站搜索';
   afterRender();
   // 顶栏全局搜索回车后要立刻按 state.search 过滤，而不是等用户再敲一次
   if(page==='papers'||page==='algos'){ applyFilters(); }
@@ -737,7 +766,7 @@ PAGES.home=function(){
 PAGES.map=function(id){
   if(id){
     var d=byId(D.directions,id);
-    if(!d) return emptyState('未找到该方向：'+id);
+    if(!d) return notFound('方向',id);
     var algs=arr(D.algorithms).filter(function(a){return a.direction===id;});
     var papers=arr(D.papers).filter(function(p){return p.direction===id;});
     var classic=papers.filter(function(p){return p.type==='foundational'||p.type==='classic';});
@@ -785,7 +814,7 @@ PAGES.map=function(id){
 PAGES.algos=function(id){
   if(id){
     var a=byId(D.algorithms,id);
-    if(!a) return emptyState('未找到该算法：'+id);
+    if(!a) return notFound('算法',id);
     var flow=arr(a.flow).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
     return '<a class="backlink" href="#/algos">← 返回算法库</a>'+
       '<div class="detail-head"><div class="tag-row">'+chip(a.year,'amber')+chip(a.tier==='classic'?'经典算法':'近年算法','blue')+chip(dirName(a.direction),'gray')+'</div>'+
@@ -804,9 +833,9 @@ PAGES.algos=function(id){
       (arr(a.successors).length?'<section class="section"><h2>后续改进</h2><div class="chips">'+
         arr(a.successors).map(function(x){return link('#/algos/'+x,algName(x),'chip blue');}).join('')+'</div></section>':'');
   }
-  var dirOpts='<option value="">全部方向</option>'+arr(D.directions).map(function(d){return '<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>';}).join('');
+  var dirOpts='<option value="">全部方向</option>'+arr(D.directions).map(function(d){return '<option value="'+esc(d.id)+'"'+(d.id===state.algoDir?' selected':'')+'>'+esc(d.name)+'</option>';}).join('');
   var years=Array.from(new Set(arr(D.algorithms).map(function(a){return a.year;}))).sort();
-  var yearOpts='<option value="">全部年份</option>'+years.map(function(y){return '<option value="'+y+'">'+y+'</option>';}).join('');
+  var yearOpts='<option value="">全部年份</option>'+years.map(function(y){return '<option value="'+y+'"'+(String(y)===state.algoYear?' selected':'')+'>'+y+'</option>';}).join('');
   var cards=arr(D.algorithms).map(function(a){
     return '<a class="card" data-algo-card data-dir="'+esc(a.direction)+'" data-tier="'+esc(a.tier)+'" data-year="'+esc(a.year)+'" data-text="'+esc((a.name||'')+' '+(a.idea||'')+' '+(a.problem||''))+' " href="#/algos/'+a.id+'">'+
       '<div class="card-top">'+chip(a.year,'amber')+chip(a.tier==='classic'?'经典':'近年',a.tier==='classic'?'blue':'green')+'</div>'+
@@ -815,19 +844,20 @@ PAGES.algos=function(id){
   }).join('');
   return '<div class="detail-head"><h1>经典算法库</h1><div class="sub">每个算法回答：解决什么问题、核心思想、流程、公式、优劣与后继。</div></div>'+
     '<div class="filters">'+
-      '<input id="algo-q" type="search" placeholder="搜索算法名称/思想" value="'+esc(state.search)+'">'+
-      '<select id="algo-dir">'+dirOpts+'</select>'+
-      '<select id="algo-tier"><option value="">全部类型</option><option value="classic">经典</option><option value="recent">近年</option></select>'+
-      '<select id="algo-year">'+yearOpts+'</select>'+
+      '<input id="algo-q" type="search" placeholder="搜索算法名称/思想" value="'+esc(state.search)+'" aria-label="搜索算法">'+
+      '<select id="algo-dir" aria-label="按方向筛选算法">'+dirOpts+'</select>'+
+      '<select id="algo-tier" aria-label="按类型筛选算法"><option value="">全部类型</option><option value="classic"'+(state.algoTier==='classic'?' selected':'')+'>经典</option><option value="recent"'+(state.algoTier==='recent'?' selected':'')+'>近年</option></select>'+
+      '<select id="algo-year" aria-label="按年份筛选算法">'+yearOpts+'</select>'+
       '<span class="count" id="algo-count">'+arr(D.algorithms).length+' 个</span>'+
     '</div>'+
-    (cards?'<div class="grid" id="algo-grid">'+cards+'</div>':emptyState());
+    (cards?'<div class="grid" id="algo-grid">'+cards+'</div>':'')+
+    '<div class="empty" id="algo-empty" hidden>没有符合条件的算法。清空搜索或放宽筛选条件再试。</div>';
 };
 
 PAGES.papers=function(id){
   if(id){
     var p=byId(D.papers,id);
-    if(!p) return emptyState('未找到该论文：'+id);
+    if(!p) return notFound('论文',id);
     var exp=p.experiments||{};
     var links='';
     if(p.links&&p.links.paper) links+='<a class="btn small ghost" href="'+esc(p.links.paper)+'" target="_blank" rel="noopener">原文 ↗</a> ';
@@ -835,7 +865,7 @@ PAGES.papers=function(id){
     var figs=arr(p.figures).map(function(f){
       return '<figure class="img-fig"><img loading="lazy" src="'+esc(f.src)+'" alt="'+esc(f.caption||'')+'"><figcaption>'+esc(f.caption||'')+'</figcaption></figure>';
     }).join('');
-    var vars=arr(p.variables).map(function(v){return '<li><code>'+esc(v.sym)+'</code>：'+esc(v.meaning)+'</li>';}).join('');
+    var vars=arr(p.variables).map(function(v){return '<li>'+varCell(v.sym)+'：'+esc(v.meaning)+'</li>';}).join('');
     var hyper=arr(p.hyperparams).map(function(x){return '<li><b>'+esc(x.name)+'</b> = '+esc(x.value)+' — '+esc(x.role)+'</li>';}).join('');
     var pipe=arr(p.pipeline).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
     var exps='<div class="kv">'+
@@ -856,7 +886,8 @@ PAGES.papers=function(id){
       '<h1>'+esc(p.title||id)+'</h1>'+
       '<div class="sub">'+esc(arr(p.authors).slice(0,6).join('、'))+(arr(p.authors).length>6?' et al.':'')+' · '+esc(p.venue||'')+'</div>'+
       '<div class="tag-row">'+links+learnButton('paper',p.id)+'</div>'+
-      '<div class="note">核验：'+esc(p.verification||'未记录')+' · 阅读级别：'+esc(p.read_level||'未标注')+'</div></div>'+
+      '<div class="note">核验：'+esc(p.verification||'未记录')+' · 阅读级别：'+esc(({abstract_only:'摘要级',full_text:'全文精读',partial:'部分精读'})[p.read_level]||p.read_level||'未标注')+'</div></div>'+
+      (p.read_level==='abstract_only'?'<div class="callout warn"><b>阅读级别：摘要级。</b>本站未读全文，方法走查、伪代码与实验分析是通用示例或推演，不能当作论文的实验设置；引用前请回到原文核对。</div>':'')+
       (prereq?'<section class="section"><h2>前置知识</h2><div class="chips">'+prereq+'</div></section>':'')+
       figs+
       section('研究背景',p.background)+
@@ -867,11 +898,11 @@ PAGES.papers=function(id){
       (pipe?'<section class="section"><h2>数据流</h2><ol class="bullets">'+pipe+'</ol></section>':'')+
       (p.formula?'<section class="section"><h2>关键公式</h2><div class="formula">'+esc(p.formula)+'</div>'+
         (vars?'<ul class="bullets small">'+vars+'</ul>':'')+'</section>':'')+
-      section('训练 / 推理过程',p.training)+
+      section('训练 / 推理过程'+(p.read_level==='abstract_only'?'（通用示例）':''),p.training)+
       (hyper?'<section class="section"><h2>关键超参</h2><ul class="bullets small">'+hyper+'</ul></section>':'')+
-      section('工作原理走查',p.walkthrough)+
+      section('工作原理走查'+(p.read_level==='abstract_only'?'（通用示例）':''),p.walkthrough)+
       (p.pseudocode?'<section class="section"><h2>伪代码</h2><pre>'+esc(p.pseudocode)+'</pre></section>':'')+
-      '<section class="section"><h2>实验分析</h2>'+exps+'</section>'+
+      '<section class="section"><h2>实验分析'+(p.read_level==='abstract_only'?'（摘要级）':'')+'</h2>'+exps+'</section>'+
       listSection('创新点',p.innovation)+
       listSection('设计优点',p.strengths)+
       listSection('局限',p.limitations)+
@@ -883,9 +914,9 @@ PAGES.papers=function(id){
       selfCheck+
       section('论文总结',p.summary,'lead');
   }
-  var dirOpts='<option value="">全部方向</option>'+arr(D.directions).map(function(d){return '<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>';}).join('');
+  var dirOpts='<option value="">全部方向</option>'+arr(D.directions).map(function(d){return '<option value="'+esc(d.id)+'"'+(d.id===state.paperDir?' selected':'')+'>'+esc(d.name)+'</option>';}).join('');
   var years=Array.from(new Set(arr(D.papers).map(function(p){return p.year;}))).sort().reverse();
-  var yearOpts='<option value="">全部年份</option>'+years.map(function(y){return '<option value="'+y+'">'+y+'</option>';}).join('');
+  var yearOpts='<option value="">全部年份</option>'+years.map(function(y){return '<option value="'+y+'"'+(String(y)===state.paperYear?' selected':'')+'>'+y+'</option>';}).join('');
   var cards=arr(D.papers).map(function(p){
     return '<a class="card" data-paper-card data-dir="'+esc(p.direction)+'" data-type="'+esc(p.type)+'" data-year="'+esc(p.year)+'" data-text="'+esc((p.title||'')+' '+(p.title_zh||'')+' '+(p.authors||[]).join(' ')+' '+(p.core_idea||''))+' " href="#/papers/'+p.id+'">'+
       '<div class="card-top">'+typeChip(p.type)+chip(p.year,'amber')+'</div>'+
@@ -895,15 +926,48 @@ PAGES.papers=function(id){
       '<div class="meta"><span>'+esc(dirName(p.direction))+'</span><span>'+esc(p.venue||'')+'</span>'+
         (p.verified?'<span class="chip green">已核验</span>':'')+'</div></a>';
   }).join('');
-  return '<div class="detail-head"><h1>论文知识库</h1><div class="sub">按方向 / 年份 / 类型筛选；点开是完整的 10 节分析，不是摘要。</div></div>'+
+  return '<div class="detail-head"><h1>论文知识库</h1><div class="sub">按方向 / 年份 / 类型筛选；点开是 10 个固定栏目的摘要级结构化导读，阅读级别与核验状态逐篇标注。</div></div>'+
     '<div class="filters">'+
-      '<input id="paper-q" type="search" placeholder="搜索标题/作者/核心思想" value="'+esc(state.search)+'">'+
-      '<select id="paper-dir">'+dirOpts+'</select>'+
-      '<select id="paper-type"><option value="">全部类型</option><option value="foundational">奠基性</option><option value="classic">经典</option><option value="recent">近年</option><option value="latest">最新</option></select>'+
-      '<select id="paper-year">'+yearOpts+'</select>'+
+      '<input id="paper-q" type="search" placeholder="搜索标题/作者/核心思想" value="'+esc(state.search)+'" aria-label="搜索论文">'+
+      '<select id="paper-dir" aria-label="按方向筛选论文">'+dirOpts+'</select>'+
+      '<select id="paper-type" aria-label="按类型筛选论文"><option value="">全部类型</option><option value="foundational"'+(state.paperType==='foundational'?' selected':'')+'>奠基性</option><option value="classic"'+(state.paperType==='classic'?' selected':'')+'>经典</option><option value="recent"'+(state.paperType==='recent'?' selected':'')+'>近年</option><option value="latest"'+(state.paperType==='latest'?' selected':'')+'>最新</option></select>'+
+      '<select id="paper-year" aria-label="按年份筛选论文">'+yearOpts+'</select>'+
       '<span class="count" id="paper-count">'+arr(D.papers).length+' 篇</span>'+
     '</div>'+
-    (cards?'<div class="grid" id="paper-grid">'+cards+'</div>':emptyState());
+    (cards?'<div class="grid" id="paper-grid">'+cards+'</div>':'')+
+    '<div class="empty" id="paper-empty" hidden>没有符合条件的论文。清空搜索或放宽筛选条件再试。</div>';
+};
+
+PAGES.search=function(){
+  var q=(state.search||'').trim();
+  if(!q) return '<div class="detail-head"><h1>全站搜索</h1><div class="sub">一次搜索论文、算法、理论卡与入门故事。在上方搜索框输入关键词后回车。</div></div>'+
+    '<div class="empty">还没有输入关键词。试试「FlashAttention」「RoPE」「稀疏」「量化」。</div>';
+  var lc=q.toLowerCase();
+  function hit(s){ return String(s||'').toLowerCase().indexOf(lc)>=0; }
+  function any(o,fields){ for(var i=0;i<fields.length;i++){ if(hit(o[fields[i]])) return true; } return false; }
+  function snip(o,fields){
+    for(var i=0;i<fields.length;i++){ if(hit(o[fields[i]])) return String(o[fields[i]]||'').slice(0,170); }
+    return String(o[fields[0]]||'').slice(0,170);
+  }
+  var papers=arr(D.papers).filter(function(p){ return any(p,['title','title_zh','core_idea','summary','authors']); });
+  var algos=arr(D.algorithms).filter(function(a){ return any(a,['name','idea','problem','how','formula']); });
+  var theory=arr(D.theory).filter(function(t){ return any(t,['title','plain','definition','formula','example']); });
+  var stories=arr(D.stories).filter(function(s){ return any(s,['title','scene','plot','mapping']); });
+  var total=papers.length+algos.length+theory.length+stories.length;
+  function group(title,items,render){
+    if(!items.length) return '';
+    return '<section class="section"><h2>'+esc(title)+' <span class="count">'+items.length+'</span></h2>'+
+      '<div class="grid">'+items.map(render).join('')+'</div></section>';
+  }
+  function card(href,title,snippet,meta){
+    return '<a class="card" href="'+href+'"><h3>'+esc(title)+'</h3><p class="clamp">'+esc(snippet)+'</p><div class="meta">'+esc(meta)+'</div></a>';
+  }
+  var html=group('论文',papers,function(p){ return card('#/papers/'+p.id,p.title||p.id,snip(p,['core_idea','summary','title_zh']),dirName(p.direction)+' · '+(p.year||'')); })+
+    group('算法',algos,function(a){ return card('#/algos/'+a.id,a.name||a.id,snip(a,['idea','problem','how']),dirName(a.direction)+' · '+(a.year||'')); })+
+    group('理论卡',theory,function(t){ return card('#/theory/'+t.id,t.title||t.id,snip(t,['plain','definition','formula']),dirName(t.direction)); })+
+    group('入门故事',stories,function(s){ return card('#/story/'+s.id,s.title||s.id,snip(s,['scene','plot','mapping']),'故事'); });
+  return '<div class="detail-head"><h1>全站搜索</h1><div class="sub">关键词「'+esc(q)+'」共命中 '+total+' 条：论文 '+papers.length+'、算法 '+algos.length+'、理论卡 '+theory.length+'、故事 '+stories.length+'。</div></div>'+
+    (total?html:'<div class="empty">没有找到「'+esc(q)+'」相关的内容。换个更短的关键词，或检查是否写成了英文缩写。</div>');
 };
 
 PAGES.evolution=function(){
@@ -982,7 +1046,7 @@ PAGES.book=function(id){
   if(!secs.length) return emptyState('全书数据缺失：site/data/book.json');
   if(id){
     var s=bookById(id);
-    if(!s) return emptyState('未找到该章节：'+id);
+    if(!s) return notFound('章节',id);
     var idx=secs.indexOf(s), prev=idx>0?secs[idx-1]:null, next=idx<secs.length-1?secs[idx+1]:null;
     var nch=secs.filter(function(x){return /^ch\d+$/.test(x.id);}).length;
     return '<a class="backlink" href="#/book">← 返回全书目录</a>'+
@@ -1006,7 +1070,7 @@ PAGES.book=function(id){
 PAGES.story=function(id){
   if(id){
     var s=byId(D.stories,id);
-    if(!s) return emptyState('未找到该故事：'+id);
+    if(!s) return notFound('故事',id);
     var roles=arr(s.roles).map(function(r){return '<tr><td>'+esc(r.role)+'</td><td>'+esc(r.maps_to)+'</td><td>'+esc(r.duty||'')+'</td></tr>';}).join('');
     var plot=arr(s.plot).map(function(x,i){
       return '<div class="tl-item"><div class="tl-year">第 '+(i+1)+' 幕</div><h3>'+esc(x.act||'')+'</h3>'+prose(x.text||'')+'</div>';
@@ -1065,8 +1129,8 @@ function topoTheory(){
 PAGES.theory=function(id){
   if(id){
     var t=byId(D.theory,id);
-    if(!t) return emptyState('未找到该理论卡：'+id);
-    var vars=arr(t.variables).map(function(v){return '<li><code>'+esc(v.sym)+'</code>：'+esc(v.meaning)+'</li>';}).join('');
+    if(!t) return notFound('理论卡',id);
+    var vars=arr(t.variables).map(function(v){return '<li>'+varCell(v.sym)+'：'+esc(v.meaning)+'</li>';}).join('');
     var pre=arr(t.prereq).map(function(x){return link('#/theory/'+x,theoryTitle(x),'chip blue');}).join('');
     return '<a class="backlink" href="#/theory">← 返回理论课程</a>'+
       '<div class="detail-head"><div class="tag-row">'+chip(dirName(t.direction),'gray')+learnButton('theory',t.id)+'</div>'+
@@ -1097,7 +1161,7 @@ PAGES.theory=function(id){
 PAGES.deepdive=function(id){
   if(id){
     var p=byId(D.papers,id);
-    if(!p) return emptyState('未找到该讲：'+id);
+    if(!p) return notFound('精读',id);
     var ordered=arr(D.papers).slice().sort(function(a,b){return (a.order||999)-(b.order||999) || (a.year||0)-(b.year||0);});
     var idx=ordered.findIndex(function(x){return x.id===id;});
     var prev=idx>0?ordered[idx-1]:null, next=idx>=0&&idx<ordered.length-1?ordered[idx+1]:null;
@@ -1121,6 +1185,13 @@ PAGES.deepdive=function(id){
     (cards?'<div class="grid">'+cards+'</div>':emptyState());
 };
 
+function draftText(id){
+  try{ return localStorage.getItem('ait-draft:'+id)||''; }catch(e){ return ''; }
+}
+function masteryOf(id){
+  var p=loadProgress();
+  return p.mastery[id]||'';
+}
 PAGES.exam=function(){
   var p=loadProgress();
   var qs=arr(D.assessments);
@@ -1141,10 +1212,12 @@ PAGES.exam=function(){
     else if(q.module==='algo') refLink=link('#/algos/'+q.ref,algName(q.ref),'chip blue');
     var key=arr(q.key_points).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
     var err=arr(q.common_errors).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+    var mk=masteryOf(q.id), dt=draftText(q.id);
+    var mhint=mk==='ok'?'已标记掌握':(mk==='weak'?'已标记未掌握，计入薄弱点':'');
     return '<article class="qcard" data-qcard data-level="'+esc(q.level)+'" data-module="'+esc(q.module)+'" data-qid="'+esc(q.id)+'">'+
       '<div class="qhead">'+chip('第 '+esc(q.level)+' 层','amber')+chip(q.module,'gray')+refLink+'<span class="muted small" style="margin-left:auto">'+esc(q.id)+'</span></div>'+
       '<div class="qbody">'+esc(q.question)+'</div>'+
-      '<textarea placeholder="先在这里作答，再展开参考答案……" data-draft="'+esc(q.id)+'"></textarea>'+
+      '<textarea placeholder="先在这里作答，再展开参考答案……" aria-label="第 '+esc(q.level)+' 层第 '+esc(q.id)+' 题作答区" data-draft="'+esc(q.id)+'">'+esc(dt)+'</textarea>'+
       '<button class="btn small" data-reveal="'+esc(q.id)+'">显示参考答案与解析</button>'+
       '<div class="answer" hidden>'+
         '<h4>标准答案</h4>'+prose(q.answer)+
@@ -1154,18 +1227,22 @@ PAGES.exam=function(){
         '<h4>评分标准</h4>'+prose(q.rubric)+
         (q.long_html?'<div class="long-form">'+q.long_html+'</div>':'')+
       '</div>'+
-      '<div class="mastery"><button class="btn small ghost" data-mastery="'+esc(q.id)+':ok">已掌握</button>'+
-        '<button class="btn small ghost" data-mastery="'+esc(q.id)+':weak">未掌握</button>'+
-        '<span class="hint" data-mstate="'+esc(q.id)+'"></span></div>'+
+      '<div class="mastery"><button class="btn small '+(mk==='ok'?'':'ghost')+'" aria-pressed="'+(mk==='ok')+'" data-mastery="'+esc(q.id)+':ok">已掌握</button>'+
+        '<button class="btn small '+(mk==='weak'?'':'ghost')+'" aria-pressed="'+(mk==='weak')+'" data-mastery="'+esc(q.id)+':weak">未掌握</button>'+
+        '<span class="hint" data-mstate="'+esc(q.id)+'">'+esc(mhint)+'</span></div>'+
     '</article>';
   }).join('');
-  var levelOpts='<option value="">全部层级</option>'+[1,2,3,4,5].map(function(l){return '<option value="'+l+'">第 '+l+' 层</option>';}).join('');
-  var modOpts='<option value="">全部模块</option><option value="story">故事</option><option value="theory">理论</option><option value="paper">论文</option><option value="algo">算法</option>';
+  var levelOpts='<option value="">全部层级</option>'+[1,2,3,4,5].map(function(l){return '<option value="'+l+'"'+(String(l)===state.examLevel?' selected':'')+'>第 '+l+' 层</option>';}).join('');
+  var modOpts='<option value="">全部模块</option>'+['story','theory','paper','algo'].map(function(m){
+    var label={story:'故事',theory:'理论',paper:'论文',algo:'算法'}[m];
+    return '<option value="'+m+'"'+(m===state.examModule?' selected':'')+'>'+label+'</option>';
+  }).join('');
   return '<div class="detail-head"><h1>考试与练习</h1><div class="sub">五层题库：基础理解 → 机制理解 → 理论分析 → 论文分析 → 综合应用。先作答，再展开答案。</div></div>'+
     weakHtml+
-    '<div class="filters"><select id="exam-level">'+levelOpts+'</select><select id="exam-module">'+modOpts+'</select>'+
+    '<div class="filters"><select id="exam-level" aria-label="按层级筛选题目">'+levelOpts+'</select><select id="exam-module" aria-label="按模块筛选题目">'+modOpts+'</select>'+
       '<span class="count" id="exam-count">'+qs.length+' 题</span></div>'+
-    '<div id="exam-list">'+(cards||emptyState('尚未录入考核题'))+'</div>';
+    '<div id="exam-list">'+(cards||emptyState('尚未录入考核题'))+'</div>'+
+    '<div class="empty" id="exam-empty" hidden>没有符合当前层级与模块的题目。放宽筛选条件再试。</div>';
 };
 
 /* ---------- interactions ---------- */
@@ -1198,11 +1275,19 @@ document.addEventListener('click',function(e){
   if(m){
     var val=m.getAttribute('data-mastery').split(':');
     var pr=loadProgress();
-    pr.mastery[val[0]]=val[1];
+    if(pr.mastery[val[0]]===val[1]) delete pr.mastery[val[0]];
+    else pr.mastery[val[0]]=val[1];
     saveProgress(pr);
+    var cur=pr.mastery[val[0]]||'';
     var card2=m.closest('.qcard');
     var st=card2.querySelector('[data-mstate]');
-    if(st) st.textContent=val[1]==='ok'?'已标记掌握':'已标记未掌握，计入薄弱点';
+    if(st) st.textContent=cur==='ok'?'已标记掌握':(cur==='weak'?'已标记未掌握，计入薄弱点':'');
+    card2.querySelectorAll('[data-mastery]').forEach(function(b){
+      var on=b.getAttribute('data-mastery')===val[0]+':'+cur;
+      b.classList.toggle('ghost',!on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    refreshProgress();
     return;
   }
   var jump=t.closest && t.closest('[data-jump]');
@@ -1217,12 +1302,21 @@ document.addEventListener('click',function(e){
 
 document.addEventListener('input',function(e){
   var t=e.target;
-  if(t.id==='paper-q'||t.id==='algo-q'){ state.search=t.value; applyFilters(); }
+  if(t.id==='paper-q'||t.id==='algo-q'){ state.search=t.value; saveState(); applyFilters(); }
   if(t.id==='exam-level'||t.id==='exam-module'){ applyExamFilters(); }
   if(t.hasAttribute && t.hasAttribute('data-draft')){ try{ localStorage.setItem('ait-draft:'+t.getAttribute('data-draft'), t.value); }catch(err){} }
 });
 document.addEventListener('change',function(e){
   var t=e.target;
+  if(t.id==='paper-dir') state.paperDir=t.value;
+  if(t.id==='paper-type') state.paperType=t.value;
+  if(t.id==='paper-year') state.paperYear=t.value;
+  if(t.id==='algo-dir') state.algoDir=t.value;
+  if(t.id==='algo-tier') state.algoTier=t.value;
+  if(t.id==='algo-year') state.algoYear=t.value;
+  if(t.id==='exam-level') state.examLevel=t.value;
+  if(t.id==='exam-module') state.examModule=t.value;
+  saveState();
   if(t.id==='paper-dir'||t.id==='paper-type'||t.id==='paper-year'){ applyFilters(); }
   if(t.id==='algo-dir'||t.id==='algo-tier'||t.id==='algo-year'){ applyFilters(); }
   if(t.id==='exam-level'||t.id==='exam-module'){ applyExamFilters(); }
@@ -1243,6 +1337,7 @@ function applyFilters(){
       c.style.display=ok?'':'none'; if(ok)n++;
     });
     var cnt=document.getElementById('paper-count'); if(cnt) cnt.textContent=n+' 篇';
+    var pe=document.getElementById('paper-empty'); if(pe) pe.hidden=n>0;
   }
   var algoGrid=document.getElementById('algo-grid');
   if(algoGrid){
@@ -1258,6 +1353,7 @@ function applyFilters(){
       c.style.display=ok?'':'none'; if(ok)n2++;
     });
     var cnt2=document.getElementById('algo-count'); if(cnt2) cnt2.textContent=n2+' 个';
+    var ae=document.getElementById('algo-empty'); if(ae) ae.hidden=n2>0;
   }
 }
 function applyExamFilters(){
@@ -1269,6 +1365,7 @@ function applyExamFilters(){
     c.style.display=ok?'':'none'; if(ok)n++;
   });
   var cnt=document.getElementById('exam-count'); if(cnt) cnt.textContent=n+' 题';
+  var ee=document.getElementById('exam-empty'); if(ee) ee.hidden=n>0;
 }
 
 /* global search */
@@ -1278,8 +1375,9 @@ function applyExamFilters(){
   g.addEventListener('keydown',function(e){
     if(e.key==='Enter'){
       state.search=g.value.trim();
-      if((location.hash||'').indexOf('#/papers')===0 || (location.hash||'').indexOf('#/algos')===0){ route(); }
-      else location.hash='#/papers';
+      saveState();
+      if((location.hash||'').indexOf('#/search')===0) route();
+      else location.hash='#/search';
     }
   });
 })();
@@ -1287,9 +1385,16 @@ function applyExamFilters(){
 /* mobile menu */
 (function(){
   var btn=document.getElementById('menu-btn');
-  if(btn) btn.addEventListener('click',function(){ document.body.classList.toggle('nav-open'); });
+  function setNav(open){
+    document.body.classList.toggle('nav-open',open);
+    if(btn) btn.setAttribute('aria-expanded',open?'true':'false');
+  }
+  if(btn) btn.addEventListener('click',function(){ setNav(!document.body.classList.contains('nav-open')); });
   document.addEventListener('click',function(e){
-    if(document.body.classList.contains('nav-open') && e.target===document.body){ document.body.classList.remove('nav-open'); }
+    if(document.body.classList.contains('nav-open') && e.target===document.body){ setNav(false); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && document.body.classList.contains('nav-open')){ setNav(false); if(btn) btn.focus(); }
   });
 })();
 
