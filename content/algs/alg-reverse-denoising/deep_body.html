@@ -1,0 +1,152 @@
+<p class="lead">《反向去噪采样》是 DDPM 的推理半边：它把“从噪声恢复数据”写成一个反向马尔可夫链，并用一个噪声预测网络参数化每一步的高斯条件。这张六层卡从概率模型（L1）、前向/后验/ELBO 的严格推导（L2）、网络与采样器构造（L3）、训练目标与优化（L4）、采样复杂度（L5），走到本站 1D 双峰分布上的真实数值检查（L6）。</p>
+<aside class="note"><div class="note-title">口径与披露</div><p>本卡为 <b>L6 研究卡</b>：L1–L5 依据 Ho、Jain、Abbeel (2020, DDPM)、Sohl-Dickstein et al. (2015)、Song et al. (2021, Score SDE)、Song et al. (2021, DDIM) 的公开公式整理；L6 是本站 2026-12-07 在 Mac CPU、纯 Python 上运行的 1D 玩具实验。它不是图像生成复现，没有 U-Net、没有 CIFAR-10/MNIST、没有 FID；实验数字只说明这个 1D 模型里公式与代码是否一致。</p></aside>
+{{DDPM_FLOW}}
+
+<h3>L1 数学问题：如何定义一个“加噪→去噪”的概率过程</h3>
+<p>给定数据分布 \(q(x_0)\)，DDPM 构造一条长度为 \(T\) 的马尔可夫链，把数据逐步变成近似标准正态的噪声：</p>
+<div class="formula">\[
+q(x_{1:T}\mid x_0)=\prod_{t=1}^{T}q(x_t\mid x_{t-1}),\qquad
+q(x_t\mid x_{t-1})=\mathcal N\left(\sqrt{\alpha_t}\,x_{t-1},\ \beta_t I\right),
+\]</div>
+<p>其中 \(\alpha_t=1-\beta_t\)，\(\bar\alpha_t=\prod_{s=1}^{t}\alpha_s\)。前向过程是固定的，没有可学习参数；学习发生在反向过程：</p>
+<div class="formula">\[
+p_\theta(x_{0:T})=p(x_T)\prod_{t=1}^{T}p_\theta(x_{t-1}\mid x_t),
+\qquad p(x_T)=\mathcal N(0,I).
+\]</div>
+<p>目标是让 \(p_\theta(x_0)\) 逼近 \(q(x_0)\)。数学上这是一个潜变量模型：\(x_1,\ldots,x_T\) 是潜变量，\(x_0\) 是观测；训练最大化对数似然的变分下界（ELBO）。</p>
+<p>这里要区分三个对象：<b>前向条件</b> \(q(x_t|x_{t-1})\)（固定高斯）、<b>前向边缘</b> \(q(x_t|x_0)\)（闭式高斯）、<b>反向后验</b> \(q(x_{t-1}|x_t,x_0)\)（闭式高斯）。真正难的是 \(q(x_{t-1}|x_t)\)：它对 \(x_0\) 积分后一般不是高斯；DDPM 用高斯去近似它，这是整个方法的核心近似。</p>
+
+<h3>L2 严格推导：边缘、后验与 ELBO</h3>
+<h4>前向边缘</h4>
+<p>由高斯线性变换的封闭性，\(q(x_t|x_0)\) 仍是高斯。递推可得</p>
+<div class="formula">\[
+q(x_t\mid x_0)=\mathcal N\left(\sqrt{\bar\alpha_t}\,x_0,\ (1-\bar\alpha_t)I\right),
+\quad\text{即}\quad
+x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon,\ \epsilon\sim\mathcal N(0,I).
+\]</div>
+<p>这条公式是训练数据的来源：任意时刻 \(t\) 的 \(x_t\) 都可以从 \(x_0\) 一步采样，不需要逐步模拟。本站实验的第一项检查就是：用 5000 个样本核对 \(x_t\) 的经验均值/方差与公式，代码实现误差 \(5.6\times10^{-15}\)，蒙特卡洛偏差 0.049（采样噪声）。</p>
+<h4>后验</h4>
+<p>把 \(q(x_{t-1}|x_0)\) 与 \(q(x_t|x_{t-1})\) 相乘，配方得到</p>
+<div class="formula">\[
+q(x_{t-1}\mid x_t,x_0)=\mathcal N\left(\tilde\mu_t(x_t,x_0),\ \tilde\beta_t I\right),
+\]</div>
+<div class="formula">\[
+\tilde\mu_t=\frac{\sqrt{\bar\alpha_{t-1}}\,\beta_t}{1-\bar\alpha_t}x_0
++\frac{\sqrt{\alpha_t}\,(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}x_t,
+\qquad
+\tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t.
+\]</div>
+<p>本站实验用数值积分（在 \(x_{t-1}\) 的网格上对“先验 × 似然”积分）核对这两个公式，40 组随机 \((t,x_0,x_t)\) 的最大绝对误差 \(5.8\times10^{-15}\)。这不是论文实验，而是公式与代码的一致性测试。</p>
+<h4>ELBO</h4>
+<p>对数似然的变分下界可以写成</p>
+<div class="formula">\[
+\log p_\theta(x_0)\ge
+\mathbb E_q\left[\log p_\theta(x_T)+\sum_{t=1}^{T}\log p_\theta(x_{t-1}\mid x_t)
+-\sum_{t=1}^{T}\log q(x_t\mid x_{t-1})\right].
+\]</div>
+<p>按 \(t\) 重排后，得到三项：</p>
+<div class="formula">\[
+\mathcal L=\underbrace{D_{KL}(q(x_T|x_0)\|p(x_T))}_{L_T}
++\sum_{t=2}^{T}\underbrace{D_{KL}(q(x_{t-1}|x_t,x_0)\|p_\theta(x_{t-1}|x_t))}_{L_{t-1}}
+-\underbrace{\log p_\theta(x_0|x_1)}_{L_0}.
+\]</div>
+<p>\(L_T\) 是固定噪声与先验的 KL，不含参数；\(L_0\) 是最后一步的重建项；中间项是“用模型的高斯去匹配真实后验的高斯”。因为两者都是高斯，KL 可以写成均值与协方差的闭式，训练就是最小化这些项。</p>
+<h4>噪声预测参数化</h4>
+<p>把 \(\tilde\mu_t\) 里的 \(x_0\) 用 \(x_t\) 与 \(\epsilon\) 表示：\(x_0=(x_t-\sqrt{1-\bar\alpha_t}\epsilon)/\sqrt{\bar\alpha_t}\)。代回后</p>
+<div class="formula">\[
+\tilde\mu_t=\frac{1}{\sqrt{\alpha_t}}\left(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon\right).
+\]</div>
+<p>于是网络不需要预测均值，而是预测噪声 \(\epsilon_\theta(x_t,t)\)。Ho 等人把 KL 项化简并丢掉与 \(t\) 相关的权重，得到简化损失</p>
+<div class="formula">\[
+\mathcal L_{\text{simple}}=\mathbb E_{t,x_0,\epsilon}\left\|\epsilon-\epsilon_\theta\!\left(\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,\ t\right)\right\|^2.
+\]</div>
+<p>这不是 ELBO 的严格等价形式，而是去掉了 \(L_{t-1}\) 中与 \(t\) 有关的系数；实践上它更稳定、生成质量更好。严格 ELBO 与简化损失之间的差异，本身就是一个值得研究的问题（见研究问题库）。</p>
+
+<h3>L3 构造方法：网络、采样器与工程扩展</h3>
+<h4>网络参数化</h4>
+<p>\(\epsilon_\theta(x_t,t)\) 需要同时处理空间结构与时间步。DDPM 用 U-Net：编码器-解码器 + 跳连接，时间步通过 sinusoidal embedding 注入每个残差块；高分辨率层用 self-attention。输出与输入同形状，预测每个像素/维度的噪声。对 1D 玩具，本站用一个 4-32-1 的 MLP，输入 \([x_t,\ t/T,\ \sin(2\pi t/T),\ \cos(2\pi t/T)]\)。</p>
+<h4>反向采样</h4>
+<p>从 \(x_T\sim\mathcal N(0,I)\) 开始，对 \(t=T,\ldots,1\)：</p>
+<div class="formula">\[
+x_{t-1}=\frac{1}{\sqrt{\alpha_t}}\left(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\right)+\sigma_t z,
+\qquad z\sim\mathcal N(0,I)\ (t>1),
+\]</div>
+<p>其中 \(\sigma_t^2=\beta_t\) 或 \(\tilde\beta_t\)。最后一步 \(t=1\) 通常不加噪声。这个采样器是随机的；DDIM 把它改成确定性（\(\sigma_t=0\)）并允许跳步，用更少的网络评估得到近似样本。Score SDE 则把离散链推广到连续时间，用反向 SDE/概率流 ODE 采样。</p>
+<h4>从 DDPM 到 Stable Diffusion</h4>
+<p>Stable Diffusion 不是“更大的 DDPM”，而是在 DDPM 上叠了四个系统级变化：</p>
+<ul>
+<li><b>潜空间</b>：先用 VAE 编码器把 \(512\times512\times3\) 的图像压到 \(64\times64\times4\) 的潜变量 \(z_0\)，在潜空间做扩散，最后用 VAE 解码器恢复图像。计算量从像素空间降到潜空间。</li>
+<li><b>文本条件</b>：去噪网络变成 \(\epsilon_\theta(z_t,t,c)\)，\(c\) 是文本编码器的输出；U-Net 里插入 cross-attention，让图像特征查询文本 token。</li>
+<li><b>Classifier-Free Guidance</b>：同时算有条件与无条件噪声，\(\epsilon_{\text{cfg}}=\epsilon_{\text{uncond}}+s(\epsilon_{\text{cond}}-\epsilon_{\text{uncond}})\)，用 \(s\) 控制文本一致性。</li>
+<li><b>采样器生态</b>：DDIM、Euler、Heun、DPM-Solver、UniPC 等，把“反向链”变成“ODE 数值积分”，在步数与质量之间做权衡。</li>
+</ul>
+<p>这条链说明：DDPM 是数学骨架，Stable Diffusion 是“VAE + Diffusion + Attention + Guidance + Sampler + 工程优化”的系统。把两者混为一谈，会低估工程层，也会高估 DDPM 本身的能力边界。</p>
+
+<h3>L4 学习算法：训练目标、优化与稳定性</h3>
+<p>训练循环：</p>
+<pre>for each step:
+    x0 ~ q(x0)                      # 一个数据样本
+    t ~ Uniform({1,...,T})
+    eps ~ N(0, I)
+    xt = sqrt(alpha_bar[t]) * x0 + sqrt(1 - alpha_bar[t]) * eps
+    loss = || eps - eps_theta(xt, t) ||^2
+    backprop; Adam/AdamW update
+    EMA update of eps_theta</pre>
+<p>几个工程要点：</p>
+<ul>
+<li><b>时间步采样</b>：均匀采样 \(t\) 让模型在所有噪声尺度上都有监督；也可以按重要性采样，偏向难学的 \(t\)。</li>
+<li><b>EMA</b>：维护一份指数滑动平均的权重用于采样，通常比训练时的瞬时权重更稳定。</li>
+<li><b>损失加权</b>：简化损失去掉了 \(L_{t-1}\) 的系数；如果改用严格 ELBO，需要对不同 \(t\) 加权，容易在低噪声步不稳定。</li>
+<li><b>数值范围</b>：\(\bar\alpha_t\) 接近 1 时 \(1-\bar\alpha_t\) 很小，除法和开方会放大误差；实现里要用 float64 或对 \(t\) 做截断。</li>
+<li><b>采样稳定性</b>：反向链的误差会累积；步数越多，累积越久，但每一步的方差越小。DDIM/ODE 采样器改变的就是这个权衡。</li>
+</ul>
+<p>本站玩具实验的噪声预测 MSE 为 0.461，解析 oracle 为 0.447；两者很接近，说明在这个 1D 问题上，主要误差来自模型容量/数据，而不是优化没收敛。这是一个有用的诊断：如果模型 MSE 远高于 oracle，先查训练；如果接近 oracle 但采样分布仍偏，查采样器与分布覆盖。</p>
+
+<h3>L5 复杂度分析：训练一次，采样 T 次</h3>
+<table class="mini"><thead><tr><th>阶段</th><th>网络评估次数</th><th>主要成本</th><th>备注</th></tr></thead><tbody>
+<tr><td>训练一步</td><td>1 次前向 + 1 次反向</td><td>与 U-Net 同量级；每个样本随机一个 \(t\)</td><td>不需要展开整条链</td></tr>
+<tr><td>DDPM 采样</td><td>\(T\) 次前向</td><td>\(T\times\) 单次网络成本</td><td>\(T\) 通常 50–1000</td></tr>
+<tr><td>DDIM 采样</td><td>\(S\) 次前向（\(S<T\)）</td><td>\(S\times\) 单次网络成本</td><td>确定性、可跳步</td></tr>
+<tr><td>蒸馏/一致性</td><td>1–4 次前向</td><td>学生网络成本</td><td>用质量换速度</td></tr>
+</tbody></table>
+<p>复杂度要分三本账：<b>训练算力</b>（每步一次网络）、<b>采样延迟</b>（\(T\) 次串行前向，难以并行）、<b>显存</b>（U-Net 激活 + 注意力）。把“训练快”当成“推理快”是常见错误：DDPM 的训练每步很便宜，但采样是串行 \(T\) 步，延迟由 \(T\) 决定。Stable Diffusion 的工程优化（潜空间、注意力 kernel、量化、蒸馏）主要就是在压这本采样账。</p>
+<p>误差方面：前向离散化误差、反向高斯近似误差、网络预测误差、采样随机性都会累积。DDPM 的 \(T\) 很大时，单步方差小但步数多；DDIM/ODE 步数少但离散化误差大。没有“步数越少越好”的普遍结论，只有在具体数据/模型/指标上的权衡。</p>
+
+<h3>L6 实验验证：1D 双峰分布上的公式与采样检查</h3>
+<p>实验代码在 <code>experiments/ddpm/ddpm_toy.py</code>，结果在 <code>experiments/ddpm/ddpm_results.json</code>。数据是 \(0.5\mathcal N(-1.2,0.35^2)+0.5\mathcal N(1.2,0.35^2)\)；\(T=40\)，\(\beta\) 从 0.005 线性到 0.12，\(\bar\alpha_T\approx0.08\)；模型 MLP 4-32-1 tanh；训练 1500 步、批 64、Adam lr=0.01。</p>
+{{DDPM_META}}
+<h4>公式一致性检查</h4>
+{{DDPM_CHECK_TABLE}}
+<p>前向边缘的“代码实现误差”是 \(5.6\times10^{-15}\)：用实际采样的 \(\epsilon\) 的均值/方差/协方差去核对 \(x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon\)，说明实现没有写错。它与总体公式的蒙特卡洛偏差是 0.049，这是 5000 个样本的采样噪声，不是公式误差。后验闭式与数值积分的误差 \(5.8\times10^{-15}\)，说明后验均值/方差公式写对了。</p>
+<h4>采样分布对比</h4>
+{{DDPM_STAT_TABLE}}
+{{DDPM_HIST_CHART}}
+<p>训练 MLP 的采样均值 -0.061、标准差 1.197；真实数据 -0.037、1.256；解析 oracle -0.022、1.234。1D Wasserstein-1：训练 MLP 0.084，oracle 0.034。模型略微低估方差，但双峰结构被恢复；oracle 更接近真实分布，说明采样器本身没有系统性偏差，剩余误差主要来自噪声预测网络。</p>
+<h4>噪声预测误差随 t 的变化</h4>
+{{DDPM_NOISE_CHART}}
+<p>噪声 MSE 在不同 \(t\) 上并不均匀：低噪声步（\(t\) 小）的预测更容易，高噪声步（\(t\) 大）的 \(x_t\) 接近纯噪声，条件信息更少。这个曲线可以用来诊断“模型在哪个噪声尺度上学得不好”，比只看一个平均 MSE 更有信息量。</p>
+<div class="callout warn"><b>这个实验没有证明什么。</b>它没有图像生成、没有 U-Net、没有 CIFAR-10/MNIST、没有 FID/IS；没有验证高维数据上的 ELBO；没有比较 DDPM/DDIM/ODE 采样器的质量-步数曲线；也没有做多个随机种子的显著性检验。它的价值是把 DDPM 的三条核心公式变成可执行的单元测试，并给出一个可复现的 1D 采样基线。</div>
+<h4>失败分析</h4>
+<ul>
+<li><b>方差偏低</b>：小 MLP + 1500 步 + 单一种子，模型可能把双峰之间的低密度区域“抹平”，导致采样方差略小。可增大网络、增加训练、用多个种子。</li>
+<li><b>高噪声步误差大</b>：\(t\) 接近 \(T\) 时 \(x_t\) 几乎不含 \(x_0\) 信息，噪声预测接近“猜”；这是 DDPM 的固有难度，不是实现错误。</li>
+<li><b>没有温度/guidance</b>：本实验是无条件采样；Stable Diffusion 的 CFG、负提示、采样器调度都没有涉及。</li>
+</ul>
+
+<h3>研究问题：这张卡之后该做什么</h3>
+<ol>
+<li><b>少步采样误差</b>：在固定算力下，DDIM/ODE/蒸馏三种路线的质量-步数曲线如何？需要统一的 1D/2D 玩具基准与真实图像基准。</li>
+<li><b>低密度区域</b>：score/noise 估计在数据低密度区域误差最大；能否用重加权/重要性采样改善？</li>
+<li><b>ELBO 与简化损失</b>：严格 ELBO 的 \(t\) 加权与简化损失的最优权重之间差多少？在什么数据上简化损失更差？</li>
+<li><b>潜空间压缩</b>：VAE 压缩率如何影响扩散的可学性与生成质量？这是 Stable Diffusion 的核心工程问题。</li>
+</ol>
+<p>这些问题已录入「研究问题库」，编号 <code>rq-ddpm-*</code>。</p>
+
+<h3>复现清单</h3>
+<ul>
+<li>代码：<code>experiments/ddpm/ddpm_toy.py</code>（纯 Python，无第三方依赖）。</li>
+<li>运行：<code>python3 experiments/ddpm/ddpm_toy.py</code>；快速烟雾测试加 <code>--quick</code>。</li>
+<li>结果：<code>experiments/ddpm/ddpm_results.json</code>，包含前向/后验检查、噪声 MSE、采样统计、直方图与曲线。</li>
+<li>测试：<code>python3 -m unittest discover -s experiments/tests -v</code>。</li>
+<li>环境：Mac mini M6 CPU，Python 3.9.6，无 numpy/torch。</li>
+</ul>

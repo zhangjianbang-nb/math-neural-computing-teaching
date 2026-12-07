@@ -1,0 +1,151 @@
+<p class="lead">算法实验不是「写代码、跑数据集、看指标」。它是一条证据链：数学假设 → 算法设计 → 代码实现 → 实验验证 → 消融分析 → 理论解释 → 结论。链上任何一环缺失，指标提升都不能算作算法创新。</p>
+
+<h3>一、六步流程与每步的交付物</h3>
+<table class="mini"><thead><tr><th>步骤</th><th>要回答的问题</th><th>交付物</th><th>失败信号</th></tr></thead><tbody>
+<tr><td>1 提出研究问题</td><td>现有算法在哪个数学或计算环节存在可验证的缺陷？</td><td>问题定义、证据、相关工作</td><td>「我想试试一个新 Loss」——没有缺陷证据</td></tr>
+<tr><td>2 数学建模</td><td>变量、假设、目标函数、约束、理论性质是什么？</td><td>推导、命题、反例、可检验预测</td><td>公式写不出假设；预测无法被实验否定</td></tr>
+<tr><td>3 算法设计</td><td>数学目标如何变成可执行步骤？复杂度多少？</td><td>伪代码、数据流、复杂度</td><td>伪代码与公式对不上；维度写不清</td></tr>
+<tr><td>4 工程实现</td><td>最小实现是否正确？基线是否公平？</td><td>代码、单元测试、基线</td><td>只测 shape；基线预算不同</td></tr>
+<tr><td>5 实验验证</td><td>对照、消融、参数、泛化、鲁棒、效率是否都做了？</td><td>实验数据、图表、统计</td><td>只报最好一次；没有多种子</td></tr>
+<tr><td>6 结果解释</td><td>假设成立吗？失败原因是什么？创新是否成立？</td><td>失败分析、结论、下一轮问题</td><td>把实现 bug 当算法无效；把指标提升当创新</td></tr>
+</tbody></table>
+
+<h3>二、先明确：实验到底验证哪五类假设</h3>
+<table class="mini"><thead><tr><th>假设类型</th><th>要验证的问题</th><th>实验方法</th><th>常见错误</th></tr></thead><tbody>
+<tr><td>正确性</td><td>算法是否实现了数学定义？</td><td>单元测试、数值对照、梯度检查</td><td>只跑通不核对公式</td></tr>
+<tr><td>有效性</td><td>是否比已有算法更好？</td><td>Baseline 对比（同数据/预算/指标）</td><td>换指标、换数据划分赢</td></tr>
+<tr><td>机制性</td><td>改进究竟来自哪个模块？</td><td>Ablation，一次只动一个模块</td><td>把超参搜索当消融</td></tr>
+<tr><td>鲁棒性</td><td>不同数据、种子、扰动下是否稳定？</td><td>多种子、分布迁移、噪声/缺失</td><td>单次最好结果</td></tr>
+<tr><td>效率性</td><td>是否降低真实计算成本？</td><td>延迟、显存、FLOPs、吞吐、能耗</td><td>只报 FLOPs，不测延迟</td></tr>
+</tbody></table>
+<p>以 Residual Looped Transformer 为例，不能只验证 loss 是否下降，而要分别验证：残差是否改善训练稳定性；参数共享是否降低参数量；循环次数增加是否提高表达能力；步长 \(\lambda\) 是否影响稳定性；是否真正降低推理成本；同计算预算下是否超过普通 Transformer。这六个问题对应六类不同的实验，不是一个「准确率」能回答的。</p>
+
+<h3>三、七类核心实验</h3>
+<h4>1. Baseline：最重要的对照组</h4>
+<table class="mini"><thead><tr><th>组</th><th>算法</th><th>目的</th></tr></thead><tbody>
+<tr><td>A</td><td>原始方法</td><td>建立基准</td></tr>
+<tr><td>B</td><td>现有改进方法</td><td>对比已有技术</td></tr>
+<tr><td>C</td><td>你的方法</td><td>验证创新效果</td></tr>
+</tbody></table>
+<p>要求：相同数据集、相同划分、相同训练预算、相同评价指标，尽量控制参数量与计算量。特别注意：参数量相同不代表计算量相同；FLOPs 相同也不代表实际延迟相同。公平比较要同时报告参数量、FLOPs、延迟与显存。</p>
+<h4>2. Ablation：验证每个模块</h4>
+<p>把 \(h_{k+1}=h_k+\lambda F_\theta(h_k)\) 拆成残差、参数共享、可学习步长三个因素：</p>
+<table class="mini"><thead><tr><th>版本</th><th>残差</th><th>参数共享</th><th>可学习步长</th></tr></thead><tbody>
+<tr><td>A</td><td>否</td><td>否</td><td>否</td></tr>
+<tr><td>B</td><td>是</td><td>否</td><td>否</td></tr>
+<tr><td>C</td><td>否</td><td>是</td><td>否</td></tr>
+<tr><td>D</td><td>是</td><td>是</td><td>否</td></tr>
+<tr><td>E</td><td>是</td><td>是</td><td>是</td></tr>
+</tbody></table>
+<p>目的不是「E 最好」，而是搞清楚每个设计到底有没有独立贡献。如果 D 与 E 差异在种子方差内，就不能宣称「可学习步长有效」。</p>
+<h4>3. Hyperparameter：参数敏感性</h4>
+<p>学习率、批大小、隐藏维度、层数、迭代步数、温度、噪声尺度、正则系数。不要只挑表现最好的参数报告，要给出性能随参数变化的趋势与稳定区间。</p>
+<h4>4. Scaling：规模扩展</h4>
+<p>小/中/大三档（例如隐藏维度 128/256/512），观察性能是否随规模改善、收益是否饱和。Scaling 实验要固定其他变量，否则无法判断是规模还是超参在起作用。</p>
+<h4>5. Generalization：泛化</h4>
+<p>训练与测试分布不同、不同数据集、不同分辨率、不同序列长度、不同噪声水平、不同任务。对神经算子尤其重要：在一个网格分辨率训练，能否迁移到另一个分辨率？这直接检验算子近似是否真的学到了映射，而不是记住网格。</p>
+<h4>6. Robustness：鲁棒性</h4>
+<p>3–10 个随机种子、不同噪声强度、不同初始化、数据缺失、输入扰动、极端参数。报告均值与标准差：</p>
+<div class="formula">\[
+\bar x=\frac{1}{N}\sum_{i=1}^{N}x_i,\qquad
+s=\sqrt{\frac{1}{N-1}\sum_{i=1}^{N}(x_i-\bar x)^2}.
+\]</div>
+<p>不要只报告一次实验的最好结果。如果方法只在某个种子下有效，它不是一个稳定的方法。</p>
+<h4>7. Efficiency：真实计算效率</h4>
+<table class="mini"><thead><tr><th>指标</th><th>含义</th><th>怎么测</th></tr></thead><tbody>
+<tr><td>Parameters</td><td>参数量</td><td>模型结构统计</td></tr>
+<tr><td>FLOPs</td><td>理论计算量</td><td>解析计数或 profiler</td></tr>
+<tr><td>Latency</td><td>单次推理延迟</td><td>目标硬件、固定 batch、warmup 后取中位数</td></tr>
+<tr><td>Throughput</td><td>单位时间处理量</td><td>并发/批处理下测 tokens/s 或 samples/s</td></tr>
+<tr><td>Peak Memory</td><td>峰值显存</td><td>训练与推理分开测</td></tr>
+<tr><td>Training Time</td><td>训练时间</td><td>固定步数或固定 epoch</td></tr>
+<tr><td>Energy</td><td>能耗</td><td>功率计或 GPU 功耗积分</td></tr>
+</tbody></table>
+<p>算法与硬件协同优化时，必须同时考虑算法复杂度与真实执行效率。本站 FlashAttention 卡就是一个例子：FLOPs 不变，但 HBM 中间矩阵从 \(O(N^2)\) 降到 0；真实收益要看 SRAM 约束、bank conflict、occupancy，不能只看 FLOPs。</p>
+
+<h3>四、数学如何进入实验：每个性质对应一个测量</h3>
+<p>不要把数学推导和实验分开。以 Flow Matching 为例，定义线性概率路径：</p>
+<div class="formula">\[
+X_t=(1-t)X_0+tX_1,\qquad \frac{dX_t}{dt}=X_1-X_0,\qquad u_t(X_t\mid X_0,X_1)=X_1-X_0.
+\]</div>
+<p>网络学习 \(v_\theta(X_t,t)\)，目标是最小化</p>
+<div class="formula">\[
+\mathcal L(\theta)=\mathbb E\left[\|v_\theta(X_t,t)-(X_1-X_0)\|^2\right].
+\]</div>
+<table class="mini"><thead><tr><th>数学性质</th><th>对应实验</th><th>指标</th></tr></thead><tbody>
+<tr><td>速度场拟合</td><td>比较预测速度与条件速度</td><td>MSE</td></tr>
+<tr><td>学习概率路径</td><td>可视化不同 \(t\) 的样本</td><td>路径可视化、分布重叠</td></tr>
+<tr><td>生成分布</td><td>比较生成分布与数据分布</td><td>MMD、Wasserstein Distance</td></tr>
+<tr><td>数值积分误差</td><td>比较不同采样步数</td><td>步数-误差曲线</td></tr>
+<tr><td>动力系统稳定性</td><td>轨迹、速度场、数值误差</td><td>轨迹偏差、发散率</td></tr>
+<tr><td>生成质量</td><td>图像/样本质量评估</td><td>FID、Precision、Recall</td></tr>
+</tbody></table>
+<p>这张表的用法是反向的：先写下你要验证的数学性质，再问「哪个可测量量会随它变化」。如果找不到这样的量，说明假设还不可检验。</p>
+
+<h3>五、代码工程：算法与实验配置分离</h3>
+<pre>research_project/
+├── docs/
+│   ├── research_question.md
+│   ├── mathematical_derivation.md
+│   ├── algorithm_design.md
+│   └── experiment_plan.md
+├── configs/
+│   ├── baseline.yaml
+│   ├── proposed.yaml
+│   └── ablation.yaml
+├── src/
+│   ├── models/
+│   ├── algorithms/
+│   ├── losses/
+│   └── solvers/
+├── experiments/
+│   ├── baseline/
+│   ├── ablation/
+│   ├── scaling/
+│   └── robustness/
+├── tests/
+│   ├── test_math.py
+│   ├── test_algorithm.py
+│   └── test_numerical.py
+├── results/
+│   ├── metrics/
+│   ├── checkpoints/
+│   └── figures/
+└── README.md</pre>
+<p>关键原则：算法代码与实验配置分离；每次实验保存 Git commit、配置、随机种子；保存原始指标而不是只保存汇总；结果必须能重跑；数学公式必须有对应数值测试。</p>
+
+<h3>六、最小实验平台：数值积分对动力系统的影响</h3>
+<p>第一个平台不需要大模型。定义</p>
+<div class="formula">\[
+\frac{dh}{dt}=F_\theta(h,t),
+\]</div>
+<p>比较 Euler、Midpoint、RK4、自适应 ODE Solver；变量包括时间步数 4/8/16/32/64、不同步长、不同网络规模、不同初始状态；评价数值误差、轨迹误差、推理时间、函数调用次数、显存。这个平台把数值分析、微分方程、神经网络与计算效率放在同一个实验里，是很好的第一套「数学-实验」闭环。</p>
+
+<h3>七、工具链（按用途，不按流行度）</h3>
+<table class="mini"><thead><tr><th>工具</th><th>用途</th><th>本站现状</th></tr></thead><tbody>
+<tr><td>PyTorch</td><td>神经网络实现、自动微分</td><td>本机未安装；实验用纯 Python 手写</td></tr>
+<tr><td>NumPy / SciPy</td><td>数值计算、积分、线代</td><td>本机未安装；用 math 模块与手写循环替代</td></tr>
+<tr><td>JAX</td><td>自动微分、数值实验、vmap</td><td>未使用</td></tr>
+<tr><td>Hydra</td><td>实验配置管理</td><td>未使用；本站用 JSON 结果文件</td></tr>
+<tr><td>MLflow / W&B</td><td>实验记录、对比</td><td>未使用</td></tr>
+<tr><td>pytest / unittest</td><td>数学与代码正确性测试</td><td>已用 unittest，8 项测试</td></tr>
+<tr><td>TensorBoard</td><td>训练过程可视化</td><td>未使用</td></tr>
+<tr><td>Matplotlib</td><td>结果分析</td><td>未安装；用自写 SVG</td></tr>
+<tr><td>Git</td><td>版本管理</td><td>已使用</td></tr>
+</tbody></table>
+<p>工具不是门槛。没有 PyTorch 时，手写前向/反向、有限差分梯度检查、解析 oracle 反而更能暴露「公式与代码不一致」的问题；但有 GPU 任务时，最终仍要在真实框架与硬件上验证。</p>
+
+<h3>八、算法实验十问检查清单</h3>
+<ol>
+<li>研究问题是否明确？现有方法的缺陷有证据吗？</li>
+<li>数学假设是否成立？每条假设去掉后哪里会坏？</li>
+<li>算法推导是否完整？伪代码每个符号对应哪个数学对象？</li>
+<li>是否有可运行的最小实现？</li>
+<li>是否通过数值正确性测试（公式、梯度、边界）？</li>
+<li>是否有公平的 Baseline（同数据/预算/指标）？</li>
+<li>是否做了消融实验（一次只动一个模块）？</li>
+<li>是否验证了泛化与鲁棒性（多种子、分布迁移）？</li>
+<li>是否测量了真实计算效率（延迟/显存/吞吐）？</li>
+<li>实验是否可复现（代码、配置、种子、原始指标）？</li>
+</ol>
+<div class="callout warn"><b>算法失败 ≠ 代码错误 ≠ 工程故障。</b>失败必须分类：数学（公式错）、实现（代码与公式不一致）、数值（NaN/梯度爆炸）、优化（不收敛）、数据（处理错）、基础设施（OOM/驱动）、评测（指标实现错）、科学（假设不成立）。把 OOM 当成「算法无效」，或把实现 bug 当成「方法不行」，都会让研究结论失真。</div>

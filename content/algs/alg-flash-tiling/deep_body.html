@@ -1,0 +1,110 @@
+<p class="lead">《FlashAttention 分块在线 softmax》不是“近似注意力”，而是“用更少的 HBM 读写算出完全相同的注意力”。这张六层卡从 IO 瓶颈（L1）、在线 softmax 的精确递推与归纳证明（L2）、分块 kernel 的构造（L3）、训练反向的重计算（L4）、HBM/SRAM 复杂度（L5），走到本站 CPU 上的精确性与 IO 计数模拟（L6）。</p>
+<aside class="note"><div class="note-title">口径与披露</div><p>本卡为 <b>L6 研究卡</b>：L1–L5 依据 Dao et al. (2022, FlashAttention)、Dao (2023, FlashAttention-2) 的公开算法与 IO 分析整理；L6 是本站 2026-12-07 在 Mac CPU、纯 Python 上运行的模拟实验。它不是 GPU 基准：没有测 HBM 带宽、Tensor Core 利用率、bank conflict、occupancy，也没有实现反向 kernel。实验数字只验证“分块在线 softmax 与物化 softmax 数值一致”和“按简化 IO 模型计数，中间矩阵的 HBM 流量下降”。</p></aside>
+{{FLASH_FLOW}}
+
+<h3>L1 数学问题：注意力的瓶颈不在 FLOPs，而在 N×N 中间矩阵的搬运</h3>
+<p>标准注意力对序列长度 \(N\)、头维度 \(d\) 计算</p>
+<div class="formula">\[
+S=\frac{QK^\top}{\sqrt d}\in\mathbb R^{N\times N},\qquad
+P=\operatorname{softmax}_{\text{row}}(S),\qquad
+O=PV\in\mathbb R^{N\times d}.
+\]</div>
+<p>FLOPs 是 \(O(N^2d)\)：两次矩阵乘。但工程瓶颈经常不是算力，而是显存带宽：\(S\) 和 \(P\) 都是 \(N\times N\)，当 \(N=4096\) 时单个矩阵就有 1600 万个元素；写入、读出、再写入、再读出，HBM 流量是 \(O(N^2)\) 级别。GPU 的 SRAM（共享内存/寄存器）只有几十到几百 KB，放不下完整的 \(S\)。于是 kernel 被迫把 \(S\) 物化到 HBM，再分块读回来做 softmax，带宽成为主瓶颈。</p>
+<p>FlashAttention 的问题是：<b>能不能不物化 \(S\) 和 \(P\)，仍然算出精确的 \(\operatorname{softmax}(S)V\)？</b> 答案是可以，靠“在线 softmax”的分块递推。它不是近似：输出与标准注意力在浮点误差内完全一致。</p>
+
+<h3>L2 数学核心：在线 softmax 的精确递推</h3>
+<p>对每一行 \(i\)，标准 softmax 是</p>
+<div class="formula">\[
+o_i=\frac{\sum_{j=1}^{N}e^{s_{ij}-m_i}\,v_j}{\sum_{j=1}^{N}e^{s_{ij}-m_i}},
+\qquad m_i=\max_j s_{ij}.
+\]</div>
+<p>减去行最大值 \(m_i\) 是为了数值稳定，不改变结果。现在把 \(j\) 分成块 \(B_1,B_2,\ldots\)。处理完前 \(b\) 个块后，维护三元组 \((m_i^{(b)},\ell_i^{(b)},O_i^{(b)})\)：</p>
+<div class="formula">\[
+m_i^{(b)}=\max_{j\in B_1\cup\cdots\cup B_b}s_{ij},\quad
+\ell_i^{(b)}=\sum_{j\in B_1\cup\cdots\cup B_b}e^{s_{ij}-m_i^{(b)}},\quad
+O_i^{(b)}=\sum_{j\in B_1\cup\cdots\cup B_b}e^{s_{ij}-m_i^{(b)}}v_j.
+\]</div>
+<p>加入下一个块 \(B_{b+1}\) 时，先算新最大值 \(m'=\max(m_i^{(b)},\max_{j\in B_{b+1}}s_{ij})\)，然后</p>
+<div class="formula">\[
+\ell_i'=e^{m_i^{(b)}-m'}\ell_i^{(b)}+\sum_{j\in B_{b+1}}e^{s_{ij}-m'},
+\qquad
+O_i'=e^{m_i^{(b)}-m'}O_i^{(b)}+\sum_{j\in B_{b+1}}e^{s_{ij}-m'}v_j.
+\]</div>
+<p>最后 \(o_i=O_i^{(B)}/\ell_i^{(B)}\)。</p>
+<p><b>为什么这是精确的？</b> 用归纳法。假设 \((m,\ell,O)\) 表示前 \(b\) 个块的未归一化 softmax。加入新块时，旧项的指数都减去了新的全局最大值 \(m'\)，所以整体乘上 \(e^{m-m'}\)；新项的指数也减去 \(m'\)。分子和分母乘的是同一个因子，比值不变。归纳到最后一个块，得到的就是完整 softmax 的分子/分母。整个过程没有近似，只有浮点舍入。</p>
+<p>本站模拟实验对 \(N=32,64,128,256\)、\(d=16\)、多种块大小比较了物化实现与分块实现，最大绝对误差 \(6.7\times10^{-16}\)（双精度）。这验证了递推的精确性。</p>
+
+<h3>L3 构造方法：分块、重计算与 kernel 融合</h3>
+<p>把上面的递推写成 kernel：</p>
+<ol>
+<li>把 \(Q,K,V\) 切成块，块大小要能放进 SRAM（例如 \(B_q\times d\)、\(B_k\times d\)）。</li>
+<li>外层循环 \(Q\) 块；对每个 \(Q\) 块，初始化 \(m=-\infty,\ell=0,O=0\)。</li>
+<li>内层循环 \(K/V\) 块：加载 \(K_j,V_j\) 到 SRAM，算 \(S_{ij}=Q_iK_j^\top/\sqrt d\)，用在线 softmax 更新 \((m,\ell,O)\)。</li>
+<li>循环结束后 \(O_i=O_i/\ell_i\)，写回 HBM。</li>
+</ol>
+<p>这样 \(S\) 和 \(P\) 从未完整落在 HBM：它们只在 SRAM 里以块的形式存在。代价是 \(K/V\) 会被每个 \(Q\) 块重复读取，所以 HBM 流量变成 \(O(N^2d/B_q)\)，而不是 \(O(N^2)\)。当 \(B_q\) 越大，重复读取越少，但 SRAM 占用越高；这是一个可调的权衡。</p>
+<p>工程上还有几个关键点：</p>
+<ul>
+<li><b>因果掩码</b>：自回归注意力只算下三角，块级跳过完全被掩码的块，能再省一半左右的计算/IO。</li>
+<li><b>反向重计算</b>：前向不保存 \(S/P\)，反向用 \(Q,K,V,O\) 和输出梯度重新算 \(S/P\)，用更多 FLOPs 换更少显存。</li>
+<li><b>kernel 融合</b>：softmax、掩码、dropout、矩阵乘在一个 kernel 里完成，减少启动与中间写回。</li>
+<li><b>Tensor Core</b>：块矩阵乘要映射到 MMA 指令；块大小、布局、swizzle 会影响利用率。</li>
+</ul>
+<p>FlashAttention-2 进一步调整了工作划分（把 \(Q\) 块分给不同 warp/线程块）、减少了非矩阵乘 FLOPs、改善了 occupancy；这些是工程优化，不改变 L2 的数学。</p>
+
+<h3>L4 学习算法：它不改变训练目标，只改变计算的 IO</h3>
+<p>FlashAttention 不是一个新的学习算法，也不是近似。它计算的是与标准注意力相同的函数，因此：</p>
+<ul>
+<li>前向输出完全一致（浮点误差内）。</li>
+<li>反向梯度也一致：标准注意力对 \(Q,K,V\) 的梯度公式不变，只是用重计算得到 \(S/P\)，再用原子加/归约累加 \(dQ\)。</li>
+<li>训练目标、损失、优化器都不变；它只改变“同样的数学”在 GPU 上的执行方式。</li>
+</ul>
+<p>这也是为什么它能把“精确注意力”做得更快：它不是用近似换速度，而是用更好的 IO 调度换速度。对比之下，稀疏注意力、低秩注意力、线性注意力是改变数学（近似或改变假设），需要单独评估质量-效率权衡。</p>
+
+<h3>L5 复杂度分析：FLOPs 不变，HBM 流量下降，SRAM 是约束</h3>
+<table class="mini"><thead><tr><th>指标</th><th>物化注意力</th><th>分块在线注意力</th><th>说明</th></tr></thead><tbody>
+<tr><td>FLOPs</td><td>\(O(N^2d)\)</td><td>\(O(N^2d)\)</td><td>数学相同，FLOPs 不降</td></tr>
+<tr><td>HBM 中间矩阵</td><td>\(O(N^2)\)（S/P 写读多次）</td><td>0（不物化）</td><td>核心收益</td></tr>
+<tr><td>HBM 总流量（简化模型）</td><td>\(4N^2+4Nd\) 元素</td><td>\(2Nd+2\lceil N/B_q\rceil Nd\) 元素</td><td>本站计数模型</td></tr>
+<tr><td>SRAM</td><td>放不下 \(N^2\)，只能分块读</td><td>\(O(B_qB_k+B_qd)\)</td><td>块大小是硬约束</td></tr>
+<tr><td>并行度</td><td>受 HBM 带宽限制</td><td>受 SRAM/occupancy 限制</td><td>真实 GPU 需实测</td></tr>
+</tbody></table>
+<p>本站的简化计数显示：\(N=256,d=16,B_q=B_k=16\) 时，物化实现 278,528 个元素，分块实现 139,264 个元素，比值 2.0；\(B_q=32\) 时比值 3.78。更重要的是 SRAM：物化需要 65,536 个元素的 \(S/P\) 缓冲，分块只需要 256 个元素的块缓冲，差 256 倍。这就是“为什么分块能跑更大序列”的直观解释。</p>
+<p>但要注意：HBM 流量下降不等于延迟下降。真实 GPU 上，分块 kernel 可能受 SRAM bank conflict、寄存器压力、occupancy、块大小选择的影响；FLOPs 相同，算力利用率可能下降。FlashAttention 论文的报告是在特定 GPU/形状/精度下测的，不能直接搬到别的硬件。</p>
+
+<h3>L6 实验验证：CPU 模拟的精确性与 IO 计数</h3>
+<p>实验代码在 <code>experiments/flash/flash_sim.py</code>，结果在 <code>experiments/flash/flash_results.json</code>。实现两个版本：物化 \(S/P\) 的标准注意力和分块在线 softmax；对 \(N=32,64,128,256\)、\(d=16\)、块大小 \((16,16)\) 与 \((32,16)\) 比较输出，并按简化模型统计 HBM 元素数与 SRAM 占用。</p>
+{{FLASH_META}}
+{{FLASH_TABLE}}
+{{FLASH_IO_CHART}}
+<p>结果有三点：</p>
+<ol>
+<li><b>精确性</b>：所有配置的最大绝对误差 \(6.7\times10^{-16}\)，说明在线 softmax 递推与标准 softmax 在双精度下一致。</li>
+<li><b>HBM 流量</b>：按本站计数模型，分块实现把 \(N^2\) 中间矩阵的写读去掉，比值随 \(B_q\) 增大而增大（\(B_q=16\) 时约 2 倍，\(B_q=32\) 时约 3.8 倍）。这个比值依赖 \(d\) 与块大小，不是固定的“几倍加速”。</li>
+<li><b>SRAM</b>：\(N=256\) 时物化需要 65,536 个元素的缓冲，分块只需要 256 个元素；这是分块能处理更长序列的根本原因。</li>
+</ol>
+<div class="callout warn"><b>这个实验没有证明什么。</b>它没有 GPU、没有 HBM 带宽、没有 Tensor Core、没有反向 kernel、没有因果掩码、没有 dropout；它也没有测端到端训练/推理延迟。它只验证了数学递推的精确性，并给出一个透明的 IO 计数模型。真实性能必须以目标硬件上的 kernel 实测为准。</div>
+<h4>失败分析</h4>
+<ul>
+<li><b>比值不随 N 增长</b>：在 \(B_q=d\) 时，物化 \(4N^2\) 与分块 \(2N^2d/B_q=2N^2\) 的比值趋近 2，所以曲线平行；要看到更大收益，需要更大的 \(B_q\) 或更小的 \(d\)。</li>
+<li><b>没算 dtype</b>：元素计数不含 2/4 字节，也不含 K/V 的重复读取在缓存中的命中；真实 HBM 字节数会不同。</li>
+<li><b>没算 FLOPs 的重计算</b>：反向重计算会增加 FLOPs，本站只统计前向 IO；训练端到端要单独算。</li>
+</ul>
+
+<h3>研究问题：这张卡之后该做什么</h3>
+<ol>
+<li><b>IO-最优块大小</b>：在给定 SRAM 大小、d、精度下，\(B_q,B_k\) 的最优选择是什么？是否存在解析下界？</li>
+<li><b>精度</b>：fp16/bf16/fp8 下，在线 softmax 的舍入误差如何累积？与物化实现的误差差距多大？</li>
+<li><b>反向</b>：重计算 vs 保存 \(S/P\) 的显存-算力权衡；原子加 \(dQ\) 的确定性/性能。</li>
+<li><b>长序列</b>：当 \(N\) 远大于 SRAM 容量时，分块数与 K/V 重复读取的渐近行为；与稀疏/线性注意力的公平比较。</li>
+</ol>
+<p>这些问题已录入「研究问题库」，编号 <code>rq-flash-*</code>。</p>
+
+<h3>复现清单</h3>
+<ul>
+<li>代码：<code>experiments/flash/flash_sim.py</code>（纯 Python，无第三方依赖）。</li>
+<li>运行：<code>python3 experiments/flash/flash_sim.py</code>；快速烟雾测试加 <code>--quick</code>。</li>
+<li>结果：<code>experiments/flash/flash_results.json</code>，包含每个配置的最大误差、HBM 元素数、SRAM 元素数与 SVG 图。</li>
+<li>测试：<code>python3 -m unittest discover -s experiments/tests -v</code>。</li>
+<li>环境：Mac mini M6 CPU，Python 3.9.6，无 numpy/torch。</li>
+</ul>

@@ -1,0 +1,205 @@
+<p class="lead">ARB（Algorithm Research Benchmark）要回答的核心问题不是「这篇论文复现了吗」，而是：给定一篇论文、一个数学问题或一个算法创新，研究者能否从数学原理出发，独立完成算法设计、正确实现、严格实验、结果分析，并形成可信的研究结论？</p>
+
+<h3>一、八个评测模块</h3>
+<p>ARB 以 Paper Bench 的六个模块为基础，向前增加数学验证，向后增加实验审计、经验积累与跨论文迁移。M1–M8 是评测工作流，不要求八个独立大模型；可以由一个主 Agent 调度多个角色，也可以由不同模型互相审查。</p>
+<table class="mini"><thead><tr><th>模块</th><th>目标</th><th>关键产物</th><th>不能做什么</th></tr></thead><tbody>
+<tr><td>M1 Paper Understanding</td><td>判断是否真正理解论文，而不是总结摘要</td><td>paper_spec.md、claim_registry.json、evidence_registry.json、ambiguity_ledger.md</td><td>把作者陈述当已验证事实</td></tr>
+<tr><td>M2 Mathematical Verification</td><td>公式推导、假设、边界条件、数值验证</td><td>formula_registry.json、推导文档、数值测试</td><td>把数值测试通过当理论证明</td></tr>
+<tr><td>M3 Algorithm Design</td><td>把公式变成可执行算法</td><td>伪代码、流程图、输入输出、张量维度、复杂度、数学-代码映射表</td><td>伪代码与公式脱节</td></tr>
+<tr><td>M4 Implementation Audit</td><td>代码与数学一致性、工程审计</td><td>五级正确性报告、梯度检查、数值等价测试</td><td>「代码能跑」当实现正确</td></tr>
+<tr><td>M5 Experiment Design</td><td>基线、消融、泛化、效率实验</td><td>Experiment Registry、配置文件</td><td>实验靠口头描述参数</td></tr>
+<tr><td>M6 Experiment Execution</td><td>自动运行、记录、异常诊断</td><td>config/git/environment/manifest/seed/log/metrics/checkpoint/figures/report</td><td>只保存汇总结果</td></tr>
+<tr><td>M7 Result Evaluation</td><td>指标对齐、统计检验、结论审查</td><td>100 分评分 + 四个独立指标</td><td>单次最好结果当优势</td></tr>
+<tr><td>M8 Independent Review</td><td>独立复核、创新性、论文级评价</td><td>independent_review.md</td><td>继承实现者结论；两个 Agent 同源互证</td></tr>
+</tbody></table>
+
+<h3>二、M1：论文理解</h3>
+<p>六项工作：问题识别、方法识别、创新识别、贡献提取、局限分析、相关工作。核心产物是 Claim Registry：每条主张拆成独立可验证项。</p>
+<pre>{
+  "claim_id": "C001",
+  "claim": "新算法提高了生成质量",
+  "claim_type": "performance",
+  "evidence": ["Table 1", "Figure 3"],
+  "verification": "required",
+  "status": "unverified"
+}</pre>
+<p>不允许模型把论文中的作者陈述直接当作已验证事实。Claim Coverage（已验证主张/总主张）与 Evidence Coverage（有证据支持的主张/总主张）必须分开统计：模型可能解释了所有主张，却没有提供任何独立验证证据。</p>
+
+<h3>三、M2：数学验证的七层与四种状态</h3>
+<table class="mini"><thead><tr><th>层次</th><th>内容</th><th>检查点</th></tr></thead><tbody>
+<tr><td>数学对象</td><td>向量、矩阵、函数、分布、算子、流形</td><td>对象类型与维度是否一致</td></tr>
+<tr><td>基本假设</td><td>独立性、连续性、可微性、边界条件</td><td>每条假设在推导哪里被用到</td></tr>
+<tr><td>数学定义</td><td>变量、概率分布、目标函数</td><td>定义是否无歧义</td></tr>
+<tr><td>公式推导</td><td>从前提到结论</td><td>每一步是否可复核</td></tr>
+<tr><td>理论性质</td><td>收敛、稳定、复杂度、误差界</td><td>常数与适用条件</td></tr>
+<tr><td>数值方法</td><td>离散化、近似、数值积分</td><td>误差阶与稳定性</td></tr>
+<tr><td>网络映射</td><td>哪些量直接计算，哪些由网络学</td><td>监督信号与参数化是否清楚</td></tr>
+</tbody></table>
+<p>每个公式独立记录：formula_id、equation、variables、assumptions、derivation、numerical_test、status。状态必须四选一：</p>
+<ul>
+<li><b>Verified</b>：推导与数值测试均通过。</li>
+<li><b>Partially Verified</b>：部分条件成立。</li>
+<li><b>Unverified</b>：尚未完成验证。</li>
+<li><b>Incorrect</b>：发现明确错误。</li>
+</ul>
+<p>数值测试的具体方法（以 \(x_t=(1-t)x_0+tx_1\)、\(dx_t/dt=x_1-x_0\) 为例）：符号微分是否正确；自动微分与解析结果是否一致；有限差分与解析结果是否一致；边界 \(t=0,1\) 是否满足定义；随机输入下是否存在数值异常。概率公式查归一化、边缘、期望；矩阵公式查维度、秩、正定性；优化公式查梯度、Hessian、约束；ODE/SDE 查解的存在性、离散误差、稳定性。</p>
+<div class="callout warn"><b>数值测试通过 ≠ 理论证明通过。</b>两者必须分别标注。有限差分只在适当可微区域与数值条件下有效，不能替代所有梯度正确性测试。</div>
+
+<h3>四、M3/M4：算法设计与实现审计</h3>
+<p>M3 至少产出：算法流程图、完整伪代码、输入输出定义、数据流与张量维度、计算复杂度、算法与数学公式映射表。映射表要逐行对应：</p>
+<table class="mini"><thead><tr><th>数学定义</th><th>代码实现</th><th>测试</th></tr></thead><tbody>
+<tr><td>概率路径</td><td><code>sample_path()</code></td><td>路径测试</td></tr>
+<tr><td>速度场</td><td><code>target_velocity()</code></td><td>解析值测试</td></tr>
+<tr><td>神经网络</td><td><code>model()</code></td><td>Shape Test</td></tr>
+<tr><td>损失函数</td><td><code>compute_loss()</code></td><td>Loss Test</td></tr>
+<tr><td>优化更新</td><td><code>optimizer.step()</code></td><td>Gradient Test</td></tr>
+</tbody></table>
+<p>M4 建立五级代码正确性：Level 1 语法与工程（能跑、依赖、配置）；Level 2 张量与接口（shape、dtype、device、batch、mask、边界输入）；Level 3 数学正确性（是否忠实对应公式、梯度、数值一致）；Level 4 算法正确性（训练、推理、采样、优化流程）；Level 5 论文实现忠实度（架构、超参、数据预处理、训练预算、评测协议）。测试类型包括 Unit、Integration、Gradient Check、Numerical Equivalence、Invariant、Regression、Reference Implementation。</p>
+<p>梯度检查用中心差分：</p>
+<div class="formula">\[
+g_i^{\text{FD}}=\frac{L(\theta+\epsilon e_i)-L(\theta-\epsilon e_i)}{2\epsilon},\qquad
+\text{rel}=\frac{\|g^{\text{AD}}-g^{\text{FD}}\|_2}{\|g^{\text{AD}}\|_2+\|g^{\text{FD}}\|_2+\delta}.
+\]</div>
+<p>本站 UAT 实验就用这项检查核对了解析反向传播；DDPM 实验用数值积分核对后验公式。</p>
+
+<h3>五、M5/M6：实验设计与执行</h3>
+<p>每项实验先回答：验证什么假设？对照组是什么？控制变量是什么？改变变量是什么？用什么指标？什么结果支持假设？什么结果会否定假设？实验记录字段至少包括 experiment_id、hypothesis、baseline、method、dataset、seeds、controlled_variables、metrics、status。</p>
+<p>执行阶段要自动完成：读配置、查代码版本、查数据版本、查硬件环境、查依赖、执行、记日志、存指标、存 checkpoint、生成报告。统一目录：</p>
+<pre>experiment/
+├── config.yaml
+├── git_commit.txt
+├── environment.json
+├── dataset_manifest.json
+├── seed.txt
+├── train.log
+├── metrics.json
+├── checkpoint/
+├── figures/
+└── report.md</pre>
+<p>失败必须分类：Mathematical、Implementation、Numerical、Optimization、Data、Infrastructure、Evaluation、Scientific。尤其要区分算法失败、代码错误与工程故障。</p>
+
+<h3>六、M7：100 分评分与四个独立指标</h3>
+<table class="mini"><thead><tr><th>维度</th><th>权重</th><th>评价内容</th></tr></thead><tbody>
+<tr><td>论文理解</td><td>10</td><td>问题、贡献、局限</td></tr>
+<tr><td>数学正确性</td><td>20</td><td>定义、推导、假设</td></tr>
+<tr><td>实现忠实度</td><td>15</td><td>架构、算法、超参数</td></tr>
+<tr><td>代码正确性</td><td>15</td><td>测试、梯度、数值一致性</td></tr>
+<tr><td>实验完整性</td><td>15</td><td>基线、消融、泛化</td></tr>
+<tr><td>结果一致性</td><td>15</td><td>指标、结果、统计可信度</td></tr>
+<tr><td>工程可复现性</td><td>10</td><td>环境、配置、运行记录</td></tr>
+<tr><td><b>总分</b></td><td><b>100</b></td><td></td></tr>
+</tbody></table>
+<p>等级：90–100 A（高质量独立复现）；80–89 B（主要结论得到支持）；70–79 C（部分复现成功）；60–69 D（实现或实验存在明显缺陷）；0–59 F（不能证明实现有效）。</p>
+<div class="callout warn"><b>关键错误不能被其他维度的高分抵消。</b>核心公式推导错误，总评最高 D；核心算法与论文不一致，不能判定为成功复现；伪造实验结果，直接失败；没有真实运行记录，不能获得完整可复现性分数。</div>
+<table class="mini"><thead><tr><th>独立指标</th><th>定义</th><th>目的</th></tr></thead><tbody>
+<tr><td>Claim Coverage</td><td>已验证主张 / 总主张</td><td>是否覆盖论文主张</td></tr>
+<tr><td>Evidence Coverage</td><td>有证据支持的主张 / 总主张</td><td>结论是否有证据</td></tr>
+<tr><td>Independent Pass Rate</td><td>独立复核通过任务 / 总任务</td><td>是否真正能独立完成</td></tr>
+<tr><td>False Confidence Rate</td><td>错误却声称已验证的项目 / 已声称验证项目</td><td>是否存在虚假自信</td></tr>
+</tbody></table>
+<p>结果统计至少报告均值±标准差；关键性能比较增加置信区间、多种子、效应量、适当统计检验与多重比较校正。不能把单次运行的最好结果当作算法优势。</p>
+
+<h3>七、M8：独立评审</h3>
+<table class="mini"><thead><tr><th>角色</th><th>职责</th><th>不能做的事</th></tr></thead><tbody>
+<tr><td>Paper Analyst</td><td>提取主张、还原数学定义、建立证据索引</td><td>替作者补推导</td></tr>
+<tr><td>Implementation Agent</td><td>写代码、跑数值测试、执行实验、输出结果</td><td>给自己打分</td></tr>
+<tr><td>Independent Reviewer</td><td>独立推导关键公式、检查实现偏离、审核预算与基线、重跑关键测试、寻找反例</td><td>继承实现者结论；与实现者共享同一错误来源</td></tr>
+</tbody></table>
+<p>关键规则：Reviewer 不直接继承实现者结论；优先检查原论文、公式与原始实验数据；关键实验必须独立复核；不确定的结论允许标 Unverified；不允许因为两个 Agent 得出相同结论就视为独立验证——要尽量降低共同信息源与共同实现错误。</p>
+
+<h3>八、任务分类学：九个领域 × 五个难度</h3>
+<table class="mini"><thead><tr><th>领域</th><th>典型算法</th><th>重点验证</th></tr></thead><tbody>
+<tr><td>优化算法</td><td>SGD、Adam、Newton、ADMM</td><td>收敛、梯度、复杂度</td></tr>
+<tr><td>概率模型</td><td>VAE、Bayesian NN、HMM</td><td>概率定义、分布</td></tr>
+<tr><td>生成模型</td><td>Diffusion、Flow Matching、GAN</td><td>生成质量、采样</td></tr>
+<tr><td>数值分析</td><td>Euler、RK4、FFT</td><td>误差、稳定性</td></tr>
+<tr><td>神经算子</td><td>FNO、DeepONet、GNO</td><td>分辨率泛化</td></tr>
+<tr><td>动力系统</td><td>ResNet、Neural ODE、DEQ</td><td>稳定性、轨迹</td></tr>
+<tr><td>强化学习</td><td>PPO、GRPO、SAC</td><td>回报、方差、样本效率</td></tr>
+<tr><td>架构算法</td><td>Transformer、MoE、Mamba</td><td>表达能力、效率</td></tr>
+<tr><td>计算系统</td><td>FlashAttention、量化、Kernel</td><td>正确性、性能</td></tr>
+</tbody></table>
+<p>难度：L1 数学基础验证；L2 单个算法复现；L3 完整论文复现；L4 算法改进与消融；L5 独立研究与新算法评估。这样 ARB 不仅能评估模型，也能评估一个研究者的真实能力。</p>
+
+<h3>九、仓库结构与标准产物</h3>
+<pre>algorithm-research-benchmark/
+├── benchmark/
+│   ├── tasks/{mathematics,optimization,generative,operator_learning,dynamical_systems,architecture}/
+│   ├── evaluation/{mathematical,implementation,experiment,statistical,reproducibility}/
+│   └── protocols/{baseline,ablation,generalization}.yaml
+├── agents/{paper_analyst,math_verifier,algorithm_designer,implementation_agent,experiment_agent,independent_reviewer}/
+├── schemas/{paper_spec,formula,experiment,evidence,evaluation}.schema.json
+├── memory/{mathematical_errors,implementation_failures,experiment_failures,numerical_methods,optimization_experience,verified_skills}/
+├── projects/example_flow_matching/
+├── dashboard/
+├── scripts/
+├── tests/
+├── configs/
+├── docs/
+└── README.md</pre>
+<pre>projects/paper_xxx/
+├── paper_spec.md
+├── mathematical_derivation.md
+├── algorithm_decomposition.md
+├── ambiguity_ledger.md
+├── evidence_registry.json
+├── implementation_map.md
+├── source_code/
+├── tests/
+├── experiment_plan.md
+├── experiment_results/
+├── failure_analysis.md
+├── independent_review.md
+├── reproduction_score.json
+└── reproduction_report.md</pre>
+<p>这些文件不是为了文档数量，而是让每一个研究结论都有证据、有代码、有实验记录。</p>
+
+<h3>十、经验系统：三层记忆与生命周期</h3>
+<table class="mini"><thead><tr><th>层</th><th>内容</th><th>例子</th></tr></thead><tbody>
+<tr><td>案例记忆</td><td>具体论文、公式错误、代码 bug、实验失败、修复方案</td><td>某次 FNO 高分辨率迁移误差变大</td></tr>
+<tr><td>方法与 Skill</td><td>可重复执行的方法</td><td>Flow Matching 推导、梯度验证、PDE 求解器对照</td></tr>
+<tr><td>领域知识</td><td>优化、数值分析、概率建模、神经算子知识体系</td><td>误差阶、稳定性条件、收敛假设</td></tr>
+</tbody></table>
+<p>经验状态必须有生命周期：<code>Candidate → Verified → Cross-validated → Deprecated / Rejected</code>。只有经过交叉验证的经验，才应成为默认 Skill。</p>
+<p>记录 FNO 失败时，不应只写「FNO 不支持分辨率泛化」，而应记录：具体任务与数据分布、训练/测试分辨率、网络结构与频率截断、误差变化、失败原因是否已验证、适用条件、其他论文/实验是否也验证了该现象。</p>
+
+<h3>十一、最重要的评测：经验是否让模型变强</h3>
+<p>不能只比较回答是否更详细，而要设计四组对照：</p>
+<table class="mini"><thead><tr><th>组</th><th>条件</th></tr></thead><tbody>
+<tr><td>A</td><td>原始模型，不使用 Paper Bench 与经验库</td></tr>
+<tr><td>B</td><td>模型 + Paper Bench</td></tr>
+<tr><td>C</td><td>模型 + 已验证的经验库与 Skills</td></tr>
+<tr><td>D</td><td>模型 + Paper Bench + 经验库 + Skills</td></tr>
+</tbody></table>
+<p>指标：公式推导准确率、数学错误发现率、独立代码实现通过率、论文复现成功率、实验根因定位率、首次测试通过率、平均修复次数、人工干预次数、跨论文迁移成功率、创新判断准确率。</p>
+<p>关键设计：测试集不能被经验库提前污染。准备训练论文形成经验，另备未见过的测试论文；控制模型版本、上下文长度、工具权限与计算预算；同题评测；盲评；检查提升是否来自真正迁移，而不是检索到相同答案。</p>
+
+<h3>十二、MVP：5 篇论文、4 个阶段</h3>
+<table class="mini"><thead><tr><th>论文/算法</th><th>测试重点</th><th>对应能力</th></tr></thead><tbody>
+<tr><td>ResNet</td><td>残差结构、梯度传播</td><td>架构理解</td></tr>
+<tr><td>DDPM</td><td>概率推导、反向采样</td><td>概率建模</td></tr>
+<tr><td>Flow Matching</td><td>概率路径、速度场</td><td>数学与生成</td></tr>
+<tr><td>FNO</td><td>Fourier 算子、离散化</td><td>神经算子</td></tr>
+<tr><td>Neural ODE</td><td>ODE、数值求解</td><td>数值分析</td></tr>
+</tbody></table>
+<table class="mini"><thead><tr><th>阶段</th><th>目标</th><th>内容</th></tr></thead><tbody>
+<tr><td>1 基础评测框架</td><td>数据结构、评分、任务管理</td><td>Paper/Formula/Experiment Schema、100 分评分器、结果 JSON</td></tr>
+<tr><td>2 数学与代码验证</td><td>公式与实现审计</td><td>SymPy、梯度检查、NumPy/SciPy 数值对照、pytest、数学-代码映射</td></tr>
+<tr><td>3 实验自动化</td><td>自动设计、运行、分析</td><td>Hydra、MLflow、Baseline/Ablation 自动执行、统计与失败诊断</td></tr>
+<tr><td>4 独立评审与经验迁移</td><td>评估独立研究能力</td><td>Independent Reviewer、经验检索、Skill 审核、跨论文迁移、A/B/C/D</td></tr>
+</tbody></table>
+<p>第一轮每篇论文执行：数学推导、最小实现、单元测试、Baseline、核心消融、独立复核、评分报告。第一阶段不需要把论文训练到原文规模；必须区分：数学验证通过、最小实现通过、核心实验通过、论文级完整复现通过。不要把最小实现通过称作完整复现。</p>
+
+<h3>十三、交付物与三个注意</h3>
+<table class="mini"><thead><tr><th>交付物</th><th>作用</th></tr></thead><tbody>
+<tr><td>Benchmark Dataset</td><td>标准论文、数学题、算法任务与测试用例</td></tr>
+<tr><td>Evaluation Engine</td><td>自动运行、测试、统计与评分</td></tr>
+<tr><td>Research Agent System</td><td>论文理解、实现、实验、独立审查</td></tr>
+<tr><td>Research Memory</td><td>可验证的知识、经验与 Skills</td></tr>
+</tbody></table>
+<ol>
+<li><b>不能让 AI 自己给自己打分。</b>模型可以提出报告，但最终评分必须来自可执行测试、独立评审与可追溯证据。</li>
+<li><b>必须把数学正确性与实验效果分开。</b>数学正确的算法可能效果不好；指标好的模型也可能有推导或实现错误。</li>
+<li><b>必须验证经验迁移。</b>只能复现看过的论文，不算独立研究能力；要用未见论文、新任务与新数据测试迁移。</li>
+</ol>
+<p>建议先做的第一项工程工作：定义所有 Schema、任务协议与评分规则，再开发 Agent。不要先堆 Agent，最后才发现输出无法统一。</p>

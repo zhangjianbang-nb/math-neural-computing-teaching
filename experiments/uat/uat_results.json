@@ -1,0 +1,997 @@
+{
+  "meta": {
+    "device": "Mac mini M6 CPU, pure Python 3.9, no numpy/torch",
+    "date": "2026-12-07",
+    "purpose": "UAT 的教学级数值走查；不是论文复现，也不是 GPU 基准",
+    "targets": {
+      "width/activation/depth": "sin(2*pi*x), x in [-1,1]",
+      "dimension": "sin(sum(x)), x in [-1,1]^n"
+    },
+    "train_points": 60,
+    "test_points": 400,
+    "steps": {
+      "width_activation_depth": 600,
+      "dimension": 300
+    },
+    "optimizer": "Adam, full batch, lr=0.02",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "quick": false,
+    "runtime_sec": 59.71
+  },
+  "width": [
+    {
+      "config": "w4",
+      "n": 3,
+      "sup_mean": 0.9176464605522049,
+      "sup_std": 0.18776947857677387,
+      "mse_mean": 0.05379122799458485,
+      "params": 13,
+      "runs": [
+        {
+          "config": "w4",
+          "width": 4,
+          "seed": 0,
+          "mse": 0.037905898104004646,
+          "sup": 0.8050269992144429,
+          "params": 13,
+          "final_train_loss": 0.02461828175025672
+        },
+        {
+          "config": "w4",
+          "width": 4,
+          "seed": 1,
+          "mse": 0.022989583461145546,
+          "sup": 0.7656926362637086,
+          "params": 13,
+          "final_train_loss": 0.012313751846491501
+        },
+        {
+          "config": "w4",
+          "width": 4,
+          "seed": 2,
+          "mse": 0.10047820241860435,
+          "sup": 1.1822197461784634,
+          "params": 13,
+          "final_train_loss": 0.021014986609000273
+        }
+      ]
+    },
+    {
+      "config": "w8",
+      "n": 3,
+      "sup_mean": 0.7796000362084423,
+      "sup_std": 0.30910755465595957,
+      "mse_mean": 0.03526770460197727,
+      "params": 25,
+      "runs": [
+        {
+          "config": "w8",
+          "width": 8,
+          "seed": 0,
+          "mse": 0.021877328544814376,
+          "sup": 0.8017843180914362,
+          "params": 25,
+          "final_train_loss": 0.013076071335663107
+        },
+        {
+          "config": "w8",
+          "width": 8,
+          "seed": 1,
+          "mse": 0.007079700867104732,
+          "sup": 0.3904178084541826,
+          "params": 25,
+          "final_train_loss": 0.0045310466001991095
+        },
+        {
+          "config": "w8",
+          "width": 8,
+          "seed": 2,
+          "mse": 0.0768460843940127,
+          "sup": 1.146597982079708,
+          "params": 25,
+          "final_train_loss": 0.012617498377300577
+        }
+      ]
+    },
+    {
+      "config": "w16",
+      "n": 3,
+      "sup_mean": 0.5197804581634382,
+      "sup_std": 0.3510545927181321,
+      "mse_mean": 0.0221433803286898,
+      "params": 49,
+      "runs": [
+        {
+          "config": "w16",
+          "width": 16,
+          "seed": 0,
+          "mse": 0.0053029178603437935,
+          "sup": 0.28170679650211194,
+          "params": 49,
+          "final_train_loss": 0.003652571625892588
+        },
+        {
+          "config": "w16",
+          "width": 16,
+          "seed": 1,
+          "mse": 0.0027067327398757673,
+          "sup": 0.2615247111183676,
+          "params": 49,
+          "final_train_loss": 0.0018673160055333352
+        },
+        {
+          "config": "w16",
+          "width": 16,
+          "seed": 2,
+          "mse": 0.05842049038584984,
+          "sup": 1.0161098668698352,
+          "params": 49,
+          "final_train_loss": 0.008788614580296375
+        }
+      ]
+    },
+    {
+      "config": "w32",
+      "n": 3,
+      "sup_mean": 0.5002894587140828,
+      "sup_std": 0.18535602972367243,
+      "mse_mean": 0.013013626783331978,
+      "params": 97,
+      "runs": [
+        {
+          "config": "w32",
+          "width": 32,
+          "seed": 0,
+          "mse": 0.007785047459986935,
+          "sup": 0.41085482899511244,
+          "params": 97,
+          "final_train_loss": 0.005593570385270909
+        },
+        {
+          "config": "w32",
+          "width": 32,
+          "seed": 1,
+          "mse": 0.007255022449945717,
+          "sup": 0.3316142435082976,
+          "params": 97,
+          "final_train_loss": 0.0036655280633311133
+        },
+        {
+          "config": "w32",
+          "width": 32,
+          "seed": 2,
+          "mse": 0.024000810440063282,
+          "sup": 0.7583993036388387,
+          "params": 97,
+          "final_train_loss": 0.003694236168874875
+        }
+      ]
+    },
+    {
+      "config": "w48",
+      "n": 3,
+      "sup_mean": 0.4424409178660074,
+      "sup_std": 0.3414967282885697,
+      "mse_mean": 0.019328630915055798,
+      "params": 145,
+      "runs": [
+        {
+          "config": "w48",
+          "width": 48,
+          "seed": 0,
+          "mse": 0.002290799179617833,
+          "sup": 0.24141198946407158,
+          "params": 145,
+          "final_train_loss": 0.0016590082338751755
+        },
+        {
+          "config": "w48",
+          "width": 48,
+          "seed": 1,
+          "mse": 0.0017671948581574365,
+          "sup": 0.1626652946246746,
+          "params": 145,
+          "final_train_loss": 0.0010973057272460943
+        },
+        {
+          "config": "w48",
+          "width": 48,
+          "seed": 2,
+          "mse": 0.053927898707392126,
+          "sup": 0.9232454695092762,
+          "params": 145,
+          "final_train_loss": 0.01015068261143143
+        }
+      ]
+    },
+    {
+      "config": "w64",
+      "n": 3,
+      "sup_mean": 0.5314524154726603,
+      "sup_std": 0.27599118853315624,
+      "mse_mean": 0.02112409268804311,
+      "params": 193,
+      "runs": [
+        {
+          "config": "w64",
+          "width": 64,
+          "seed": 0,
+          "mse": 0.005135962528034757,
+          "sup": 0.3410530157126255,
+          "params": 193,
+          "final_train_loss": 0.003480413510293309
+        },
+        {
+          "config": "w64",
+          "width": 64,
+          "seed": 1,
+          "mse": 0.006267075168089782,
+          "sup": 0.3315796570476368,
+          "params": 193,
+          "final_train_loss": 0.004023662393216219
+        },
+        {
+          "config": "w64",
+          "width": 64,
+          "seed": 2,
+          "mse": 0.05196924036800479,
+          "sup": 0.9217245736577186,
+          "params": 193,
+          "final_train_loss": 0.00962948851596465
+        }
+      ]
+    }
+  ],
+  "activation": [
+    {
+      "config": "tanh",
+      "n": 3,
+      "sup_mean": 0.28493928032438354,
+      "sup_std": 0.1430397658440402,
+      "mse_mean": 0.004513145852938265,
+      "params": 97,
+      "runs": [
+        {
+          "config": "tanh",
+          "act": "tanh",
+          "seed": 0,
+          "mse": 0.0007780252033138544,
+          "sup": 0.10744819861449412,
+          "params": 97,
+          "final_train_loss": 0.0009211845421362221
+        },
+        {
+          "config": "tanh",
+          "act": "tanh",
+          "seed": 1,
+          "mse": 0.008607026369569205,
+          "sup": 0.45772795804467137,
+          "params": 97,
+          "final_train_loss": 0.004023168541217365
+        },
+        {
+          "config": "tanh",
+          "act": "tanh",
+          "seed": 2,
+          "mse": 0.0041543859859317364,
+          "sup": 0.2896416843139851,
+          "params": 97,
+          "final_train_loss": 0.002183179883133462
+        }
+      ]
+    },
+    {
+      "config": "sigmoid",
+      "n": 3,
+      "sup_mean": 0.8733343166608515,
+      "sup_std": 0.12369514981855098,
+      "mse_mean": 0.05938835800546749,
+      "params": 97,
+      "runs": [
+        {
+          "config": "sigmoid",
+          "act": "sigmoid",
+          "seed": 0,
+          "mse": 0.03395070621688623,
+          "sup": 0.7468413348779179,
+          "params": 97,
+          "final_train_loss": 0.046705232017070955
+        },
+        {
+          "config": "sigmoid",
+          "act": "sigmoid",
+          "seed": 1,
+          "mse": 0.02335382455769833,
+          "sup": 0.8319367475073379,
+          "params": 97,
+          "final_train_loss": 0.009353352816501142
+        },
+        {
+          "config": "sigmoid",
+          "act": "sigmoid",
+          "seed": 2,
+          "mse": 0.12086054324181793,
+          "sup": 1.0412248675972988,
+          "params": 97,
+          "final_train_loss": 0.12529953923121348
+        }
+      ]
+    },
+    {
+      "config": "relu",
+      "n": 3,
+      "sup_mean": 1.2524019633752836,
+      "sup_std": 0.13601798541697166,
+      "mse_mean": 0.11620372881529539,
+      "params": 97,
+      "runs": [
+        {
+          "config": "relu",
+          "act": "relu",
+          "seed": 0,
+          "mse": 0.14362976783148046,
+          "sup": 1.2662892938947834,
+          "params": 97,
+          "final_train_loss": 0.1840372055471993
+        },
+        {
+          "config": "relu",
+          "act": "relu",
+          "seed": 1,
+          "mse": 0.152117888916932,
+          "sup": 1.4116109239558101,
+          "params": 97,
+          "final_train_loss": 0.10083353313171416
+        },
+        {
+          "config": "relu",
+          "act": "relu",
+          "seed": 2,
+          "mse": 0.052863529697473696,
+          "sup": 1.0793056722752572,
+          "params": 97,
+          "final_train_loss": 0.045604965005122206
+        }
+      ]
+    }
+  ],
+  "dimension": [
+    {
+      "config": "d1",
+      "n": 3,
+      "sup_mean": 0.004039326498535399,
+      "sup_std": 0.0011809419113595237,
+      "mse_mean": 3.054480202246512e-06,
+      "params": 97,
+      "runs": [
+        {
+          "config": "d1",
+          "dim": 1,
+          "seed": 0,
+          "mse": 1.49476360261632e-06,
+          "sup": 0.0054249796715588605,
+          "params": 97,
+          "final_train_loss": 1.6317215418131458e-06
+        },
+        {
+          "config": "d1",
+          "dim": 1,
+          "seed": 1,
+          "mse": 2.3616499624138325e-06,
+          "sup": 0.0025390906848806183,
+          "params": 97,
+          "final_train_loss": 2.5981167292516003e-06
+        },
+        {
+          "config": "d1",
+          "dim": 1,
+          "seed": 2,
+          "mse": 5.307027041709384e-06,
+          "sup": 0.004153909139166717,
+          "params": 97,
+          "final_train_loss": 4.515960634909189e-06
+        }
+      ]
+    },
+    {
+      "config": "d2",
+      "n": 3,
+      "sup_mean": 0.11192387998551911,
+      "sup_std": 0.03585325110676738,
+      "mse_mean": 0.000301675540553907,
+      "params": 129,
+      "runs": [
+        {
+          "config": "d2",
+          "dim": 2,
+          "seed": 0,
+          "mse": 0.00019788463815117538,
+          "sup": 0.08082801299417364,
+          "params": 129,
+          "final_train_loss": 0.00016444739581517533
+        },
+        {
+          "config": "d2",
+          "dim": 2,
+          "seed": 1,
+          "mse": 0.00015699754888989456,
+          "sup": 0.09278797409698025,
+          "params": 129,
+          "final_train_loss": 0.0001444999409263091
+        },
+        {
+          "config": "d2",
+          "dim": 2,
+          "seed": 2,
+          "mse": 0.0005501444346206509,
+          "sup": 0.16215565286540345,
+          "params": 129,
+          "final_train_loss": 0.00015179779386973846
+        }
+      ]
+    },
+    {
+      "config": "d5",
+      "n": 3,
+      "sup_mean": 0.4753853395733288,
+      "sup_std": 0.1594064476813881,
+      "mse_mean": 0.0060562357194034215,
+      "params": 225,
+      "runs": [
+        {
+          "config": "d5",
+          "dim": 5,
+          "seed": 0,
+          "mse": 0.005986500378254031,
+          "sup": 0.5274045826739124,
+          "params": 225,
+          "final_train_loss": 0.0012389524801468528
+        },
+        {
+          "config": "d5",
+          "dim": 5,
+          "seed": 1,
+          "mse": 0.005226024685159722,
+          "sup": 0.25941224231249294,
+          "params": 225,
+          "final_train_loss": 0.0005862177756307296
+        },
+        {
+          "config": "d5",
+          "dim": 5,
+          "seed": 2,
+          "mse": 0.006956182094796509,
+          "sup": 0.6393391937335811,
+          "params": 225,
+          "final_train_loss": 0.0010270110046693534
+        }
+      ]
+    },
+    {
+      "config": "d10",
+      "n": 3,
+      "sup_mean": 1.7408769928514847,
+      "sup_std": 0.5508836883561348,
+      "mse_mean": 0.11393164866832088,
+      "params": 385,
+      "runs": [
+        {
+          "config": "d10",
+          "dim": 10,
+          "seed": 0,
+          "mse": 0.13768762227811066,
+          "sup": 2.352539875768656,
+          "params": 385,
+          "final_train_loss": 9.305039091812366e-06
+        },
+        {
+          "config": "d10",
+          "dim": 10,
+          "seed": 1,
+          "mse": 0.11655263557996882,
+          "sup": 1.85290993775692,
+          "params": 385,
+          "final_train_loss": 1.5280926451211062e-05
+        },
+        {
+          "config": "d10",
+          "dim": 10,
+          "seed": 2,
+          "mse": 0.08755468814688319,
+          "sup": 1.0171811650288782,
+          "params": 385,
+          "final_train_loss": 3.18133317493379e-05
+        }
+      ]
+    }
+  ],
+  "depth": [
+    {
+      "config": "d1w32",
+      "n": 3,
+      "sup_mean": 0.5006574777425108,
+      "sup_std": 0.34261711694848257,
+      "mse_mean": 0.019252445322233882,
+      "params": 97,
+      "runs": [
+        {
+          "config": "d1w32",
+          "seed": 0,
+          "mse": 0.0010059207893318059,
+          "sup": 0.17173134267385465,
+          "params": 97,
+          "final_train_loss": 0.0007603561975465163
+        },
+        {
+          "config": "d1w32",
+          "seed": 1,
+          "mse": 0.01139445119959424,
+          "sup": 0.3570046068855698,
+          "params": 97,
+          "final_train_loss": 0.00706769586673829
+        },
+        {
+          "config": "d1w32",
+          "seed": 2,
+          "mse": 0.0453569639777756,
+          "sup": 0.9732364836681081,
+          "params": 97,
+          "final_train_loss": 0.007450115915082854
+        }
+      ]
+    },
+    {
+      "config": "d2w8",
+      "n": 3,
+      "sup_mean": 0.25984370779111177,
+      "sup_std": 0.27616088784634374,
+      "mse_mean": 0.00737697007292528,
+      "params": 97,
+      "runs": [
+        {
+          "config": "d2w8",
+          "seed": 0,
+          "mse": 0.0010848076520465011,
+          "sup": 0.08726428052781088,
+          "params": 97,
+          "final_train_loss": 0.0005199365255038393
+        },
+        {
+          "config": "d2w8",
+          "seed": 1,
+          "mse": 0.00016621406564505854,
+          "sup": 0.04272032030775672,
+          "params": 97,
+          "final_train_loss": 0.00011902537487244959
+        },
+        {
+          "config": "d2w8",
+          "seed": 2,
+          "mse": 0.020879888501084277,
+          "sup": 0.6495465225377677,
+          "params": 97,
+          "final_train_loss": 0.00220636460205651
+        }
+      ]
+    }
+  ],
+  "raw": {
+    "width": [
+      {
+        "config": "w4",
+        "width": 4,
+        "seed": 0,
+        "mse": 0.037905898104004646,
+        "sup": 0.8050269992144429,
+        "params": 13,
+        "final_train_loss": 0.02461828175025672
+      },
+      {
+        "config": "w4",
+        "width": 4,
+        "seed": 1,
+        "mse": 0.022989583461145546,
+        "sup": 0.7656926362637086,
+        "params": 13,
+        "final_train_loss": 0.012313751846491501
+      },
+      {
+        "config": "w4",
+        "width": 4,
+        "seed": 2,
+        "mse": 0.10047820241860435,
+        "sup": 1.1822197461784634,
+        "params": 13,
+        "final_train_loss": 0.021014986609000273
+      },
+      {
+        "config": "w8",
+        "width": 8,
+        "seed": 0,
+        "mse": 0.021877328544814376,
+        "sup": 0.8017843180914362,
+        "params": 25,
+        "final_train_loss": 0.013076071335663107
+      },
+      {
+        "config": "w8",
+        "width": 8,
+        "seed": 1,
+        "mse": 0.007079700867104732,
+        "sup": 0.3904178084541826,
+        "params": 25,
+        "final_train_loss": 0.0045310466001991095
+      },
+      {
+        "config": "w8",
+        "width": 8,
+        "seed": 2,
+        "mse": 0.0768460843940127,
+        "sup": 1.146597982079708,
+        "params": 25,
+        "final_train_loss": 0.012617498377300577
+      },
+      {
+        "config": "w16",
+        "width": 16,
+        "seed": 0,
+        "mse": 0.0053029178603437935,
+        "sup": 0.28170679650211194,
+        "params": 49,
+        "final_train_loss": 0.003652571625892588
+      },
+      {
+        "config": "w16",
+        "width": 16,
+        "seed": 1,
+        "mse": 0.0027067327398757673,
+        "sup": 0.2615247111183676,
+        "params": 49,
+        "final_train_loss": 0.0018673160055333352
+      },
+      {
+        "config": "w16",
+        "width": 16,
+        "seed": 2,
+        "mse": 0.05842049038584984,
+        "sup": 1.0161098668698352,
+        "params": 49,
+        "final_train_loss": 0.008788614580296375
+      },
+      {
+        "config": "w32",
+        "width": 32,
+        "seed": 0,
+        "mse": 0.007785047459986935,
+        "sup": 0.41085482899511244,
+        "params": 97,
+        "final_train_loss": 0.005593570385270909
+      },
+      {
+        "config": "w32",
+        "width": 32,
+        "seed": 1,
+        "mse": 0.007255022449945717,
+        "sup": 0.3316142435082976,
+        "params": 97,
+        "final_train_loss": 0.0036655280633311133
+      },
+      {
+        "config": "w32",
+        "width": 32,
+        "seed": 2,
+        "mse": 0.024000810440063282,
+        "sup": 0.7583993036388387,
+        "params": 97,
+        "final_train_loss": 0.003694236168874875
+      },
+      {
+        "config": "w48",
+        "width": 48,
+        "seed": 0,
+        "mse": 0.002290799179617833,
+        "sup": 0.24141198946407158,
+        "params": 145,
+        "final_train_loss": 0.0016590082338751755
+      },
+      {
+        "config": "w48",
+        "width": 48,
+        "seed": 1,
+        "mse": 0.0017671948581574365,
+        "sup": 0.1626652946246746,
+        "params": 145,
+        "final_train_loss": 0.0010973057272460943
+      },
+      {
+        "config": "w48",
+        "width": 48,
+        "seed": 2,
+        "mse": 0.053927898707392126,
+        "sup": 0.9232454695092762,
+        "params": 145,
+        "final_train_loss": 0.01015068261143143
+      },
+      {
+        "config": "w64",
+        "width": 64,
+        "seed": 0,
+        "mse": 0.005135962528034757,
+        "sup": 0.3410530157126255,
+        "params": 193,
+        "final_train_loss": 0.003480413510293309
+      },
+      {
+        "config": "w64",
+        "width": 64,
+        "seed": 1,
+        "mse": 0.006267075168089782,
+        "sup": 0.3315796570476368,
+        "params": 193,
+        "final_train_loss": 0.004023662393216219
+      },
+      {
+        "config": "w64",
+        "width": 64,
+        "seed": 2,
+        "mse": 0.05196924036800479,
+        "sup": 0.9217245736577186,
+        "params": 193,
+        "final_train_loss": 0.00962948851596465
+      }
+    ],
+    "activation": [
+      {
+        "config": "tanh",
+        "act": "tanh",
+        "seed": 0,
+        "mse": 0.0007780252033138544,
+        "sup": 0.10744819861449412,
+        "params": 97,
+        "final_train_loss": 0.0009211845421362221
+      },
+      {
+        "config": "tanh",
+        "act": "tanh",
+        "seed": 1,
+        "mse": 0.008607026369569205,
+        "sup": 0.45772795804467137,
+        "params": 97,
+        "final_train_loss": 0.004023168541217365
+      },
+      {
+        "config": "tanh",
+        "act": "tanh",
+        "seed": 2,
+        "mse": 0.0041543859859317364,
+        "sup": 0.2896416843139851,
+        "params": 97,
+        "final_train_loss": 0.002183179883133462
+      },
+      {
+        "config": "sigmoid",
+        "act": "sigmoid",
+        "seed": 0,
+        "mse": 0.03395070621688623,
+        "sup": 0.7468413348779179,
+        "params": 97,
+        "final_train_loss": 0.046705232017070955
+      },
+      {
+        "config": "sigmoid",
+        "act": "sigmoid",
+        "seed": 1,
+        "mse": 0.02335382455769833,
+        "sup": 0.8319367475073379,
+        "params": 97,
+        "final_train_loss": 0.009353352816501142
+      },
+      {
+        "config": "sigmoid",
+        "act": "sigmoid",
+        "seed": 2,
+        "mse": 0.12086054324181793,
+        "sup": 1.0412248675972988,
+        "params": 97,
+        "final_train_loss": 0.12529953923121348
+      },
+      {
+        "config": "relu",
+        "act": "relu",
+        "seed": 0,
+        "mse": 0.14362976783148046,
+        "sup": 1.2662892938947834,
+        "params": 97,
+        "final_train_loss": 0.1840372055471993
+      },
+      {
+        "config": "relu",
+        "act": "relu",
+        "seed": 1,
+        "mse": 0.152117888916932,
+        "sup": 1.4116109239558101,
+        "params": 97,
+        "final_train_loss": 0.10083353313171416
+      },
+      {
+        "config": "relu",
+        "act": "relu",
+        "seed": 2,
+        "mse": 0.052863529697473696,
+        "sup": 1.0793056722752572,
+        "params": 97,
+        "final_train_loss": 0.045604965005122206
+      }
+    ],
+    "dimension": [
+      {
+        "config": "d1",
+        "dim": 1,
+        "seed": 0,
+        "mse": 1.49476360261632e-06,
+        "sup": 0.0054249796715588605,
+        "params": 97,
+        "final_train_loss": 1.6317215418131458e-06
+      },
+      {
+        "config": "d1",
+        "dim": 1,
+        "seed": 1,
+        "mse": 2.3616499624138325e-06,
+        "sup": 0.0025390906848806183,
+        "params": 97,
+        "final_train_loss": 2.5981167292516003e-06
+      },
+      {
+        "config": "d1",
+        "dim": 1,
+        "seed": 2,
+        "mse": 5.307027041709384e-06,
+        "sup": 0.004153909139166717,
+        "params": 97,
+        "final_train_loss": 4.515960634909189e-06
+      },
+      {
+        "config": "d2",
+        "dim": 2,
+        "seed": 0,
+        "mse": 0.00019788463815117538,
+        "sup": 0.08082801299417364,
+        "params": 129,
+        "final_train_loss": 0.00016444739581517533
+      },
+      {
+        "config": "d2",
+        "dim": 2,
+        "seed": 1,
+        "mse": 0.00015699754888989456,
+        "sup": 0.09278797409698025,
+        "params": 129,
+        "final_train_loss": 0.0001444999409263091
+      },
+      {
+        "config": "d2",
+        "dim": 2,
+        "seed": 2,
+        "mse": 0.0005501444346206509,
+        "sup": 0.16215565286540345,
+        "params": 129,
+        "final_train_loss": 0.00015179779386973846
+      },
+      {
+        "config": "d5",
+        "dim": 5,
+        "seed": 0,
+        "mse": 0.005986500378254031,
+        "sup": 0.5274045826739124,
+        "params": 225,
+        "final_train_loss": 0.0012389524801468528
+      },
+      {
+        "config": "d5",
+        "dim": 5,
+        "seed": 1,
+        "mse": 0.005226024685159722,
+        "sup": 0.25941224231249294,
+        "params": 225,
+        "final_train_loss": 0.0005862177756307296
+      },
+      {
+        "config": "d5",
+        "dim": 5,
+        "seed": 2,
+        "mse": 0.006956182094796509,
+        "sup": 0.6393391937335811,
+        "params": 225,
+        "final_train_loss": 0.0010270110046693534
+      },
+      {
+        "config": "d10",
+        "dim": 10,
+        "seed": 0,
+        "mse": 0.13768762227811066,
+        "sup": 2.352539875768656,
+        "params": 385,
+        "final_train_loss": 9.305039091812366e-06
+      },
+      {
+        "config": "d10",
+        "dim": 10,
+        "seed": 1,
+        "mse": 0.11655263557996882,
+        "sup": 1.85290993775692,
+        "params": 385,
+        "final_train_loss": 1.5280926451211062e-05
+      },
+      {
+        "config": "d10",
+        "dim": 10,
+        "seed": 2,
+        "mse": 0.08755468814688319,
+        "sup": 1.0171811650288782,
+        "params": 385,
+        "final_train_loss": 3.18133317493379e-05
+      }
+    ],
+    "depth": [
+      {
+        "config": "d1w32",
+        "seed": 0,
+        "mse": 0.0010059207893318059,
+        "sup": 0.17173134267385465,
+        "params": 97,
+        "final_train_loss": 0.0007603561975465163
+      },
+      {
+        "config": "d1w32",
+        "seed": 1,
+        "mse": 0.01139445119959424,
+        "sup": 0.3570046068855698,
+        "params": 97,
+        "final_train_loss": 0.00706769586673829
+      },
+      {
+        "config": "d1w32",
+        "seed": 2,
+        "mse": 0.0453569639777756,
+        "sup": 0.9732364836681081,
+        "params": 97,
+        "final_train_loss": 0.007450115915082854
+      },
+      {
+        "config": "d2w8",
+        "seed": 0,
+        "mse": 0.0010848076520465011,
+        "sup": 0.08726428052781088,
+        "params": 97,
+        "final_train_loss": 0.0005199365255038393
+      },
+      {
+        "config": "d2w8",
+        "seed": 1,
+        "mse": 0.00016621406564505854,
+        "sup": 0.04272032030775672,
+        "params": 97,
+        "final_train_loss": 0.00011902537487244959
+      },
+      {
+        "config": "d2w8",
+        "seed": 2,
+        "mse": 0.020879888501084277,
+        "sup": 0.6495465225377677,
+        "params": 97,
+        "final_train_loss": 0.00220636460205651
+      }
+    ]
+  },
+  "charts": {
+    "width": "<svg viewBox=\"0 0 760 340\" role=\"img\" aria-label=\"宽度 vs sup 误差（sin 目标，tanh，3 seeds 均值）\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"760\" height=\"340\" fill=\"#fdfcf8\"/>\n<text x=\"380\" y=\"24\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#3a3226\">宽度 vs sup 误差（sin 目标，tanh，3 seeds 均值）</text>\n<line x1=\"64\" y1=\"40\" x2=\"64\" y2=\"288\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<line x1=\"64\" y1=\"288\" x2=\"736\" y2=\"288\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<line x1=\"64\" y1=\"288.0\" x2=\"736\" y2=\"288.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"291.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">0.404</text>\n<line x1=\"64\" y1=\"226.0\" x2=\"736\" y2=\"226.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"229.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">0.542</text>\n<line x1=\"64\" y1=\"164.0\" x2=\"736\" y2=\"164.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"167.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">0.680</text>\n<line x1=\"64\" y1=\"102.0\" x2=\"736\" y2=\"102.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"105.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">0.818</text>\n<line x1=\"64\" y1=\"40.0\" x2=\"736\" y2=\"40.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"43.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">0.956</text>\n<line x1=\"64.0\" y1=\"40\" x2=\"64.0\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"64.0\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">4</text>\n<line x1=\"108.8\" y1=\"40\" x2=\"108.8\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"108.8\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">8</text>\n<line x1=\"198.4\" y1=\"40\" x2=\"198.4\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"198.4\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">16</text>\n<line x1=\"377.6\" y1=\"40\" x2=\"377.6\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"377.6\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">32</text>\n<line x1=\"556.8\" y1=\"40\" x2=\"556.8\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"556.8\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">48</text>\n<line x1=\"736.0\" y1=\"40\" x2=\"736.0\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"736.0\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">64</text>\n<text x=\"400\" y=\"332\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"11\" fill=\"#6b5d49\">隐层宽度</text>\n<text x=\"16\" y=\"164\" transform=\"rotate(-90 16 164)\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"11\" fill=\"#6b5d49\">sup error</text>\n<polyline points=\"64.0,57.1 108.8,119.2 198.4,236.1 377.6,244.9 556.8,270.9 736.0,230.9\" fill=\"none\" stroke=\"#b5651d\" stroke-width=\"2.2\"/>\n<circle cx=\"64.0\" cy=\"57.1\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"108.8\" cy=\"119.2\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"198.4\" cy=\"236.1\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"377.6\" cy=\"244.9\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"556.8\" cy=\"270.9\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"736.0\" cy=\"230.9\" r=\"3.2\" fill=\"#b5651d\"/>\n<line x1=\"72\" y1=\"54\" x2=\"90\" y2=\"54\" stroke=\"#b5651d\" stroke-width=\"2.2\"/>\n<text x=\"96\" y=\"57\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"10\" fill=\"#3a3226\">tanh</text>\n</svg>",
+    "activation": "<svg viewBox=\"0 0 760 320\" role=\"img\" aria-label=\"激活函数 vs sup 误差（宽度 32，3 seeds 均值）\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"760\" height=\"320\" fill=\"#fdfcf8\"/>\n<text x=\"380\" y=\"24\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#3a3226\">激活函数 vs sup 误差（宽度 32，3 seeds 均值）</text>\n<line x1=\"64\" y1=\"40\" x2=\"64\" y2=\"268\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<line x1=\"64\" y1=\"268\" x2=\"736\" y2=\"268\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<rect x=\"114.4\" y=\"222.9\" width=\"123.2\" height=\"45.1\" rx=\"3\" fill=\"#b5651d\" opacity=\"0.85\"/>\n<text x=\"176.0\" y=\"216.9\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#3a3226\">0.2849</text>\n<text x=\"176.0\" y=\"284\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"10\" fill=\"#6b5d49\">tanh</text>\n<rect x=\"338.4\" y=\"129.7\" width=\"123.2\" height=\"138.3\" rx=\"3\" fill=\"#b5651d\" opacity=\"0.85\"/>\n<text x=\"400.0\" y=\"123.7\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#3a3226\">0.8733</text>\n<text x=\"400.0\" y=\"284\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"10\" fill=\"#6b5d49\">sigmoid</text>\n<rect x=\"562.4\" y=\"69.7\" width=\"123.2\" height=\"198.3\" rx=\"3\" fill=\"#b5651d\" opacity=\"0.85\"/>\n<text x=\"624.0\" y=\"63.7\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#3a3226\">1.2524</text>\n<text x=\"624.0\" y=\"284\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"10\" fill=\"#6b5d49\">relu</text>\n<text x=\"16\" y=\"154\" transform=\"rotate(-90 16 154)\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"11\" fill=\"#6b5d49\">sup error</text>\n</svg>",
+    "dimension": "<svg viewBox=\"0 0 760 340\" role=\"img\" aria-label=\"输入维度 vs sup 误差（sin(sum x)，宽度 32，3 seeds 均值）\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"760\" height=\"340\" fill=\"#fdfcf8\"/>\n<text x=\"380\" y=\"24\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#3a3226\">输入维度 vs sup 误差（sin(sum x)，宽度 32，3 seeds 均值）</text>\n<line x1=\"64\" y1=\"40\" x2=\"64\" y2=\"288\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<line x1=\"64\" y1=\"288\" x2=\"736\" y2=\"288\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<line x1=\"64\" y1=\"288.0\" x2=\"736\" y2=\"288.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"291.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">-0.135</text>\n<line x1=\"64\" y1=\"226.0\" x2=\"736\" y2=\"226.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"229.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">0.369</text>\n<line x1=\"64\" y1=\"164.0\" x2=\"736\" y2=\"164.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"167.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">0.872</text>\n<line x1=\"64\" y1=\"102.0\" x2=\"736\" y2=\"102.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"105.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">1.376</text>\n<line x1=\"64\" y1=\"40.0\" x2=\"736\" y2=\"40.0\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"56\" y=\"43.0\" text-anchor=\"end\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">1.880</text>\n<line x1=\"64.0\" y1=\"40\" x2=\"64.0\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"64.0\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">1</text>\n<line x1=\"138.7\" y1=\"40\" x2=\"138.7\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"138.7\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">2</text>\n<line x1=\"362.7\" y1=\"40\" x2=\"362.7\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"362.7\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">5</text>\n<line x1=\"736.0\" y1=\"40\" x2=\"736.0\" y2=\"288\" stroke=\"#e5ddcc\" stroke-width=\"0.8\"/>\n<text x=\"736.0\" y=\"304\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#6b5d49\">10</text>\n<text x=\"400\" y=\"332\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"11\" fill=\"#6b5d49\">输入维度 n</text>\n<text x=\"16\" y=\"164\" transform=\"rotate(-90 16 164)\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"11\" fill=\"#6b5d49\">sup error</text>\n<polyline points=\"64.0,270.9 138.7,257.6 362.7,212.9 736.0,57.1\" fill=\"none\" stroke=\"#b5651d\" stroke-width=\"2.2\"/>\n<circle cx=\"64.0\" cy=\"270.9\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"138.7\" cy=\"257.6\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"362.7\" cy=\"212.9\" r=\"3.2\" fill=\"#b5651d\"/>\n<circle cx=\"736.0\" cy=\"57.1\" r=\"3.2\" fill=\"#b5651d\"/>\n<line x1=\"72\" y1=\"54\" x2=\"90\" y2=\"54\" stroke=\"#b5651d\" stroke-width=\"2.2\"/>\n<text x=\"96\" y=\"57\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"10\" fill=\"#3a3226\">tanh</text>\n</svg>",
+    "depth": "<svg viewBox=\"0 0 760 320\" role=\"img\" aria-label=\"深度 vs 宽度（参数量接近，3 seeds 均值）\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"760\" height=\"320\" fill=\"#fdfcf8\"/>\n<text x=\"380\" y=\"24\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#3a3226\">深度 vs 宽度（参数量接近，3 seeds 均值）</text>\n<line x1=\"64\" y1=\"40\" x2=\"64\" y2=\"268\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<line x1=\"64\" y1=\"268\" x2=\"736\" y2=\"268\" stroke=\"#8a7a5c\" stroke-width=\"1.2\"/>\n<rect x=\"139.6\" y=\"69.7\" width=\"184.8\" height=\"198.3\" rx=\"3\" fill=\"#b5651d\" opacity=\"0.85\"/>\n<text x=\"232.0\" y=\"63.7\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#3a3226\">0.5007</text>\n<text x=\"232.0\" y=\"284\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"10\" fill=\"#6b5d49\">d1w32</text>\n<rect x=\"475.6\" y=\"165.1\" width=\"184.8\" height=\"102.9\" rx=\"3\" fill=\"#b5651d\" opacity=\"0.85\"/>\n<text x=\"568.0\" y=\"159.1\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\" fill=\"#3a3226\">0.2598</text>\n<text x=\"568.0\" y=\"284\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"10\" fill=\"#6b5d49\">d2w8</text>\n<text x=\"16\" y=\"154\" transform=\"rotate(-90 16 154)\" text-anchor=\"middle\" font-family=\"Noto Sans CJK SC, PingFang SC, sans-serif\" font-size=\"11\" fill=\"#6b5d49\">sup error</text>\n</svg>"
+  }
+}

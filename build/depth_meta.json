@@ -1,0 +1,1603 @@
+{
+  "generated_at": "2026-12-07",
+  "method": "三张样板卡人工标为 L6。其余 47 张检测到 gen_units.py 模板签名（相同标题与填充句），只标 L1 done、L3 partial，L2/L4/L5/L6 missing。done 的标准是该层有独立小节且达到该层标准。",
+  "total_cards": 50,
+  "template_cards": 47,
+  "depth_counts": {
+    "L6": 3,
+    "L1": 47
+  },
+  "layer_counts": {
+    "L1": {
+      "done": 50,
+      "partial": 0,
+      "missing": 0
+    },
+    "L2": {
+      "done": 3,
+      "partial": 0,
+      "missing": 47
+    },
+    "L3": {
+      "done": 3,
+      "partial": 47,
+      "missing": 0
+    },
+    "L4": {
+      "done": 3,
+      "partial": 0,
+      "missing": 47
+    },
+    "L5": {
+      "done": 3,
+      "partial": 0,
+      "missing": 47
+    },
+    "L6": {
+      "done": 3,
+      "partial": 0,
+      "missing": 47
+    }
+  },
+  "cards": {
+    "alg-universal-approx": {
+      "depth": "L6",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "L1 小节：紧集 K、C(K)、sup 范数、S_N 的定义与「存在 vs 学习」的区分"
+        },
+        "L2": {
+          "status": "done",
+          "evidence": "L2 小节：判别性定义、Cybenko 定理、Hahn-Banach/Riesz 四步证明、sigmoidal 引理"
+        },
+        "L3": {
+          "status": "done",
+          "evidence": "L3 小节：Barron 随机脊构造、随机特征闭式解、全参数优化三条路线"
+        },
+        "L4": {
+          "status": "done",
+          "evidence": "L4 小节：ERM 目标、前向/反向伪代码、非凸/NTK/特征学习缺口"
+        },
+        "L5": {
+          "status": "done",
+          "evidence": "L5 小节：参数计数、Barron 速率、Lipschitz 下界、优化/样本/硬件五类复杂度表"
+        },
+        "L6": {
+          "status": "done",
+          "evidence": "L6 小节：42 组 CPU 实验 + 4 张表 + 4 张 SVG 图 + 失败分析 + 局限声明"
+        }
+      },
+      "experiments": [
+        "experiments/uat/uat_exp.py",
+        "experiments/uat/uat_results.json"
+      ],
+      "note": "L6 研究卡：六层齐全，实验为本站纯 Python 小规模实验，不是论文复现。"
+    },
+    "alg-ntk-kernel": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-deep-relu-approx": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-forward-diffusion": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-reverse-denoising": {
+      "depth": "L6",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "L1 小节：前向马尔可夫链、反向链、三个对象（前向条件/边缘/后验）的区分"
+        },
+        "L2": {
+          "status": "done",
+          "evidence": "L2 小节：前向边缘闭式、后验配方、ELBO 三项、噪声预测参数化与简化损失"
+        },
+        "L3": {
+          "status": "done",
+          "evidence": "L3 小节：U-Net/时间嵌入、反向采样公式、DDIM/Score SDE、Stable Diffusion 四层系统"
+        },
+        "L4": {
+          "status": "done",
+          "evidence": "L4 小节：训练循环伪代码、EMA、损失加权、数值范围、采样稳定性"
+        },
+        "L5": {
+          "status": "done",
+          "evidence": "L5 小节：训练一步 vs 采样 T 次、DDIM/蒸馏、三本账（训练/采样/显存）"
+        },
+        "L6": {
+          "status": "done",
+          "evidence": "L6 小节：1D 双峰实验 + 公式一致性表 + 采样统计 + 直方图 + 噪声曲线 + 失败分析"
+        }
+      },
+      "experiments": [
+        "experiments/ddpm/ddpm_toy.py",
+        "experiments/ddpm/ddpm_results.json"
+      ],
+      "note": "L6 研究卡：六层齐全，实验是 1D 玩具，不是图像生成复现。"
+    },
+    "alg-score-matching": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-schrodinger-bridge": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-neural-ode-adjoint": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-pinn-residual": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-symplectic-integrator": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-koopman-embedding": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-selective-scan": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-ssm-scan": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-group-conv": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-egnn-message": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-wgan-critic": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-sinkhorn": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-spectral-conv": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-deeponet": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-kan-spline": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-he-init": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-dropout": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-batchnorm": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-residual": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-layernorm": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-depthwise": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-patch-embed": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-convnext-block": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-scaled-dot-attention": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-linear-attention-kernel": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-sparse-window": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-topk-moe": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-vae-reparam": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-gan-minimax": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-flow-matching-regression": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-rectified-straighten": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-consistency-distill": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-ddim-sampling": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-magnitude-pruning": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-gptq-layerwise": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-lora-adapter": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-tvm-schedule": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-triton-gemm": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-flash-tiling": {
+      "depth": "L6",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "L1 小节：S/P/O 公式、N×N 中间矩阵、SRAM 容量与 HBM 带宽瓶颈"
+        },
+        "L2": {
+          "status": "done",
+          "evidence": "L2 小节：行 softmax、在线 softmax 三元组递推、归纳证明精确性"
+        },
+        "L3": {
+          "status": "done",
+          "evidence": "L3 小节：分块 kernel 四步、因果掩码、反向重计算、kernel 融合、Tensor Core"
+        },
+        "L4": {
+          "status": "done",
+          "evidence": "L4 小节：不改变学习目标/梯度，只改变 IO；与稀疏/低秩/线性注意力的区别"
+        },
+        "L5": {
+          "status": "done",
+          "evidence": "L5 小节：FLOPs 不变、HBM 中间矩阵为 0、简化流量模型、SRAM 约束"
+        },
+        "L6": {
+          "status": "done",
+          "evidence": "L6 小节：CPU 模拟精确性（6.7e-16）+ IO 计数表 + IO 图 + 失败分析"
+        }
+      },
+      "experiments": [
+        "experiments/flash/flash_sim.py",
+        "experiments/flash/flash_results.json"
+      ],
+      "note": "L6 研究卡：六层齐全，实验是 CPU 模拟，不是 GPU 基准。"
+    },
+    "alg-paged-kv": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-tensor-parallel": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-radix-attention": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-roofline-analysis": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-fp8-mixed": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    },
+    "alg-dualpipe": {
+      "depth": "L1",
+      "layers": {
+        "L1": {
+          "status": "done",
+          "evidence": "problem 字段给出该算法的数学问题/痛点；正文有对应小节"
+        },
+        "L2": {
+          "status": "missing",
+          "evidence": "没有假设-定理-证明结构；正文中的『定理』只是模板提及"
+        },
+        "L3": {
+          "status": "partial",
+          "evidence": "idea/flow 给出构造思路与流程，但没有完整伪代码、数值稳定性与边界条件分析"
+        },
+        "L4": {
+          "status": "missing",
+          "evidence": "没有训练目标推导、梯度计算与收敛分析；『训练/梯度』段落是通用模板"
+        },
+        "L5": {
+          "status": "missing",
+          "evidence": "没有区分函数类、范数、误差定义、常数与维度的复杂度分析；『复杂度与四本账』是通用模板"
+        },
+        "L6": {
+          "status": "missing",
+          "evidence": "没有本站可运行代码与结果文件；正文中的『实验』是通用模板段落"
+        }
+      },
+      "experiments": [],
+      "note": "模板生成卡：只有 L1 问题 + L3 流程概要；L2/L4/L5/L6 未完成，正文中的『复杂度』『实验』『多视角』段落是 gen_units.py 的通用模板，不计入覆盖率。"
+    }
+  }
+}

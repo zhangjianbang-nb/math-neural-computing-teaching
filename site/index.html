@@ -85,6 +85,10 @@ nav{flex:1;overflow:auto;padding:0 4px}
 .chip.green{background:var(--ok-soft);color:var(--ok);border-color:#cde9d5}
 .chip.red{background:var(--bad-soft);color:var(--bad);border-color:#f3caca}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.layer-chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:1px 7px;border-radius:6px;background:#f1efe8;color:#6b7280;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.layer-chip.green{background:var(--ok-soft);color:var(--ok);border-color:#cde9d5}
+.layer-chip.amber{background:var(--amber-soft);color:var(--amber);border-color:#f3ddba}
+.layer-row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
 .card-top .chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 /* ---------- cards / grids ---------- */
@@ -383,7 +387,9 @@ var NAV = [
   ['story','入门故事','07'],
   ['theory','理论深入','08'],
   ['deepdive','论文精读','09'],
-  ['exam','考试与练习','10']
+  ['exam','考试与练习','10'],
+  ['research','研究训练','11'],
+  ['questions','研究问题库','12']
 ];
 
 var PKEY = 'ait-progress:' + ((D && D.domain && D.domain.name_en) || 'domain');
@@ -428,6 +434,20 @@ function section(title,body,cls){
 }
 function longSec(x){
   return (x&&x.long_html)?'<section class="section long-form">'+x.long_html+'</section>':'';
+}
+var LAYER_NAMES={L1:'数学问题',L2:'定理证明',L3:'构造方法',L4:'学习算法',L5:'复杂度',L6:'实验验证'};
+function layerBadges(a){
+  var L=(a&&a.layers)||{}, keys=['L1','L2','L3','L4','L5','L6'], done=0, part=0;
+  var html=keys.map(function(k){
+    var st=(L[k]&&L[k].status)||'missing';
+    if(st==='done') done++;
+    if(st==='partial') part++;
+    var cls=st==='done'?'green':(st==='partial'?'amber':'gray');
+    var mark=st==='done'?'●':(st==='partial'?'◐':'○');
+    var ev=(L[k]&&L[k].evidence)||'';
+    return '<span class="layer-chip '+cls+'" title="'+esc(k+' '+LAYER_NAMES[k]+'：'+ev)+'">'+mark+' '+k+'</span>';
+  }).join('');
+  return {html:html,done:done,partial:part};
 }
 function listSection(title,items,cls){
   var a=arr(items).filter(Boolean); if(!a.length) return '';
@@ -501,7 +521,7 @@ function renderMath(){
   if(!window.renderMathInElement) return;
   try{
     window.renderMathInElement(view,{
-      delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],
+      delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],
       throwOnError:false, ignoredTags:['script','noscript','style','textarea','pre','code']
     });
   }catch(e){}
@@ -681,6 +701,7 @@ function route(){
   afterRender();
   // 顶栏全局搜索回车后要立刻按 state.search 过滤，而不是等用户再敲一次
   if(page==='papers'||page==='algos'){ applyFilters(); }
+  if(page==='questions'){ applyQuestionFilters(); }
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -818,10 +839,15 @@ PAGES.algos=function(id){
   if(id){
     var a=byId(D.algorithms,id);
     if(!a) return notFound('算法',id);
+    var lb=layerBadges(a);
     var flow=arr(a.flow).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+    var expLinks=arr(a.experiments).map(function(p){return '<li><code>'+esc(p)+'</code></li>';}).join('');
     return '<a class="backlink" href="#/algos">← 返回算法库</a>'+
-      '<div class="detail-head"><div class="tag-row">'+chip(a.year,'amber')+chip(a.tier==='classic'?'经典算法':'近年算法','blue')+chip(dirName(a.direction),'gray')+'</div>'+
-      '<h1>'+esc(a.name||id)+'</h1></div>'+
+      '<div class="detail-head"><div class="tag-row">'+chip(a.year,'amber')+chip(a.tier==='classic'?'经典算法':'近年算法','blue')+chip(dirName(a.direction),'gray')+
+        chip('六层覆盖 '+lb.done+'/6', lb.done>=5?'green':'amber')+'</div>'+
+      '<h1>'+esc(a.name||id)+'</h1>'+
+      '<div class="layer-row">'+lb.html+'</div>'+
+      '<div class="note">'+esc(a.depth_note||'')+'</div></div>'+
       section('解决的问题',a.problem)+
       section('核心思想',a.idea)+
       section('工作原理',a.how)+
@@ -831,6 +857,7 @@ PAGES.algos=function(id){
         arr(a.pros).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'+
         '<div><h2>不足</h2><ul class="bullets">'+arr(a.cons).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div></div></section>'+
       longSec(a)+
+      (expLinks?'<section class="section"><h2>可复现实验</h2><ul class="bullets">'+expLinks+'</ul></section>':'')+
       '<section class="section"><h2>相关论文</h2><ul class="bullets">'+
         arr(a.papers).map(function(p){return '<li>'+link('#/papers/'+p,paperTitle(p))+'</li>';}).join('')+'</ul></section>'+
       (arr(a.successors).length?'<section class="section"><h2>后续改进</h2><div class="chips">'+
@@ -840,12 +867,14 @@ PAGES.algos=function(id){
   var years=Array.from(new Set(arr(D.algorithms).map(function(a){return a.year;}))).sort();
   var yearOpts='<option value="">全部年份</option>'+years.map(function(y){return '<option value="'+y+'"'+(String(y)===state.algoYear?' selected':'')+'>'+y+'</option>';}).join('');
   var cards=arr(D.algorithms).map(function(a){
+    var lb=layerBadges(a);
     return '<a class="card" data-algo-card data-dir="'+esc(a.direction)+'" data-tier="'+esc(a.tier)+'" data-year="'+esc(a.year)+'" data-text="'+esc((a.name||'')+' '+(a.idea||'')+' '+(a.problem||''))+' " href="#/algos/'+a.id+'">'+
       '<div class="card-top">'+chip(a.year,'amber')+chip(a.tier==='classic'?'经典':'近年',a.tier==='classic'?'blue':'green')+'</div>'+
       '<h3>'+esc(a.name||a.id)+'</h3><p class="clamp">'+esc(a.idea||'')+'</p>'+
-      '<div class="meta"><span>'+esc(dirName(a.direction))+'</span><span>后继 '+arr(a.successors).length+'</span></div></a>';
+      '<div class="meta"><span>'+esc(dirName(a.direction))+'</span><span>六层 '+lb.done+'/6</span></div></a>';
   }).join('');
-  return '<div class="detail-head"><h1>经典算法库</h1><div class="sub">每个算法回答：解决什么问题、核心思想、流程、公式、优劣与后继。</div></div>'+
+  return '<div class="detail-head"><h1>经典算法库</h1><div class="sub">每个算法回答：解决什么问题、核心思想、流程、公式、优劣与后继。六层徽章显示该卡的完成度，不把模板段落算成推导或实验。</div></div>'+
+    '<div class="callout warn"><b>覆盖率披露。</b>50 张卡中只有 3 张是完整的 L6 研究卡（UAT、DDPM 反向去噪、FlashAttention 分块），其余 47 张是 gen_units.py 模板生成的压缩版：有 L1 问题与 L3 流程概要，L2 定理、L4 学习算法、L5 复杂度、L6 实验均未完成。列表里的「六层 x/6」按 done 计数，◐ 只表示有相关内容但没有达到该层标准。</div>'+
     '<div class="filters">'+
       '<input id="algo-q" type="search" placeholder="搜索算法名称/思想" value="'+esc(state.search)+'" aria-label="搜索算法">'+
       '<select id="algo-dir" aria-label="按方向筛选算法">'+dirOpts+'</select>'+
@@ -885,6 +914,7 @@ PAGES.papers=function(id){
     var selfCheck=listSection('自测问题',p.self_check);
     return '<a class="backlink" href="#/papers">← 返回论文库</a>'+
       '<div class="detail-head"><div class="tag-row">'+typeChip(p.type)+chip(p.year,'amber')+chip(dirName(p.direction),'gray')+
+        chip(p.level_label||'L1 摘要级','amber')+
         (p.verified?chip('已核验','green'):chip('未核验','red'))+'</div>'+
       '<h1>'+esc(p.title||id)+'</h1>'+
       '<div class="sub">'+esc(arr(p.authors).slice(0,6).join('、'))+(arr(p.authors).length>6?' et al.':'')+' · '+esc(p.venue||'')+'</div>'+
@@ -922,14 +952,15 @@ PAGES.papers=function(id){
   var yearOpts='<option value="">全部年份</option>'+years.map(function(y){return '<option value="'+y+'"'+(String(y)===state.paperYear?' selected':'')+'>'+y+'</option>';}).join('');
   var cards=arr(D.papers).map(function(p){
     return '<a class="card" data-paper-card data-dir="'+esc(p.direction)+'" data-type="'+esc(p.type)+'" data-year="'+esc(p.year)+'" data-text="'+esc((p.title||'')+' '+(p.title_zh||'')+' '+(p.authors||[]).join(' ')+' '+(p.core_idea||''))+' " href="#/papers/'+p.id+'">'+
-      '<div class="card-top">'+typeChip(p.type)+chip(p.year,'amber')+'</div>'+
+      '<div class="card-top">'+typeChip(p.type)+chip(p.year,'amber')+chip(p.level||'L1','gray')+'</div>'+
       '<h3>'+esc(p.title||p.id)+'</h3>'+
       (p.title_zh?'<div class="zh-title">'+esc(p.title_zh)+'</div>':'')+
       '<p class="clamp">'+esc(p.core_idea||p.summary||'')+'</p>'+
       '<div class="meta"><span>'+esc(dirName(p.direction))+'</span><span>'+esc(p.venue||'')+'</span>'+
         (p.verified?'<span class="chip green">已核验</span>':'')+'</div></a>';
   }).join('');
-  return '<div class="detail-head"><h1>论文知识库</h1><div class="sub">按方向 / 年份 / 类型筛选；点开是 10 个固定栏目的摘要级结构化导读，阅读级别与核验状态逐篇标注。</div></div>'+
+  return '<div class="detail-head"><h1>论文知识库</h1><div class="sub">按方向 / 年份 / 类型筛选；点开是 10 个固定栏目的结构化导读，阅读级别与核验状态逐篇标注。</div></div>'+
+    '<div class="callout warn"><b>阅读级别披露。</b>本站 64 篇全部为 <b>L1 摘要级</b>：事实来自标题、venue、摘要与 OpenAlex 元数据，没有逐节读全文。L2 阅读级要求核对假设、定义与推导；L3 复现级要求独立实现并通过实验。当前 L2/L3 数量均为 0，页内的「方法走查」「伪代码」是通用示例或推演，不能当作论文的实验设置。</div>'+
     '<div class="filters">'+
       '<input id="paper-q" type="search" placeholder="搜索标题/作者/核心思想" value="'+esc(state.search)+'" aria-label="搜索论文">'+
       '<select id="paper-dir" aria-label="按方向筛选论文">'+dirOpts+'</select>'+
@@ -1248,6 +1279,64 @@ PAGES.exam=function(){
     '<div class="empty" id="exam-empty" hidden>没有符合当前层级与模块的题目。放宽筛选条件再试。</div>';
 };
 
+PAGES.research=function(id){
+  var R=D.research||((D.appendix||{}).research)||{}, secs=arr(R.sections), cur=null;
+  for(var i=0;i<secs.length;i++){ if(secs[i].id===id) cur=secs[i]; }
+  var sub=secs.map(function(s){
+    return link('#/research/'+s.id,s.title,s.id===id?'chip blue':'chip');
+  }).join('');
+  if(id && !cur) return notFound('研究训练',id);
+  if(!cur){
+    var cards=secs.map(function(s,i){
+      return linkHtml('#/research/'+s.id,
+        '<div class="card-top"><span class="muted small">专题 '+String(i+1).padStart(2,'0')+'</span></div>'+
+        '<h3>'+esc(s.title)+'</h3><p class="clamp">'+esc(s.summary||'')+'</p>','card');
+    }).join('');
+    return '<div class="detail-head"><h1>'+esc(R.title||'研究训练')+'</h1><div class="sub">'+esc(R.subtitle||'')+'</div></div>'+
+      '<div class="chips">'+sub+'</div>'+
+      '<section class="section long-form">'+(R.intro_html||'')+'</section>'+
+      '<section class="section"><h2>六个专题</h2><div class="grid">'+cards+'</div></section>';
+  }
+  return '<a class="backlink" href="#/research">← 研究训练总览</a>'+
+    '<div class="detail-head"><h1>'+esc(cur.title)+'</h1><div class="sub">'+esc(cur.summary||'')+'</div></div>'+
+    '<div class="chips">'+sub+'</div>'+
+    '<section class="section long-form">'+(cur.long_html||'')+'</section>';
+};
+
+PAGES.questions=function(){
+  var Q=D.questions||((D.appendix||{}).questions)||{}, items=arr(Q.items);
+  var areas=Array.from(new Set(items.map(function(x){return x.area;})));
+  var statuses=Array.from(new Set(items.map(function(x){return x.status;})));
+  var areaOpts='<option value="">全部方向</option>'+areas.map(function(a){return '<option value="'+esc(a)+'">'+esc(a)+'</option>';}).join('');
+  var stOpts='<option value="">全部状态</option>'+statuses.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join('');
+  var cards=items.map(function(x){
+    var algs=arr(x.related_algorithms).map(function(a){return link('#/algos/'+a,algName(a),'chip blue');}).join('');
+    var mets=arr(x.metrics).map(function(m){return chip(m,'gray');}).join('');
+    var cls=x.status==='已有初步证据'?'green':(x.status==='进行中'?'amber':'gray');
+    return '<article class="qcard" data-rq data-area="'+esc(x.area)+'" data-status="'+esc(x.status)+'" data-text="'+esc((x.title||'')+' '+(x.gap||'')+' '+(x.hypothesis||''))+'">'+
+      '<div class="tag-row">'+chip(x.area,'blue')+chip(x.status,cls)+'<span class="muted small">'+esc(x.id)+'</span></div>'+
+      '<h3>'+esc(x.title)+'</h3>'+
+      '<p class="prose"><b>缺口：</b>'+esc(x.gap)+'</p>'+
+      '<p class="prose"><b>假设：</b>'+esc(x.hypothesis)+'</p>'+
+      '<p class="prose"><b>实验：</b>'+esc(x.experiment)+'</p>'+
+      '<div class="chips">'+mets+'</div>'+
+      '<div class="callout warn"><b>否证条件：</b>'+esc(x.falsify)+'</div>'+
+      (algs?'<div class="chips">'+algs+'</div>':'')+
+      (x.evidence?'<p class="note">现有证据：'+esc(x.evidence)+'</p>':'')+
+      '</article>';
+  }).join('');
+  return '<div class="detail-head"><h1>研究问题库</h1><div class="sub">'+items.length+' 条可证伪问题。每条都有缺口、假设、实验、指标与否证条件；没有否证条件的不入库。</div></div>'+
+    '<section class="section long-form">'+(Q.intro_html||'')+'</section>'+
+    '<div class="filters">'+
+      '<input id="rq-q" type="search" placeholder="搜索问题/缺口/假设" aria-label="搜索研究问题">'+
+      '<select id="rq-area" aria-label="按方向筛选研究问题">'+areaOpts+'</select>'+
+      '<select id="rq-status" aria-label="按状态筛选研究问题">'+stOpts+'</select>'+
+      '<span class="count" id="rq-count">'+items.length+' 条</span>'+
+    '</div>'+
+    '<div id="rq-list">'+cards+'</div>'+
+    '<div class="empty" id="rq-empty" hidden>没有符合条件的问题。放宽筛选条件再试。</div>';
+};
+
 /* ---------- interactions ---------- */
 document.addEventListener('click',function(e){
   var t=e.target;
@@ -1306,6 +1395,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('input',function(e){
   var t=e.target;
   if(t.id==='paper-q'||t.id==='algo-q'){ state.search=t.value; saveState(); applyFilters(); }
+  if(t.id==='rq-q'){ applyQuestionFilters(); }
   if(t.id==='exam-level'||t.id==='exam-module'){ applyExamFilters(); }
   if(t.hasAttribute && t.hasAttribute('data-draft')){ try{ localStorage.setItem('ait-draft:'+t.getAttribute('data-draft'), t.value); }catch(err){} }
 });
@@ -1323,6 +1413,7 @@ document.addEventListener('change',function(e){
   if(t.id==='paper-dir'||t.id==='paper-type'||t.id==='paper-year'){ applyFilters(); }
   if(t.id==='algo-dir'||t.id==='algo-tier'||t.id==='algo-year'){ applyFilters(); }
   if(t.id==='exam-level'||t.id==='exam-module'){ applyExamFilters(); }
+  if(t.id==='rq-area'||t.id==='rq-status'){ applyQuestionFilters(); }
 });
 
 function applyFilters(){
@@ -1358,6 +1449,19 @@ function applyFilters(){
     var cnt2=document.getElementById('algo-count'); if(cnt2) cnt2.textContent=n2+' 个';
     var ae=document.getElementById('algo-empty'); if(ae) ae.hidden=n2>0;
   }
+}
+function applyQuestionFilters(){
+  var q=(document.getElementById('rq-q')||{}).value||'';
+  var area=(document.getElementById('rq-area')||{}).value||'';
+  var st=(document.getElementById('rq-status')||{}).value||'';
+  var n=0;
+  document.querySelectorAll('[data-rq]').forEach(function(c){
+    var ok=(!q||(c.getAttribute('data-text')||'').toLowerCase().indexOf(q.toLowerCase())>=0) &&
+      (!area||c.getAttribute('data-area')===area) && (!st||c.getAttribute('data-status')===st);
+    c.style.display=ok?'':'none'; if(ok)n++;
+  });
+  var cnt=document.getElementById('rq-count'); if(cnt) cnt.textContent=n+' 条';
+  var ee=document.getElementById('rq-empty'); if(ee) ee.hidden=n>0;
 }
 function applyExamFilters(){
   var level=(document.getElementById('exam-level')||{}).value||'';

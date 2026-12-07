@@ -14,9 +14,13 @@ L1 只用于试水草稿，不得称为交付。
 ## 目录
 
 ```
+build/       生成器：build_data.py 汇总 JSON，render_deep.py 渲染六层卡
+content/     长文正文：algs/<id>/long.html、papers/<id>/long.html、research/、questions/
+experiments/ 纯 Python 实验与单元测试（UAT / DDPM / FlashAttention）
 research/    检索台账、逐篇笔记、ChatGPT 评审归档
 teaching/    故事/理论/题库的人读稿
 site/        index.html + data/*.json（唯一真源）+ bundle.js
+shots/       视觉验收截图
 ```
 
 ## 执行顺序（不许跳阶段）
@@ -120,4 +124,59 @@ node ~/.zcode/skills/ai-domain-research-and-teaching/scripts/e2e_site.js site
   - 没有独立内容评审分数，也没有 ChatGPT 外部评审；`summary.json` 与 `coverage.json` 已如实记录。
   - 首屏需加载约 12 MB 的 `bundle.js`（gzip 后约 2.3 MB），冷启动在网络较慢时会有等待。
 
+### 第 3 轮（2026-12-07）：从知识组织转向研究项目
+
+本轮不追求把 414 万字符扩到 1000 万，而是把核心算法做成“可验证的研究对象”，并补齐研究训练体系。
+
+- 机检：`verify_site.py --phase all` 通过，0 error / 0 warning；全站可见正文 **4,162,024** 字符。
+- 实验单测：`python3 -m unittest discover -s experiments/tests -v`，8/8 OK。
+
+**1. 三张 L6 六层研究卡**
+
+| 卡 | L1 数学问题 | L2 严格推导 | L3 构造 | L4 学习算法 | L5 复杂度 | L6 实验 |
+|---|---|---|---|---|---|---|
+| Sigmoid 叠加通用逼近 | 函数空间稠密性 | Cybenko 判别性 + Hahn-Banach + Riesz | Barron 随机脊 / 随机特征 / 全参数 | ERM + 反向传播 + NTK 缺口 | 五类复杂度分开 | 42 组 CPU 实验 |
+| 反向去噪采样（DDPM） | 潜变量概率模型 | 前向边缘 / 后验 / ELBO / 噪声参数化 | U-Net / 采样器 / Stable Diffusion | 训练循环 + EMA | 训练一次、采样 T 次 | 1D 双峰实验 |
+| FlashAttention 分块 | IO 瓶颈 | 在线 softmax 精确递推与归纳证明 | 分块 kernel / 反向重计算 | 不改变学习目标 | FLOPs 不变、HBM 下降 | CPU 精确性 + IO 计数 |
+
+三张卡的 L1–L5 依据公开论文整理，L6 是本站 Mac CPU、纯 Python 实验，**不是 GPU 基准，也不是论文复现**；每张卡顶部有口径披露，末尾有“这个实验没有证明什么”。
+
+**2. 论文分级披露**
+
+- 64/64 论文为 `abstract_only`，页面统一标为 **L1 摘要级**；L2 阅读级、L3 复现级当前为 0。
+- 修正 Cybenko 1989 条目：证明结构是“判别性条件 + Hahn-Banach + Riesz 表示”，不是“对目标函数做积分表示再弱测量收敛”；`fields.json` 与 `long.html` 已同步改写。
+
+**3. 覆盖率诚实标注**
+
+- 50 张算法卡中，**3 张 L6 六层齐全**；其余 47 张仍是压缩版模板卡，L1 done、L3 partial、L2/L4/L5/L6 missing。
+- 算法列表页有黄色横幅说明；每张卡的详情页显示 L1–L6 徽章与 `depth_note`，模板段落不计入深度。
+
+**4. 研究训练与问题库**
+
+- 新增「研究训练」导航（11）与「研究问题库」（12），共 6 个子页：
+  - 七阶段与项目制训练：三概念（数学正确 / 算法有效 / 网络可学）、DDPM 主线、四层数学知识、8 项目、10 交付物、10 验收、3 工作流。
+  - 算法实验体系：六步流程、五类假设、七类实验、数学-实验映射、代码结构、最小 ODE 平台、10 问清单、失败分类。
+  - 算法创新方法：六类创新、五问评审、三级贡献、六模块工作台、8 周计划、研究卡字段。
+  - ARB 算法研究基准：M1–M8、100 分评分、四个独立指标、9 领域分类、仓库结构、三层记忆、A/B/C/D 对照、MVP 五篇。
+  - AI 思想史与数学主线：十阶段、12 条数学→AI 主线、三个推导例子、五层研究地图、12 个月路线、八问模板。
+  - 数学专题：蒸馏与训练：KL/温度/函数-动力学-分布三层、六门数学、训练方法的五个设计维度与统一抽象。
+- 研究问题库收录 **19 条可证伪问题**，每条含缺口、假设、实验、指标、否证条件、状态与关联算法/论文；支持关键词、领域、状态筛选。
+
+**5. 复现命令**
+
+```bash
+python3 build/render_deep.py                 # 渲染三张六层卡
+python3 build/make_depth_meta.py             # 重算 L1-L6 覆盖率
+python3 build/build_data.py                  # 汇总 site/data/*.json
+python3 ~/.zcode/skills/ai-domain-research-and-teaching/scripts/bundle_data.py --site site
+python3 ~/.zcode/skills/ai-domain-research-and-teaching/scripts/verify_site.py --site site --profile L3 --phase all
+python3 -m unittest discover -s experiments/tests -v
+```
+
+**6. 本轮仍未做**
+
+- 47 张模板卡没有逐张重写为六层卡；当前只做诚实标注，不冒充深度。
+- 没有 GPU 实验、没有图像生成复现、没有多种子显著性检验；三张卡的 L6 都是 CPU 小规模验证。
+- 64 篇论文仍是摘要级，方法走查与实验分析是教学推演，不能替代原文。
+- 没有独立双代理评分与 ChatGPT 外部评审；本轮以机检 + 主控视觉验收为准，不宣称“双评审通过”。
 

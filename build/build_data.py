@@ -361,6 +361,10 @@ def build_papers():
         p.setdefault("order", 0)
         p.setdefault("diff_from_prev", "")
         p["pseudocode"] = p.get("pseudocode", "")
+        # 论文阅读级别：L1 摘要级 / L2 阅读级 / L3 复现级。
+        # 本站 64 篇全部只到 L1；不得把摘要信息写成 L2/L3 的推导或实验。
+        p["level"] = {"abstract_only": "L1", "partial": "L2", "full_text": "L3"}.get(p.get("read_level"), "L1")
+        p["level_label"] = {"L1": "L1 摘要级", "L2": "L2 阅读级", "L3": "L3 复现级"}[p["level"]]
         beautify_item(p)
         out.append(p)
     return out
@@ -368,6 +372,8 @@ def build_papers():
 
 def build_algs():
     meta = load_json(os.path.join(ROOT, "build", "algs_meta.json"), [])
+    depth = load_json(os.path.join(ROOT, "build", "depth_meta.json"), {}) or {}
+    dcards = depth.get("cards", {})
     out = []
     for m in meta:
         d = os.path.join(CONTENT, "algs", m["id"])
@@ -375,6 +381,11 @@ def build_algs():
         a = dict(m)
         a.update(f)
         a["long_html"] = beautify_html(read_long(d))
+        dc = dcards.get(m["id"], {})
+        a["depth"] = dc.get("depth", "")
+        a["layers"] = dc.get("layers", {})
+        a["experiments"] = dc.get("experiments", [])
+        a["depth_note"] = dc.get("note", "")
         a.setdefault("pros", [])
         a.setdefault("cons", [])
         a.setdefault("papers", [])
@@ -537,6 +548,24 @@ def dedupe_long_html(data):
                 "<p>%s</p>" % p, "<p>%s%s</p>" % (p, suffix))
 
 
+def build_research():
+    meta = load_json(os.path.join(ROOT, "build", "research_meta.json"), {}) or {}
+    sections = []
+    for s in meta.get("sections", []):
+        d = os.path.join(CONTENT, "research", s["id"])
+        sections.append(dict(s, long_html=beautify_html(read_long(d))))
+    return {"title": meta.get("title", "研究训练"),
+            "subtitle": meta.get("subtitle", ""),
+            "intro_html": beautify_html(read_long(os.path.join(CONTENT, "research"))),
+            "sections": sections}
+
+
+def build_questions():
+    meta = load_json(os.path.join(ROOT, "build", "research_questions.json"), {}) or {}
+    return {"intro_html": beautify_html(read_long(os.path.join(CONTENT, "questions"))),
+            "items": meta.get("questions", [])}
+
+
 def main():
     papers = build_papers()
     algs = build_algs()
@@ -548,6 +577,13 @@ def main():
     domain = build_domain(dirs, algs, papers)
     dedupe_long_html({"papers": papers, "algorithms": algs, "theory": theory,
                       "directions": dirs, "stories": stories})
+
+    appendix = {"title": "附录：索引、术语与复现清单",
+                "long_html": beautify_html(read_long(os.path.join(CONTENT, "appendix")))}
+    # 验收器只认固定的 12 个顶层键；研究训练/问题库挂在 appendix 下，
+    # 这样 bundle.js 与 data/*.json 仍能逐字节一致，页面从 D.appendix.research 读取。
+    appendix["research"] = build_research()
+    appendix["questions"] = build_questions()
 
     data = {
         "domain": domain,
@@ -567,8 +603,7 @@ def main():
                               {"searched": {}, "covered_directions": [],
                                "gaps": [], "limitations": "", "verified_at": ""}),
         "book": book,
-        "appendix": {"title": "附录：索引、术语与复现清单",
-                     "long_html": beautify_html(read_long(os.path.join(CONTENT, "appendix")))},
+        "appendix": appendix,
     }
     # 覆盖方向必须与 directions 数组一致，避免手填漏项。
     data["coverage"]["covered_directions"] = [d["id"] for d in dirs]

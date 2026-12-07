@@ -1,0 +1,148 @@
+<p class="lead">这一页把两组经常被讲成「技巧」的内容还原成数学：蒸馏到底在逼近什么（分布、函数还是动力学），以及训练方法的多样性到底来自哪些设计维度。两组的共同点是：先写清学习对象与监督信号，再谈损失函数。</p>
+
+<h3>一、蒸馏的数学本质：逼近一个目标分布</h3>
+<p>教师 \(p_T(y\mid x)\)，学生 \(p_S(y\mid x;\theta)\)，蒸馏的目标是</p>
+<div class="formula">\[
+\min_\theta\ \mathbb E_{x\sim p(x)}\left[D\left(p_T(y\mid x)\,\|\,p_S(y\mid x;\theta)\right)\right].
+\]</div>
+<p>最经典的选择是 KL：</p>
+<div class="formula">\[
+D_{\mathrm{KL}}(P\|Q)=\sum_y P(y)\log\frac{P(y)}{Q(y)},\qquad
+L_{\mathrm{KD}}=\mathbb E_x\left[\sum_y p_T(y\mid x)\log\frac{p_T(y\mid x)}{p_S(y\mid x)}\right].
+\]</div>
+<p>教师固定，第一项与 \(\theta\) 无关，所以</p>
+<div class="formula">\[
+L_{\mathrm{KD}}=-\mathbb E_x\sum_y p_T(y\mid x)\log p_S(y\mid x)+\text{constant}.
+\]</div>
+<p>也就是说：<b>蒸馏就是让学生最小化教师分布下的交叉熵</b>。它与普通监督学习的区别不在优化器，而在监督信号：</p>
+<table class="mini"><thead><tr><th></th><th>普通监督学习</th><th>知识蒸馏</th></tr></thead><tbody>
+<tr><td>学习目标</td><td>真实标签</td><td>教师输出</td></tr>
+<tr><td>标签形态</td><td>one-hot</td><td>soft label</td></tr>
+<tr><td>学到的规律</td><td>数据标注规律</td><td>教师的预测行为</td></tr>
+<tr><td>目标来源</td><td>数据标签</td><td>教师模型</td></tr>
+</tbody></table>
+<p>Soft label 的价值在于类别关系：教师输出 \([0.70,0.25,0.05]\) 不只说「是猫」，还说「猫与狗比猫与汽车更近」。但它是教师的知识载体，不代表真实世界的全部知识；教师犯错，学生也会学错。</p>
+
+<h3>二、温度：为什么需要 \(T\)，为什么梯度要乘 \(T^2\)</h3>
+<div class="formula">\[
+p_i=\frac{\exp(z_i/T)}{\sum_j\exp(z_j/T)}.
+\]</div>
+<p>低温让分布更尖，高温让分布更平、保留更多类别关系。经典蒸馏损失写作</p>
+<div class="formula">\[
+L_{\mathrm{KD}}=T^2\,D_{\mathrm{KL}}\left(p_T^{(T)}\,\|\,p_S^{(T)}\right).
+\]</div>
+<p>\(T^2\) 是补偿：softmax 对 logit 的梯度大约按 \(1/T\) 缩放，乘 \(T^2\) 让不同温度下的梯度尺度可比。注意这是经典分类蒸馏的写法；生成模型蒸馏的「温度」常指采样噪声/guidance，不是同一个东西。</p>
+
+<h3>三、从分布蒸馏到函数蒸馏</h3>
+<p>教师是复杂函数 \(f_T:\mathcal X\to\mathcal Y\)，学生是 \(f_S(\cdot;\theta)\)：</p>
+<div class="formula">\[
+\min_\theta\ \mathbb E_{x\sim p(x)}\left[\|f_T(x)-f_S(x;\theta)\|^2\right].
+\]</div>
+<p>例如 100 层教师、20 层学生，学生逼近教师的中间层特征。这里要区分：输出相似不等于内部计算相同；函数逼近不等于学到了教师的全部知识。特征蒸馏、注意力蒸馏、关系蒸馏都是在选择不同的「被逼近对象」。</p>
+
+<h3>四、信息论视角：到底压缩了什么</h3>
+<p>把教师看作信息提供者 \(Y_T=f_T(X)\)，学生在有限容量下保留与任务相关的信息。信息瓶颈的目标是</p>
+<div class="formula">\[
+\min_{p(z\mid x)}\ I(X;Z)-\beta\,I(Z;Y),
+\]</div>
+<p>其中 \(I(X;Z)\) 衡量压缩，\(I(Z;Y)\) 衡量任务信息保留，\(\beta\) 控制权衡。这不是所有蒸馏算法都直接优化的目标，而是一种理解「知识压缩」的视角。由此可以提出研究问题：学生究竟应该保留教师的哪些信息——输出分布、中间层语义、特征几何、输入输出映射，还是生成动力学？不同蒸馏方法就是在选不同的知识载体。</p>
+
+<h3>五、Diffusion 蒸馏：从轨迹到分布</h3>
+<p>教师执行多步 \(x_N\to x_{N-1}\to\cdots\to x_0\)，学生希望少步甚至一步完成。以两步教师为例：</p>
+<div class="formula">\[
+x_{t-2}=F_T(F_T(x_t,t),t-1),\qquad
+L_{\mathrm{trajectory}}=\mathbb E_{x_t}\left\|F_S(x_t,t;\theta)-F_T^{(2)}(x_t,t)\right\|^2.
+\]</div>
+<p>这就是 Progressive Distillation 的核心：让学生的一步逼近教师的两步，反复执行以减少步数。但只拟合某条轨迹，可能只学会复现特定轨迹，而不一定学会教师的整体生成分布。这就是后来 Consistency Models、DMD 等路线的动机。</p>
+<table class="mini"><thead><tr><th>方法</th><th>核心数学问题</th><th>学习目标</th><th>没有保证什么</th></tr></thead><tbody>
+<tr><td>Progressive Distillation</td><td>函数复合逼近</td><td>学生一步逼近教师多步</td><td>整体分布覆盖</td></tr>
+<tr><td>Consistency Distillation</td><td>跨时间一致性</td><td>同一轨迹不同时间映射到相同终点</td><td>轨迹间多样性</td></tr>
+<tr><td>DMD</td><td>概率分布匹配</td><td>学生分布逼近教师分布</td><td>逐条轨迹一致性</td></tr>
+</tbody></table>
+<p>三者不是简单优劣，而是在逼近不同的数学对象：函数复合、轨迹一致性、分布匹配。</p>
+
+<h3>六、蒸馏的三层抽象</h3>
+<table class="mini"><thead><tr><th>层</th><th>目标</th><th>典型方法</th><th>风险</th></tr></thead><tbody>
+<tr><td>函数蒸馏</td><td>\(f_S(x)\approx f_T(x)\)</td><td>输出/特征/关系蒸馏</td><td>输出像但内部机制不同</td></tr>
+<tr><td>动力学蒸馏</td><td>\(\Phi_S(x,t)\approx\Phi_T(x,t)\)</td><td>Progressive、Consistency</td><td>只复现一条轨迹</td></tr>
+<tr><td>分布蒸馏</td><td>\(p_S(x)\approx p_T(x)\)</td><td>DMD、OT 匹配</td><td>忽略语义/细节结构</td></tr>
+</tbody></table>
+<p>可以写一个联合目标</p>
+<div class="formula">\[
+\mathcal L=\lambda_f\mathcal L_{\mathrm{function}}+\lambda_d\mathcal L_{\mathrm{dynamics}}+\lambda_p\mathcal L_{\mathrm{distribution}},
+\]</div>
+<p>但它只是研究框架，不能直接宣称优于现有方法；权重、交互、评测都要实验验证。三层也不是严格包含关系，某些算法只涉及一层，也可能联合优化多层。</p>
+
+<h3>七、蒸馏涉及的六个数学领域与学习顺序</h3>
+<table class="mini"><thead><tr><th>顺序</th><th>数学</th><th>在蒸馏中的作用</th><th>重点</th></tr></thead><tbody>
+<tr><td>1</td><td>概率论</td><td>教师/学生的概率分布</td><td>KL、交叉熵、条件概率</td></tr>
+<tr><td>2</td><td>信息论</td><td>知识压缩、信息保留</td><td>熵、互信息、信息瓶颈</td></tr>
+<tr><td>3</td><td>优化理论</td><td>蒸馏损失与参数优化</td><td>梯度、约束、非凸</td></tr>
+<tr><td>4</td><td>函数逼近</td><td>学生逼近教师函数</td><td>泛函空间、逼近误差</td></tr>
+<tr><td>5</td><td>动力系统</td><td>生成轨迹与状态转移</td><td>ODE/SDE、流映射、稳定性</td></tr>
+<tr><td>6</td><td>最优传输</td><td>教师与学生分布匹配</td><td>Wasserstein、耦合、分布匹配</td></tr>
+</tbody></table>
+<p>对生成模型研究最值得深入的是后三个：函数逼近回答「能不能逼近」，动力系统回答「能不能少步生成」，最优传输回答「整体分布是否接近」。最关键的认识是：蒸馏不是单独算法，而是一类数学问题——在容量、计算预算、数据有限时，让受限学生保留教师最有价值的行为。</p>
+
+<h3>八、训练在优化什么：先分清学习目标</h3>
+<p>网络是参数化函数 \(f_\theta(x)\)，训练是</p>
+<div class="formula">\[
+\theta^*=\arg\min_\theta\mathcal L(\theta).
+\]</div>
+<p>关键在 \(\mathcal L\) 怎么定义。不同损失代表不同的学习目标：</p>
+<table class="mini"><thead><tr><th>训练目标</th><th>数学目标</th><th>典型方法</th><th>监督信号</th></tr></thead><tbody>
+<tr><td>分类预测</td><td>最小化交叉熵</td><td>监督学习</td><td>人工标签</td></tr>
+<tr><td>学习数据分布</td><td>最大化似然</td><td>最大似然</td><td>数据样本</td></tr>
+<tr><td>学习生成过程</td><td>去噪或速度场回归</td><td>Diffusion / Flow Matching</td><td>加噪数据 / 构造路径</td></tr>
+<tr><td>学习教师行为</td><td>分布或函数逼近</td><td>知识蒸馏</td><td>教师输出/轨迹/分布</td></tr>
+<tr><td>学习偏好</td><td>最大化偏好目标</td><td>DPO / RLHF</td><td>偏好数据/奖励模型</td></tr>
+<tr><td>学习环境决策</td><td>最大化期望累计回报</td><td>强化学习</td><td>环境奖励</td></tr>
+</tbody></table>
+
+<h3>九、同一目标，不同数学路径</h3>
+<p>假设目标都是让 \(p_\theta(x)\) 接近 \(p_{\mathrm{data}}(x)\)：</p>
+<ul>
+<li><b>最大似然</b>：\(\max_\theta\mathbb E_{x\sim p_{\mathrm{data}}}\log p_\theta(x)\)，等价于最小化 \(D_{\mathrm{KL}}(p_{\mathrm{data}}\|p_\theta)\)。直接概率密度建模。</li>
+<li><b>GAN</b>：\(\min_G\max_D\mathbb E_{x\sim p_{\mathrm{data}}}\log D(x)+\mathbb E_{z\sim p(z)}\log(1-D(G(z)))\)。博弈优化，不显式计算密度。</li>
+<li><b>Diffusion</b>：构造 \(x_0\to\cdots\to x_T\) 的加噪链，学习反向去噪。随机过程。</li>
+<li><b>Flow Matching</b>：构造连续路径，学习速度场 \(dx_t/dt=v_\theta(x_t,t)\)。连续动力系统。</li>
+</ul>
+<p>它们解决相近的问题，但数学构造、训练信号、计算路径不同。不能因为「都能生成」就认为可以互相替换；采样步数、模式覆盖、训练稳定性、评测协议都不同。</p>
+
+<h3>十、训练方法为什么会演化：瓶颈驱动</h3>
+<table class="mini"><thead><tr><th>现有瓶颈</th><th>改进方向</th><th>产生的方法</th></tr></thead><tbody>
+<tr><td>标签太贵</td><td>用无标签数据</td><td>自监督学习</td></tr>
+<tr><td>模型太大</td><td>小模型逼近大模型</td><td>蒸馏</td></tr>
+<tr><td>生成太慢</td><td>减少采样步数</td><td>Consistency / Progressive Distillation</td></tr>
+<tr><td>训练不稳定</td><td>改目标与优化</td><td>GAN 改进、WGAN、谱归一化</td></tr>
+<tr><td>人类偏好难表达</td><td>用偏好数据</td><td>DPO / RLHF</td></tr>
+<tr><td>真实环境复杂</td><td>交互学习</td><td>RL</td></tr>
+<tr><td>数据与模型分布不匹配</td><td>改分布匹配</td><td>OT / Distribution Matching</td></tr>
+</tbody></table>
+<p>很多训练方法不是互相替代，而是解决不同瓶颈。判断一个方法，要先问它解决的是哪个瓶颈，再看它的代价落在哪本账上。</p>
+
+<h3>十一、训练方法的五个设计维度</h3>
+<table class="mini"><thead><tr><th>维度</th><th>问题</th><th>取值</th></tr></thead><tbody>
+<tr><td>Learning Target</td><td>学习什么？</td><td>标签、概率分布、特征、函数、动力学、偏好、奖励</td></tr>
+<tr><td>Supervision Source</td><td>从哪里学？</td><td>人工标签、原始数据、教师模型、合成数据、环境反馈</td></tr>
+<tr><td>Learning Objective</td><td>用什么损失？</td><td>MSE、交叉熵、KL、Wasserstein、对比损失、策略梯度</td></tr>
+<tr><td>Optimization</td><td>怎么优化？</td><td>SGD、Adam、二阶、交替优化、梯度估计</td></tr>
+<tr><td>Inference / Execution</td><td>怎么生成或执行？</td><td>自回归、ODE、SDE、并行解码、少步采样、搜索与规划</td></tr>
+</tbody></table>
+<p>五个维度不是五种互斥类型。Diffusion 可以用不同学习目标与优化器，也可以再通过蒸馏改变推理过程；同一个「扩散」名字下，数学对象可能完全不同。</p>
+
+<h3>十二、统一抽象与它的边界</h3>
+<div class="formula">\[
+\theta^*=\arg\min_\theta\ \mathbb E_{z\sim\mathcal D}\left[\mathcal L\left(F_\theta(z),Y(z)\right)\right].
+\]</div>
+<p>不同训练方法改变其中一个或多个对象：监督学习改 \(Y(z)\)；自监督从数据本身构造 \(Y(z)\)；蒸馏让 \(Y(z)\) 来自教师；RL 让 \(Y(z)\) 来自环境奖励；Diffusion 让 \(Y(z)\) 是噪声/相关参数化目标；Flow Matching 让 \(Y(z)\) 是条件速度场。</p>
+<p>但这个统一表达式只是抽象形式，没有消除不同方法在概率结构、优化性质与统计假设上的区别。真正的算法研究不是发明一个新 Loss 就算创新，而是发现现有学习目标存在什么缺陷，构造更合理的数学目标，并证明或实验验证它确实改善了问题。</p>
+
+<h3>十三、研究 Diffusion / Flow / Distillation 时统一问三个问题</h3>
+<table class="mini"><thead><tr><th>问题</th><th>Diffusion</th><th>Flow Matching</th><th>Distillation</th></tr></thead><tbody>
+<tr><td>学习对象</td><td>去噪相关函数/反向过程</td><td>速度场</td><td>教师行为或分布</td></tr>
+<tr><td>监督来源</td><td>加噪数据</td><td>构造的条件路径</td><td>教师输出/轨迹/分布</td></tr>
+<tr><td>数学基础</td><td>概率过程</td><td>连续动力系统</td><td>函数逼近、分布匹配</td></tr>
+<tr><td>核心难点</td><td>采样与建模</td><td>路径与速度场</td><td>知识保留与压缩</td></tr>
+</tbody></table>
+<p>训练方法的多样性，来自学习对象、监督信息、数学目标与计算约束的多样性。把这三问写进研究卡片，比先选一个 Loss 再找理由更可靠。</p>

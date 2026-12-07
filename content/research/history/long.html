@@ -1,0 +1,106 @@
+<p class="lead">AI 的思想史不是「模型越做越大」的编年史，而是数学工具不断进入智能问题的历史：逻辑与可计算性给出形式化，控制论给出反馈，概率统计给出不确定性，优化给出学习，动力系统与最优传输给出生成，计算系统给出规模。理解这条线，才能判断一个「新架构」到底新在哪里。</p>
+
+<h3>一、十个阶段</h3>
+<table class="mini"><thead><tr><th>阶段</th><th>核心问题</th><th>数学工具</th><th>代表成果</th><th>遗留缺口</th></tr></thead><tbody>
+<tr><td>1 数学逻辑与可计算性</td><td>什么能被形式化？什么能被计算？</td><td>一阶逻辑、λ 演算、图灵机、哥德尔编码</td><td>Frege/Russell 的形式化，Gödel 不完备，Turing 可计算性</td><td>形式化 ≠ 学习；符号系统难以处理噪声与感知</td></tr>
+<tr><td>2 控制论与反馈</td><td>系统如何根据误差自我修正？</td><td>微分方程、反馈、稳定性</td><td>Wiener 控制论、McCulloch–Pitts 神经元、感知机</td><td>线性/单层限制；信用分配问题</td></tr>
+<tr><td>3 搜索与规划</td><td>如何在状态空间中找解？</td><td>图搜索、动态规划、启发式</td><td>A*、专家系统、逻辑编程</td><td>知识获取瓶颈；组合爆炸；难处理感知</td></tr>
+<tr><td>4 概率统计与不确定性</td><td>如何在噪声中推断？</td><td>贝叶斯、图模型、HMM、凸优化</td><td>朴素贝叶斯、HMM、SVM、概率图模型</td><td>特征工程；深层表示缺失</td></tr>
+<tr><td>5 深度学习</td><td>如何端到端学习表示？</td><td>链式法则、随机优化、卷积/循环</td><td>反向传播、CNN、RNN、Dropout、BatchNorm、ResNet</td><td>长程依赖；训练稳定性；可解释性</td></tr>
+<tr><td>6 Transformer 与注意力</td><td>如何建模任意距离的依赖？</td><td>线性代数、softmax、核方法</td><td>Self-Attention、多头、位置编码、LayerNorm</td><td>二次复杂度；长度外推；数据效率</td></tr>
+<tr><td>7 生成模型</td><td>如何学习并采样数据分布？</td><td>变分推断、博弈、SDE/ODE、最优传输</td><td>VAE、GAN、Normalizing Flow、DDPM、Flow Matching</td><td>采样步数；模式覆盖；评测</td></tr>
+<tr><td>8 大语言模型</td><td>如何从海量文本获得通用能力？</td><td>自回归似然、缩放律、偏好优化</td><td>GPT 系列、指令微调、RLHF/DPO</td><td>幻觉；长上下文；推理可靠性</td></tr>
+<tr><td>9 强化学习</td><td>如何从交互与奖励中学习决策？</td><td>MDP、Bellman 方程、策略梯度</td><td>Q-learning、REINFORCE、PPO、AlphaGo</td><td>样本效率；奖励设计；离线/在线分布偏移</td></tr>
+<tr><td>10 世界模型与智能系统</td><td>如何预测环境并规划行动？</td><td>状态空间模型、model-based RL、因果</td><td>Dreamer、JEPA、工具调用 Agent</td><td>长时程一致性；因果识别；安全</td></tr>
+</tbody></table>
+<p>十个阶段不是替代关系。今天的 LLM 仍然用逻辑/概率/优化/动力系统的工具；「世界模型」也不是新数学，而是把状态估计、预测、规划重新组合。判断一个新系统，要问它解决了哪一层的问题，而不是只看它叫什么。</p>
+
+<h3>二、十二条数学 → AI 主线</h3>
+<table class="mini"><thead><tr><th>数学</th><th>进入 AI 的方式</th><th>典型对象</th><th>可检验问题</th></tr></thead><tbody>
+<tr><td>线性代数</td><td>表示、投影、低秩、注意力</td><td>矩阵分解、QKV、SVD、LoRA</td><td>秩/条件数如何影响可学性？</td></tr>
+<tr><td>微积分与变分</td><td>梯度、ELBO、变分推断</td><td>反向传播、VAE、能量模型</td><td>梯度估计方差多大？</td></tr>
+<tr><td>概率论</td><td>分布建模、贝叶斯推断、采样</td><td>HMM、扩散、蒙特卡洛</td><td>后验近似误差如何传播？</td></tr>
+<tr><td>信息论</td><td>损失、压缩、互信息</td><td>交叉熵、KL、信息瓶颈</td><td>压缩与任务信息如何权衡？</td></tr>
+<tr><td>优化理论</td><td>训练、收敛、稳定性</td><td>SGD、Adam、凸/非凸</td><td>什么条件下收敛？</td></tr>
+<tr><td>泛函分析</td><td>函数空间、算子、逼近</td><td>UAT、RKHS、神经算子</td><td>函数类的速率与下界？</td></tr>
+<tr><td>数值分析</td><td>离散化、积分、误差</td><td>ODE 求解器、数值积分、FFT</td><td>步长与误差阶？</td></tr>
+<tr><td>动力系统</td><td>连续深度、迭代推理</td><td>ResNet、Neural ODE、DEQ、Looped Transformer</td><td>稳定性与不动点存在性？</td></tr>
+<tr><td>最优传输</td><td>分布匹配、生成路径</td><td>Wasserstein、Flow Matching、Schrödinger Bridge</td><td>传输计划的样本复杂度？</td></tr>
+<tr><td>图论</td><td>关系结构、消息传递</td><td>GNN、EGNN、图注意力</td><td>置换等变性与表达力？</td></tr>
+<tr><td>测度论</td><td>概率的严格基础</td><td>Radon–Nikodym、弱收敛</td><td>密度存在性与奇异部分？</td></tr>
+<tr><td>统计学习</td><td>泛化、复杂度、核</td><td>VC、Rademacher、NTK</td><td>泛化界是否紧？</td></tr>
+</tbody></table>
+
+<h3>三、三个推导例子：架构不是凭空出现的</h3>
+<h4>1. ResNet 是 Euler 离散</h4>
+<p>把残差写成</p>
+<div class="formula">\[
+h_{k+1}=h_k+\lambda F_\theta(h_k),
+\]</div>
+<p>它就是 ODE \(dh/dt=F_\theta(h)\) 的前向 Euler 步，\(\lambda\) 是步长。这解释了为什么残差能改善梯度流（恒等映射让梯度有短路），也解释了为什么步长/归一化会影响稳定性。Looped Transformer 把同一公式的 \(F_\theta\) 反复应用，参数共享，推理时迭代次数可变；它与 ResNet 的区别在于「循环」是显式的推理预算，而不是固定层数。</p>
+<h4>2. Flow Matching 是连续性方程</h4>
+<p>设概率路径 \(p_t\) 由速度场 \(v_t\) 推动，连续性方程为</p>
+<div class="formula">\[
+\partial_t p_t+\nabla\cdot(p_tv_t)=0.
+\]</div>
+<p>线性路径 \(X_t=(1-t)X_0+tX_1\) 的条件速度是 \(X_1-X_0\)，于是训练目标变成回归 \(v_\theta(X_t,t)\) 到 \(X_1-X_0\)。这把「生成」从逐步去噪改写成「学一个速度场，再数值积分」，数学对象从马尔可夫链换成 ODE/连续性方程。</p>
+<h4>3. FNO 是核积分算子</h4>
+<p>神经算子把映射 \(a\mapsto u\) 写成</p>
+<div class="formula">\[
+u(x)=\int \kappa(x,y)\,a(y)\,dy,
+\]</div>
+<p>FNO 在 Fourier 域参数化核：\(\kappa\) 的卷积在频域变成逐点乘法，只保留低频模态。这解释了它的分辨率泛化来源（频域表示与网格无关），也解释了它的局限（非平稳核、局部奇性、高频截断）。</p>
+
+<h3>四、五层研究地图</h3>
+<table class="mini"><thead><tr><th>层</th><th>问题</th><th>数学</th><th>算法/系统</th></tr></thead><tbody>
+<tr><td>1 数学基础</td><td>对象、空间、假设</td><td>线代、分析、概率、测度</td><td>—</td></tr>
+<tr><td>2 表示与逼近</td><td>什么函数类能被多好地表示？</td><td>泛函、逼近论、核</td><td>MLP、CNN、Transformer、神经算子</td></tr>
+<tr><td>3 学习与优化</td><td>如何从数据找到参数？</td><td>统计学习、优化</td><td>SGD/Adam、正则、初始化、NTK</td></tr>
+<tr><td>4 生成与动力学</td><td>如何建模分布与演化？</td><td>随机过程、SDE/ODE、OT</td><td>VAE、GAN、Diffusion、Flow、Neural ODE</td></tr>
+<tr><td>5 系统与硬件</td><td>如何把数学变成可执行计算？</td><td>数值分析、并行、体系结构</td><td>FlashAttention、量化、Kernel、分布式</td></tr>
+</tbody></table>
+<p>五层不是课程顺序，而是定位工具。看到一个论文，先问它在哪一层贡献：是新的函数类？新的学习目标？新的生成动力学？还是同一数学的更高效执行？</p>
+
+<h3>五、推荐教材（按层，不按难度）</h3>
+<table class="mini"><thead><tr><th>层</th><th>书</th><th>用途</th></tr></thead><tbody>
+<tr><td>数学基础</td><td>Rudin《数学分析原理》；Axler《线性代数应该这样学》；Durrett《概率论》</td><td>定义、证明、测度与概率</td></tr>
+<tr><td>优化</td><td>Boyd & Vandenberghe《凸优化》；Nocedal & Wright《数值优化》</td><td>凸性、对偶、收敛</td></tr>
+<tr><td>数值分析</td><td>Trefethen《数值分析》；Hairer《常微分方程求解》</td><td>误差、稳定性、ODE</td></tr>
+<tr><td>信息论</td><td>Cover & Thomas《信息论基础》</td><td>熵、KL、互信息</td></tr>
+<tr><td>统计学习</td><td>Hastie et al.《统计学习基础》</td><td>偏差-方差、正则、核</td></tr>
+<tr><td>深度学习</td><td>Goodfellow et al.《深度学习》；Murphy《概率机器学习》</td><td>架构、训练、概率模型</td></tr>
+<tr><td>PDE/算子</td><td>Evans《偏微分方程》；Handbook of Numerical Analysis</td><td>算子、离散化、收敛</td></tr>
+<tr><td>最优传输</td><td>Villani《最优传输》；Peyré & Cuturi 综述</td><td>Wasserstein、耦合、流</td></tr>
+</tbody></table>
+
+<h3>六、12 个月路线</h3>
+<table class="mini"><thead><tr><th>月份</th><th>主题</th><th>产物</th></tr></thead><tbody>
+<tr><td>1–2</td><td>数学基础补强：线代、概率、数值、优化</td><td>推导笔记；手写梯度/积分/特征值实验</td></tr>
+<tr><td>3–4</td><td>DDPM → VAE：概率模型与变分推断</td><td>1D/2D 玩具扩散；ELBO 推导；公式一致性测试</td></tr>
+<tr><td>5–6</td><td>Flow Matching → OT：连续动力学与分布匹配</td><td>线性/OT 路径；速度场回归；W1/MMD 评测</td></tr>
+<tr><td>7–8</td><td>Transformer → 架构：注意力、残差、循环</td><td>小规模 Transformer；ResNet vs Looped 对照</td></tr>
+<tr><td>9–10</td><td>神经算子 → Neural ODE：函数空间与数值解</td><td>FNO/DeepONet 玩具；分辨率泛化；ODE 步长误差</td></tr>
+<tr><td>11</td><td>ARB：实验规范、评分、独立评审</td><td>五篇论文的复现报告；Claim/Formula Registry</td></tr>
+<tr><td>12</td><td>独立研究：一个可证伪假设</td><td>研究卡片、最小实现、对照实验、失败分析</td></tr>
+</tbody></table>
+
+<h3>七、八问模板：读任何一篇论文都先填这八格</h3>
+<ol>
+<li><b>数学对象是什么？</b>函数、分布、算子、动力系统还是计算图？</li>
+<li><b>假设是什么？</b>独立性、连续性、可微性、边界条件、数据分布？</li>
+<li><b>目标函数是什么？</b>它对应哪个数学量（似然、KL、Wasserstein、误差界）？</li>
+<li><b>算法步骤是什么？</b>每步对应哪个公式？复杂度多少？</li>
+<li><b>哪些量由网络学？</b>参数化的是函数、场、核还是策略？</li>
+<li><b>实验验证了什么？</b>哪个假设被支持，哪个没有被检验？</li>
+<li><b>失败条件是什么？</b>什么数据/规模/精度下会坏？</li>
+<li><b>新知识是什么？</b>是工程改进、方法改进还是基础性质？</li>
+</ol>
+
+<h3>八、四个交叉方向与判断标准</h3>
+<table class="mini"><thead><tr><th>交叉</th><th>核心问题</th><th>可做的第一件事</th></tr></thead><tbody>
+<tr><td>数学 × 生成模型</td><td>不同生成动力学（扩散/流/桥）何时等价、何时不同？</td><td>在同一 2D 分布上比较 DDPM/DDIM/Flow/OT-CFM 的样本与步数曲线</td></tr>
+<tr><td>数学 × 神经算子</td><td>分辨率泛化来自频域表示还是数据增广？</td><td>FNO 在低/高分辨率训练与测试的误差矩阵</td></tr>
+<tr><td>数学 × 高效计算</td><td>数学等价的计算能否在硬件上更快？</td><td>FlashAttention 的 IO 计数与 GPU 实测对照</td></tr>
+<tr><td>数学 × LLM/推理</td><td>Transformer 的表达力与长度外推从哪里来？</td><td>小规模合成任务上的深度/循环/位置编码消融</td></tr>
+</tbody></table>
+<p>判断标准只有五条：能否独立推导；能否独立实现；能否设计可证伪实验；能否复现并解释失败；能否说出适用边界。五条都做到，才算真正理解一个算法；只做到第一条，是读者；做到前三条，是研究者。</p>

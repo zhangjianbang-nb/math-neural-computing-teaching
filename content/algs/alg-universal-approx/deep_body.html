@@ -1,0 +1,142 @@
+<p class="lead">《Sigmoid 叠加通用逼近》不是一张“网络能逼近一切”的口号卡，而是一张六层研究卡：从函数空间稠密性（L1）、Cybenko 的判别性条件与 Hahn-Banach 证明（L2）、Barron 的可构造方案（L3）、梯度下降的优化缺口（L4）、五类不同的复杂度（L5），一直走到本站 Mac CPU 上真实跑出的宽度/激活/维度/深度实验（L6）。</p>
+<aside class="note"><div class="note-title">口径与披露</div><p>本卡为 <b>L6 研究卡</b>：L1–L5 依据 Cybenko (1989)、Hornik et al. (1991)、Leshno et al. (1993)、Barron (1993)、Yarotsky (2017) 等公开定理与方法整理；L6 是本站 2026-12-07 在 Mac mini M6 CPU、纯 Python 3.9（无 numpy/torch）上运行的 42 组小实验。它不是论文复现，实验规模很小，不能外推为定理或论文结论。定理的精确陈述、常数与适用条件请回到原文核对。</p></aside>
+{{UAT_FLOW}}
+
+<h3>L1 数学问题：把“网络表达力”写成函数空间的稠密性问题</h3>
+<p>设 \(K\subset\mathbb R^n\) 是紧集，\(C(K)\) 是 \(K\) 上连续函数在 sup 范数 \(\|f\|_\infty=\sup_{x\in K}|f(x)|\) 下构成的 Banach 空间。取一个激活函数 \(\sigma:\mathbb R\to\mathbb R\)，考虑单隐层网络构成的集合</p>
+<div class="formula">\[
+\mathcal S_N=\left\{g(x)=\sum_{j=1}^{N}c_j\,\sigma(w_j^\top x+b_j):\ c_j\in\mathbb R,\ w_j\in\mathbb R^n,\ b_j\in\mathbb R\right\}.
+\]</div>
+<p>通用逼近定理（UAT）问的是：\(\bigcup_{N\ge 1}\mathcal S_N\) 是否在 \(C(K)\) 中稠密？也就是说，对任意 \(f\in C(K)\) 与任意 \(\varepsilon>0\)，是否存在 \(N\)、\(\{c_j,w_j,b_j\}\)，使得</p>
+<div class="formula">\[
+\left|f(x)-\sum_{j=1}^{N}c_j\,\sigma(w_j^\top x+b_j)\right|<\varepsilon,\qquad \forall x\in K.
+\]</div>
+<p>这里有三件事必须分开：<b>拓扑</b>（sup 范数，还是 \(L^p\)）、<b>紧集</b>（\(K\) 有界闭，排除定义域无界带来的问题）、<b>激活函数类</b>（连续？有界？sigmoidal？非多项式？）。换掉任何一个，结论可能成立、可能不成立，证明路线也不同。</p>
+<p>UAT 回答的是“存在一组参数”。它不回答：这组参数需要多少个神经元（\(N\) 与 \(\varepsilon\) 的关系）；梯度下降能不能找到；需要多少样本；在高维里常数有多大；GPU 上跑多快。把这五个问题混成一句“网络可以逼近任意函数”，就是把存在性定理误读成了学习保证。</p>
+
+<h3>L2 严格定理：Cybenko 1989 的核心是判别性，不是“积分表示”</h3>
+<p>先给定义。一个有限符号测度 \(\mu\) 在 \(K\) 上“被 \(\sigma\) 判别为零”，是指对所有 \(w\in\mathbb R^n\)、\(b\in\mathbb R\)，都有 \(\int_K\sigma(w^\top x+b)\,d\mu(x)=0\)。若这件事只能推出 \(\mu=0\)，就称有界可测函数 \(\sigma\) 是<b>判别性的（discriminatory）</b>。</p>
+<p><b>定理（Cybenko 1989）</b>：设 \(\sigma\) 连续、有界且判别性，则有限和 \(\sum_{j=1}^{N}c_j\sigma(w_j^\top x+b_j)\) 在 \(C(K)\) 中稠密。</p>
+<p>证明是泛函分析的标准稠密性论证，四步：</p>
+<ol>
+<li>反设 \(\mathcal S=\bigcup_N\mathcal S_N\) 的闭包不等于 \(C(K)\)。</li>
+<li>由 Hahn-Banach 定理，存在非零连续线性泛函在 \(\mathcal S\) 上为零。由 Riesz 表示定理，这个泛函对应一个非零有限符号测度 \(\mu\)，即对所有 \(w,b\)，\(\int\sigma(w^\top x+b)\,d\mu=0\)。</li>
+<li>但 \(\sigma\) 的判别性直接推出 \(\mu=0\)，与“非零”矛盾。</li>
+<li>故闭包等于 \(C(K)\)，定理成立。</li>
+</ol>
+<p>真正需要证明的是“sigmoidal 函数是判别性的”。Cybenko 的关键引理是：有界可测的 sigmoidal 函数可以用有限线性组合在 \(L^1(\mu)\) 意义下逼近半空间指示函数；于是 \(\mu\) 在所有半空间上的测度为零；半空间生成 Borel \(\sigma\)-代数，故 \(\mu=0\)。这条路线是“用 sigmoid 脊函数逼指示函数 → 测度为零”，不是“对目标函数做积分表示再弱收敛”。</p>
+<div class="callout warn"><b>对旧版卡片的修正。</b>旧卡把证明写成“构造 \(f\) 的积分表示，用测度弱收敛把积分近似为有限和”。这不是 Cybenko 1989 的证明结构；它更像某些脊函数/随机特征构造的启发式叙事。Cybenko 的证明核心是判别性条件 + Hahn-Banach + Riesz 表示，属于存在性证明，不给出可执行构造。本卡已按原文结构改写。</div>
+<p>后续的边界被逐步放宽：Hornik、Stinchcombe 与 White (1991) 把结论推广到有界非常数激活与 Borel 可测函数/\(L^p\) 空间；Leshno、Lin、Pinkus 与 Schocken (1993) 证明：对连续激活 \(\sigma\)，单隐层网络在 \(C(K)\) 稠密当且仅当 \(\sigma\) 不是多项式。多项式激活的有限和仍是多项式，当然不可能稠密逼近所有连续函数，所以“非多项式”是必要的；Leshno 等人的贡献是证明它也是充分的。</p>
+<p>还有一个常见误解：UAT 对“任意连续函数”成立，但对“逼近速率”没有给出统一结论。\(N\) 作为 \(\varepsilon\) 的函数，取决于函数类的光滑性、维度、范数，以及是否允许深度。L5 会把这几个问题拆开。</p>
+
+<h3>L3 构造方法：存在性之外，至少有三条可执行路线</h3>
+<p>Cybenko 的证明是非构造的：它说存在，但没告诉你 \(w_j,b_j\) 怎么选。要把定理变成算法，需要额外的构造。常见路线有三条。</p>
+<h4>路线一：Barron 的随机脊构造（1993）</h4>
+<p>对 \(f\in L^2(\mathbb R^n)\)，定义 Barron 范数</p>
+<div class="formula">\[
+\|f\|_B=\int_{\mathbb R^n}|\omega|\,|\hat f(\omega)|\,d\omega,
+\]</div>
+<p>其中 \(\hat f\) 是 Fourier 变换。若 \(\|f\|_B<\infty\)，Barron 证明存在 \(N\) 个 sigmoid 神经元，使得 sup 误差满足</p>
+<div class="formula">\[
+\left\|f-\sum_{j=1}^{N}c_j\sigma(w_j^\top x+b_j)\right\|_\infty\le \frac{C\,\|f\|_B}{\sqrt N},
+\]</div>
+<p>常数 \(C\) 不随维度 \(n\) 指数增长。构造方式是：从归一化的 \(|\hat f(\omega)|\) 中采样脊方向 \(w_j\)，从某个分布采样偏置 \(b_j\)，然后用最小二乘拟合输出系数 \(c_j\)。这就是“随机特征 + 线性回归”的原型。注意：这个速率是对 Barron 类函数的保证，不是对一切连续函数的保证；Barron 类仍然是一个很强的光滑性/可积性假设。</p>
+<h4>路线二：随机特征近似</h4>
+<p>固定 \(w_j,b_j\sim\rho\)，只优化 \(c_j\)。模型变成线性回归，闭式解为</p>
+<div class="formula">\[
+c=(A^\top A)^{-1}A^\top y,\qquad A_{ij}=\sigma(w_j^\top x_i+b_j).
+\]</div>
+<p>误差由核矩阵的谱与采样分布决定。它的好处是训练变成凸问题；坏处是随机特征的数量可能远大于可训练网络所需的神经元数，而且误差下界受核方法限制。</p>
+<h4>路线三：直接优化全部参数</h4>
+<p>把 \(c_j,w_j,b_j\) 都当作可学习参数，最小化经验风险。这是今天实际使用的方式，但没有全局最优保证。L4 专门讨论这个缺口。</p>
+<p>三条路线的共同点是：UAT 只保证“存在”，构造/学习算法必须自己承担 <b>N 的大小</b>、<b>数值稳定性</b> 与 <b>优化难度</b>。Barron 的构造给出了 \(O(1/\sqrt N)\) 的速率，但它依赖 Barron 范数；对一般 Lipschitz 函数，浅层网络的参数数会随维度指数增长（L5）。</p>
+
+<h3>L4 学习算法：从“存在一组参数”到“梯度下降能否找到”</h3>
+<p>给定数据 \(\{(x_i,y_i)\}_{i=1}^m\)，经验风险最小化（ERM）为</p>
+<div class="formula">\[
+\min_{\theta=(c,w,b)}\ \frac{1}{m}\sum_{i=1}^{m}\left(\sum_{j=1}^{N}c_j\sigma(w_j^\top x_i+b_j)-y_i\right)^2.
+\]</div>
+<p>实际求解用反向传播 + 一阶优化。单隐层的前向与反向可以写成：</p>
+<pre>for each step:
+    for each minibatch (x, y):
+        z_j = w_j^T x + b_j          # N 个隐单元
+        a_j = sigma(z_j)
+        y_hat = sum_j c_j a_j
+        loss = mean((y_hat - y)^2)
+        dL/dy_hat = 2(y_hat - y)/m
+        dL/dc_j = dL/dy_hat * a_j
+        dL/dz_j = dL/dy_hat * c_j * sigma'(z_j)
+        dL/dw_j = dL/dz_j * x
+        dL/db_j = dL/dz_j
+        Adam update on (c, w, b)</pre>
+<p>UAT 与 ERM 之间有一条很宽的鸿沟：</p>
+<ul>
+<li><b>非凸性</b>：损失对 \(w,b\) 非凸，存在鞍点、平坦区、局部极小。UAT 不排除“最优参数存在但梯度下降找不到”。</li>
+<li><b>过参数化</b>：当宽度远大于样本数时，NTK（Jacot et al., 2018）描述了一个“懒惰训练” regime：网络近似线性化，训练等价于核回归，可以证明收敛；但这个 regime 不一定学到任务需要的特征。</li>
+<li><b>特征学习</b>：有限宽网络会离开 NTK regime，靠数据学习特征。此时没有通用的全局收敛定理，只有特定假设下的结果（mean-field、稳定性、梯度支配等）。</li>
+<li><b>初始化与尺度</b>：sigmoid/tanh 的饱和区会让梯度变小；ReLU 的死亡单元会让有效宽度下降。这些都不是 UAT 的数学问题，而是优化的工程问题。</li>
+</ul>
+<p>本站 L6 实验正是为了把这个缺口显式化：在固定训练预算下，宽度从 4 加到 64，测试 sup 误差并没有单调降到 0，而是停在 0.44–0.53 附近。这不是定理错了，而是“表达力足够”不等于“这个预算下的优化能到达”。</p>
+
+<h3>L5 复杂度分析：五个不同的问题，不能混成一个“指数增长”</h3>
+<p>“UAT 的常数随维度指数增长”这句话经常被过度概括。至少要分成五个问题：</p>
+<table class="mini"><thead><tr><th>问题</th><th>对象</th><th>已知结论（示例）</th><th>不保证什么</th></tr></thead><tbody>
+<tr><td>参数计数</td><td>单隐层 \(n\to N\to 1\)</td><td>\((n+2)N+1\) 个参数</td><td>不说明 \(N\) 需要多大</td></tr>
+<tr><td>逼近速率</td><td>函数类 + 范数</td><td>Barron 类：\(O(1/\sqrt N)\)；一般 Lipschitz 浅层：\(N=\Omega(\varepsilon^{-n})\)</td><td>不是对所有连续函数的一致速率</td></tr>
+<tr><td>优化成本</td><td>梯度下降/Adam</td><td>每步 \(O(mNn)\)；收敛依赖初始化、学习率、损失 landscape</td><td>不保证全局最优</td></tr>
+<tr><td>样本复杂度</td><td>泛化</td><td>需要 Rademacher/VC/NTK 等工具；与宽度、范数、数据分布有关</td><td>UAT 完全不涉及样本量</td></tr>
+<tr><td>硬件成本</td><td>推理/训练</td><td>推理 \(O(Nn)\)；训练每步 \(O(mNn)\)；显存 \(O(Nn)\)</td><td>不说明 GPU 利用率、带宽、并行度</td></tr>
+</tbody></table>
+<p>把这几行读清楚，就能避免两个常见错误：</p>
+<ul>
+<li>把 Barron 类的 \(O(1/\sqrt N)\) 当成“所有连续函数都维度无关”。Barron 类的定义本身就排除了很多高维、高振荡函数。</li>
+<li>把一般 Lipschitz 类的 \(N=\Omega(\varepsilon^{-n})\) 当成“UAT 说常数指数增长”。这是逼近论的下界，不是 UAT 的推论；UAT 只说存在，不给速率。</li>
+</ul>
+<p>深度会改变速率。Yarotsky (2017) 对光滑函数构造了深度 \(L\)、宽度常数的 ReLU 网络，误差 \(O(2^{-L})\)，参数 \(O(L)\)；Telgarsky (2016) 给出深度分离的例子；Lu et al. (2017) 给出宽度-深度权衡。也就是说，“单隐层足够”是存在性结论，不是效率结论。实际网络用深度换参数效率，是另一个数学问题。</p>
+
+<h3>L6 实验验证：本站 CPU 小实验做了什么、没做什么</h3>
+<p>实验代码在 <code>experiments/uat/uat_exp.py</code>，结果在 <code>experiments/uat/uat_results.json</code>。网络是单隐层 MLP，输入维度 \(n\)，隐层宽度 \(N\)，线性输出；激活为 tanh/sigmoid/relu；损失 MSE；优化器 Adam 全批量；每个配置 3 个随机种子。目标函数：宽度/激活/深度实验用 \(\sin(2\pi x)\)，维度实验用 \(\sin(\sum_i x_i)\)。</p>
+{{UAT_META}}
+<h4>实验一：宽度增加，误差是否下降？</h4>
+{{UAT_WIDTH_TABLE}}
+{{UAT_WIDTH_CHART}}
+<p>结果不是单调的：宽度 4→48 时 sup 误差从 0.92 降到 0.44，但宽度 64 又回到 0.53。测试 MSE 在宽度 32 最低（0.013），48/64 反而略升。这个现象的正确解读是：在这个固定预算（60 个训练点、600 步、lr=0.02）下，<b>优化与样本误差</b>先成为瓶颈，而不是表达力。UAT 说“存在某个 \(N\) 使误差任意小”，但没说“在 600 步 Adam 内达到”。要验证定理的逼近部分，需要更大的 \(N\)、更长的训练、更好的初始化/学习率，或者用 Barron 构造直接拟合线性系数。</p>
+<h4>实验二：激活函数差异有多大？</h4>
+{{UAT_ACT_TABLE}}
+{{UAT_ACT_CHART}}
+<p>在宽度 32、同一预算下，tanh 的 sup 误差 0.285，sigmoid 0.873，relu 1.252。这个排序只对“光滑的 sin 目标 + 这个预算”成立：tanh 的平滑基函数适合低频正弦；sigmoid 容易饱和；ReLU 是分段线性，逼近光滑正弦需要更多分段/更多训练。它不是“tanh 永远优于 ReLU”的结论。UAT 对激活的要求是存在性层面的（连续、有界、判别性/非多项式），不是“哪个激活收敛更快”。</p>
+<h4>实验三：维度增加，固定预算下的误差如何变化？</h4>
+{{UAT_DIM_TABLE}}
+{{UAT_DIM_CHART}}
+<p>输入维度 1→2→5→10，sup 误差从 0.004 升到 1.741。这个趋势与“固定宽度/样本/步数下的维度灾难”一致：同样 120 个训练点，在 10 维里覆盖不了 \(\sin(\sum x_i)\) 的振荡结构。它不是 UAT 的反例；UAT 允许 \(N\) 随 \(\varepsilon\) 增大，而这个实验把 \(N\) 固定在 32。要区分“表达力不足”与“样本/优化不足”，需要做 \(N\) 随维度增长的对照，或改用 Barron 类目标函数。</p>
+<h4>实验四：参数量接近时，深度是否更省参数？</h4>
+{{UAT_DEPTH_TABLE}}
+{{UAT_DEPTH_CHART}}
+<p>1 隐层宽 32（97 参数）的 sup 误差 0.501；2 隐层宽 8（97 参数）的 0.260。这个任务上深度略优，但方差很大（std 0.34 vs 0.28），3 个种子不足以给出稳定排序。它只能说明“在这个任务/预算下，深度是一个值得控制的变量”，不能说明“深度总是优于宽度”。要得到可信结论，需要更多种子、参数匹配、计算量匹配、以及不同光滑度的目标函数。</p>
+<div class="callout warn"><b>这个实验没有证明什么。</b>它没有验证“对任意 \(\varepsilon\) 存在 \(N\)”的全称命题；没有证明 SGD 能全局收敛；没有测试高维 Barron 类；没有测 GPU 吞吐；也没有做统计显著性检验。它的价值是把“存在性”与“可训练性”的差距变成一个可复现的数字，而不是用一句口号替代实验。</div>
+<h4>失败分析</h4>
+<ul>
+<li><b>宽度 48/64 的平台</b>：训练损失仍在下降，但测试 sup 误差不降，说明模型在拟合训练点的噪声/局部结构，而不是目标函数的全局形状。可尝试更大训练集、余弦学习率、早停、L2 正则。</li>
+<li><b>ReLU 表现差</b>：ReLU 在 0 附近的分段线性基需要更多单元才能拼出光滑正弦；同时固定 lr=0.02 可能让部分单元死亡。可尝试 LeakyReLU、GELU、更大宽度、更长训练。</li>
+<li><b>高维误差大</b>：120 个训练点在 10 维中极度稀疏；这不是网络表达力的问题，而是样本覆盖问题。可尝试低维流形上的目标函数，或把维度作为变量做 scaling 实验。</li>
+<li><b>深度实验方差大</b>：3 个种子不足以稳定排序；需要 10+ 种子、配对种子、以及参数/FLOPs 匹配。</li>
+</ul>
+
+<h3>研究问题：这张卡之后该做什么</h3>
+<p>这张卡把 UAT 拆成六个层次后，至少留下四个可证伪的问题：</p>
+<ol>
+<li><b>优化缺口</b>：在固定参数量与 FLOPs 下，是否存在一个训练算法，使单隐层网络达到 Barron 构造的 \(O(1/\sqrt N)\) 误差？可比较“随机特征 + 最小二乘”与“全参数 Adam”的误差-预算曲线。</li>
+<li><b>维度与函数类</b>：对 Barron 类与一般 Lipschitz 类，分别测“误差 vs N”的斜率；验证 \(O(1/\sqrt N)\) 与 \(\Omega(N^{-1/n})\) 的差异，而不是把两者混为一谈。</li>
+<li><b>深度-宽度权衡</b>：在参数量、FLOPs、训练步数三重匹配下，比较 1 层宽网络与 L 层窄网络；需要至少 10 个种子和配对检验。</li>
+<li><b>激活的充分必要条件</b>：构造一个连续非多项式但数值上难以训练的激活，验证“存在性”与“可训练性”的分离。</li>
+</ol>
+<p>这些问题已录入本站「研究问题库」，编号 <code>rq-uat-*</code>。每个问题都带“缺口、假设、实验、指标、关联论文”，方便直接拿去做下一轮实验。</p>
+
+<h3>复现清单</h3>
+<ul>
+<li>代码：<code>experiments/uat/uat_exp.py</code>（纯 Python，无第三方依赖）。</li>
+<li>运行：<code>python3 experiments/uat/uat_exp.py</code>；快速烟雾测试加 <code>--quick</code>。</li>
+<li>结果：<code>experiments/uat/uat_results.json</code>，包含每个配置的原始 run、均值/标准差与 SVG 图。</li>
+<li>测试：<code>python3 -m unittest discover -s experiments/tests -v</code>，其中梯度检查用有限差分对照解析反向传播。</li>
+<li>环境：Mac mini M6 CPU，Python 3.9.6，无 numpy/torch；因此所有矩阵运算都是手写循环，速度不代表 GPU。</li>
+</ul>
